@@ -96,7 +96,10 @@ def find_unsat_impli(
                 break
             if not _body_satisfiable(bk, body, use_asp):
                 key = ("unsat", canonical_body(body))
-                found[key] = PointlessRule("unsat", key[1], "body has no closed-world grounding")
+                _add_minimal_pointless(
+                    found,
+                    PointlessRule("unsat", key[1], "body has no closed-world grounding"),
+                )
                 continue
             for lit in body:
                 if not _captured(lit, body):
@@ -104,10 +107,13 @@ def find_unsat_impli(
                 rest = tuple(a for a in body if a != lit)
                 if _body_implies_literal(bk, rest, lit, use_asp):
                     canon = canonical_body(body)
-                    found[("implication", canon)] = PointlessRule(
-                        "implication",
-                        canon,
-                        f"{lit} is implied by the remaining literals",
+                    _add_minimal_pointless(
+                        found,
+                        PointlessRule(
+                            "implication",
+                            canon,
+                            f"{lit} is implied by the remaining literals",
+                        ),
                     )
                     break
     return sorted(found.values(), key=lambda p: (p.kind, [str(a) for a in p.body]))
@@ -257,6 +263,28 @@ def _captured(lit: Atom, body: tuple[Atom, ...]) -> bool:
         if atom != lit:
             rest_vars |= atom.variables()
     return lit.variables() <= rest_vars
+
+
+def _add_minimal_pointless(
+    found: dict[tuple[str, tuple[Atom, ...]], PointlessRule],
+    candidate: PointlessRule,
+) -> None:
+    """Keep only minimal bodies for a pointless-rule family.
+
+    Any specialisation of an already-pointless body is also pointless, so
+    retaining supersets only bloats the generated ASP constraints without
+    changing the pruned hypothesis space.
+    """
+
+    candidate_body = tuple(candidate.body)
+    for (kind, body), _ in list(found.items()):
+        if kind != candidate.kind:
+            continue
+        if _contains_subrule(candidate_body, body):
+            return
+        if _contains_subrule(body, candidate_body):
+            del found[(kind, body)]
+    found[(candidate.kind, candidate_body)] = candidate
 
 
 def _body_satisfiable(bk: FactBase, body: tuple[Atom, ...], use_asp: bool) -> bool:

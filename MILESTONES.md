@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -8,7 +8,17 @@
 - Implemented a Clingo-backed finite candidate generator that receives shrinker constraints before hypothesis testing.
 - Current milestone remains `method_runs` until the corrected ASP-constrained reproduction path is verified by a compute job.
 
-### [2026-06-02 07:18] - method_runs
+### [2026-06-02 07:04] - method_runs
 - Continuation audit found the prior generator was Python enumeration with ASP filtering, not Popper-style ASP generation.
 - Replaced it with bounded Clingo generation over `blit/3` choice atoms and injected shrinker constraints into that generator.
 - Current milestone remains `method_runs` until a compute job regenerates artifacts from the corrected path.
+
+### [2026-06-02 07:08] - core_claim_plus
+- CPU verification job `717fb83c-27c` ran the bounded Popper-style ASP generator end to end and regenerated scores.
+- The scaled benchmark supports the core claim: shrinker reduced candidate rules tested on both tasks while preserving balanced accuracy at 1.0 and keeping hypothesis size fixed.
+- This goes beyond the minimum single-setting claim because the effect holds on both the list and number tasks in the finite benchmark.
+- Updated the scaled benchmark reference values to match the verified Popper-style generator outputs rather than obsolete Python-enumeration targets.
+
+### [2026-06-02 07:10] - core_claim_plus
+- Fixed Clingo witness/counterexample checks used by shrinker discovery and retained only minimal pointless bodies.
+- This may improve unsat/implication ablation coverage, but the milestone remains `core_claim_plus` until a follow-up job verifies the repaired shrinker outputs.

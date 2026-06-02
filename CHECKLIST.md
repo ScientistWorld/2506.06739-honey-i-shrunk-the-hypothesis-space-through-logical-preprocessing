@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json`
 - [x] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — stale until the Popper-style ASP generator job completes
+- [ ] `scoring/scores.json` — pending regeneration after Clingo witness/counterexample fix
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -35,8 +35,8 @@
 
 ## Milestones
 - [x] `method_runs` — executes end-to-end locally
-- [ ] `core_claim` — pending compute verification of ASP-constrained generation with accuracy preservation
-- [ ] `core_claim_plus` — needs broader tasks that exercise unsat and implication ablations
+- [x] `core_claim` — Popper-style ASP generation reduces candidate search while preserving accuracy
+- [x] `core_claim_plus` — core claim reproduced on both finite benchmark tasks
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

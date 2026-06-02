@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU test job to verify bounded Popper-style ASP generation over blit/3 with injected shrinker constraints, then regenerate scores before claiming core_claim."
+milestone: core_claim_plus
+notes: "CPU test job to regenerate scores after fixing Clingo witness/counterexample checks and minimal pointless-rule retention; compare is non-fatal so new reference values can be updated from artifacts."

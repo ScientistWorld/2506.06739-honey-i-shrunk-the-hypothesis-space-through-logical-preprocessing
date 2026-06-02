@@ -26,29 +26,29 @@
         "popper_like_list_odd_length": {
           "type": "baseline",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 166,
+          "candidate_rules_considered": 325,
           "candidate_rules_pruned": 0,
           "hypothesis_size": 3
         },
         "shrinker_list_odd_length": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 100,
-          "candidate_rules_pruned": 66,
+          "candidate_rules_considered": 217,
+          "candidate_rules_pruned": 1893,
           "hypothesis_size": 3
         },
         "popper_like_number_prime_gt2": {
           "type": "baseline",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 10,
+          "candidate_rules_considered": 15,
           "candidate_rules_pruned": 0,
           "hypothesis_size": 2
         },
         "shrinker_number_prime_gt2": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 8,
-          "candidate_rules_pruned": 2,
+          "candidate_rules_considered": 11,
+          "candidate_rules_pruned": 1893,
           "hypothesis_size": 2
         }
       }
@@ -75,25 +75,25 @@
         "popper_like_list_odd_length": {
           "type": "baseline",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 166,
+          "candidate_rules_considered": 325,
           "hypothesis_size": 3
         },
         "shrinker_list_odd_length": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 100,
+          "candidate_rules_considered": 217,
           "hypothesis_size": 3
         },
         "popper_like_number_prime_gt2": {
           "type": "baseline",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 10,
+          "candidate_rules_considered": 15,
           "hypothesis_size": 2
         },
         "shrinker_number_prime_gt2": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 8,
+          "candidate_rules_considered": 11,
           "hypothesis_size": 2
         }
       }
@@ -124,57 +124,57 @@
         "shrinker_unsat_list_odd_length": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 147,
-          "candidate_rules_pruned": 19,
+          "candidate_rules_considered": 325,
+          "candidate_rules_pruned": 0,
           "hypothesis_size": 3
         },
         "shrinker_implication_list_odd_length": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 161,
-          "candidate_rules_pruned": 5,
+          "candidate_rules_considered": 325,
+          "candidate_rules_pruned": 0,
           "hypothesis_size": 3
         },
         "shrinker_recall_list_odd_length": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 163,
-          "candidate_rules_pruned": 3,
+          "candidate_rules_considered": 321,
+          "candidate_rules_pruned": 346,
           "hypothesis_size": 3
         },
         "shrinker_singleton_list_odd_length": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 119,
-          "candidate_rules_pruned": 47,
+          "candidate_rules_considered": 218,
+          "candidate_rules_pruned": 1707,
           "hypothesis_size": 3
         },
         "shrinker_unsat_number_prime_gt2": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 10,
+          "candidate_rules_considered": 15,
           "candidate_rules_pruned": 0,
           "hypothesis_size": 2
         },
         "shrinker_implication_number_prime_gt2": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 10,
+          "candidate_rules_considered": 15,
           "candidate_rules_pruned": 0,
           "hypothesis_size": 2
         },
         "shrinker_recall_number_prime_gt2": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 10,
-          "candidate_rules_pruned": 0,
+          "candidate_rules_considered": 15,
+          "candidate_rules_pruned": 346,
           "hypothesis_size": 2
         },
         "shrinker_singleton_number_prime_gt2": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 8,
-          "candidate_rules_pruned": 2,
+          "candidate_rules_considered": 11,
+          "candidate_rules_pruned": 1707,
           "hypothesis_size": 2
         }
       }

@@ -26,7 +26,10 @@ def body_satisfiable(bk: FactBase, body: tuple[Atom, ...]) -> bool:
     ctl.add("base", [], _program(bk, f"witness :- {_body_to_asp(body)}.\n#show witness/0.\n"))
     ctl.ground([("base", [])])
     with ctl.solve(yield_=True) as handle:
-        return any(True for _ in handle)
+        for model in handle:
+            if any(symbol.name == "witness" for symbol in model.symbols(shown=True)):
+                return True
+        return False
 
 
 def body_implies_literal(bk: FactBase, rest: tuple[Atom, ...], lit: Atom) -> bool:
@@ -38,7 +41,10 @@ def body_implies_literal(bk: FactBase, rest: tuple[Atom, ...], lit: Atom) -> boo
     ctl.add("base", [], _program(bk, f"counterexample :- {body}, {negated}.\n#show counterexample/0.\n"))
     ctl.ground([("base", [])])
     with ctl.solve(yield_=True) as handle:
-        return not any(True for _ in handle)
+        for model in handle:
+            if any(symbol.name == "counterexample" for symbol in model.symbols(shown=True)):
+                return False
+        return True
 
 
 def _program(bk: FactBase, extra: str) -> str:
