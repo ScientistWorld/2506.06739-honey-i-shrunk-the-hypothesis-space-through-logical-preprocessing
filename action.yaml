@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Artifact-based train/test split with independent rule accuracy checks and example-scaled workload primaries; 48 train metrics, 48 test metrics; primary train/test gaps are nonzero while balanced accuracy remains 1.0 as the preservation constraint."
+milestone: core_claim
+notes: "Core claim verified: shrinker reduces candidate rules considered versus popper_like on both finite ILP tasks while preserving balanced accuracy at 1.0 and hypothesis size; train/test scoring split is populated and validated."
