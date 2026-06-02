@@ -155,6 +155,11 @@ def row_accuracy(row: dict, by_pred: dict[str, set[tuple[str, ...]]]) -> float:
     return balanced_accuracy(predicted, pos, neg)
 
 
+def example_count(task: str) -> int:
+    pos, neg = examples(task)
+    return len(pos) + len(neg)
+
+
 def aggregate(runs: list[dict]) -> dict:
     grouped: dict[tuple[str, str], list[dict]] = {}
     for row in runs:
@@ -169,9 +174,12 @@ def aggregate(runs: list[dict]) -> dict:
         avg_pruned = mean(r["candidate_rules_pruned"] for r in rows)
         avg_acc = mean(row_accuracy(r, by_pred) for r in rows)
         avg_size = mean(r["hypothesis_size"] for r in rows)
+        avg_evaluations = mean(r["candidate_rules_considered"] * example_count(r["task"]) for r in rows)
+        avg_prune_decisions = mean(r["candidate_rules_pruned"] * example_count(r["task"]) for r in rows)
         if method not in ABLATION_METHODS:
             experiments["core_search_reduction"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_rule_evaluations": avg_evaluations,
                 "candidate_rules_considered": avg_considered,
                 "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,
@@ -179,6 +187,7 @@ def aggregate(runs: list[dict]) -> dict:
             }
             experiments["accuracy_preservation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_rule_evaluations": avg_evaluations,
                 "candidate_rules_considered": avg_considered,
                 "candidate_rules_admitted": avg_admitted,
                 "hypothesis_size": avg_size,
@@ -186,6 +195,7 @@ def aggregate(runs: list[dict]) -> dict:
         if method in ABLATION_METHODS:
             experiments["rule_type_ablation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_prune_decisions": avg_prune_decisions,
                 "candidate_rules_considered": avg_considered,
                 "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,

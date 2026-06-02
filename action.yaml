@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run train/test evaluators against existing final result artifacts; populate scores_train.json and scores_test.json."
+notes: "Rerun train/test evaluators with example-scaled workload metrics; populate scores_train.json and scores_test.json."

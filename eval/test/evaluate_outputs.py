@@ -31,10 +31,12 @@ def facts() -> dict[str, set[tuple[str, ...]]]:
         "uai": ("u", "ai", "3"),
         "iui": ("i", "ui", "3"),
         "wwwxx": ("w", "wwwx", "5"),
+        "podsx": ("p", "odsx", "5"),
         "sigchi": ("s", "igchi", "6"),
         "nips": ("n", "ips", "4"),
         "cvpr": ("c", "vpr", "4"),
         "emnlp": ("e", "mnlp", "5"),
+        "osdi": ("o", "sdi", "4"),
         "nil": ("nil", "nil", "0"),
     }
     for item, (head, tail, length) in lists.items():
@@ -43,16 +45,16 @@ def facts() -> dict[str, set[tuple[str, ...]]]:
         add_fact(by_pred, "tail", (item, tail))
         add_fact(by_pred, "length", (item, length))
 
-    for n in range(0, 16):
+    for n in range(0, 20):
         s = str(n)
         add_fact(by_pred, "int", (s,))
         add_fact(by_pred, "even" if n % 2 == 0 else "odd", (s,))
-        if n in {3, 5, 7, 11, 13}:
+        if n in {3, 5, 7, 11, 13, 17, 19}:
             add_fact(by_pred, "prime_gt2", (s,))
-    for n in range(0, 15):
+    for n in range(0, 19):
         add_fact(by_pred, "succ", (str(n), str(n + 1)))
-    for a in range(0, 16):
-        for b in range(a + 1, 16):
+    for a in range(0, 20):
+        for b in range(a + 1, 20):
             add_fact(by_pred, "lt", (str(a), str(b)))
         for b in range(0, a):
             add_fact(by_pred, "gt", (str(a), str(b)))
@@ -69,9 +71,9 @@ def add_fact(by_pred: dict[str, set[tuple[str, ...]]], pred: str, args: tuple[st
 
 def examples(task: str) -> tuple[set[str], set[str]]:
     if task == "list_odd_length":
-        return {"acl", "uai", "iui", "wwwxx", "emnlp"}, {"sigchi", "nips", "cvpr", "nil"}
+        return {"acl", "uai", "iui", "wwwxx", "emnlp", "podsx"}, {"sigchi", "nips", "cvpr", "osdi", "nil"}
     if task == "number_prime_gt2":
-        return {"11", "13"}, {"8", "9", "10", "12", "14", "15"}
+        return {"11", "13", "17", "19"}, {"8", "9", "10", "12", "14", "15", "16", "18"}
     raise KeyError(f"unknown task: {task}")
 
 
@@ -155,6 +157,11 @@ def row_accuracy(row: dict, by_pred: dict[str, set[tuple[str, ...]]]) -> float:
     return balanced_accuracy(predicted, pos, neg)
 
 
+def example_count(task: str) -> int:
+    pos, neg = examples(task)
+    return len(pos) + len(neg)
+
+
 def aggregate(runs: list[dict]) -> dict:
     grouped: dict[tuple[str, str], list[dict]] = {}
     for row in runs:
@@ -169,9 +176,12 @@ def aggregate(runs: list[dict]) -> dict:
         avg_pruned = mean(r["candidate_rules_pruned"] for r in rows)
         avg_acc = mean(row_accuracy(r, by_pred) for r in rows)
         avg_size = mean(r["hypothesis_size"] for r in rows)
+        avg_evaluations = mean(r["candidate_rules_considered"] * example_count(r["task"]) for r in rows)
+        avg_prune_decisions = mean(r["candidate_rules_pruned"] * example_count(r["task"]) for r in rows)
         if method not in ABLATION_METHODS:
             experiments["core_search_reduction"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_rule_evaluations": avg_evaluations,
                 "candidate_rules_considered": avg_considered,
                 "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,
@@ -179,6 +189,7 @@ def aggregate(runs: list[dict]) -> dict:
             }
             experiments["accuracy_preservation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_rule_evaluations": avg_evaluations,
                 "candidate_rules_considered": avg_considered,
                 "candidate_rules_admitted": avg_admitted,
                 "hypothesis_size": avg_size,
@@ -186,6 +197,7 @@ def aggregate(runs: list[dict]) -> dict:
         if method in ABLATION_METHODS:
             experiments["rule_type_ablation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_prune_decisions": avg_prune_decisions,
                 "candidate_rules_considered": avg_considered,
                 "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,

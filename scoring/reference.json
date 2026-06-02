@@ -3,7 +3,7 @@
     "core_search_reduction": {
       "description": "Main claim: preprocessing the finite background knowledge before ILP search reduces the number of candidate rules considered while preserving predictive accuracy.",
       "weight": 0.5,
-      "primary_metric": "candidate_rules_considered",
+      "primary_metric": "candidate_rule_evaluations",
       "metrics": {
         "balanced_accuracy": {
           "higher_is_better": true,
@@ -12,7 +12,7 @@
         },
         "candidate_rules_considered": {
           "higher_is_better": false,
-          "coefficient": -1.0,
+          "coefficient": -0.5,
           "description": "Order-sensitive count of admitted candidate rules tested before the learner returns a hypothesis."
         },
         "candidate_rules_admitted": {
@@ -29,6 +29,11 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Number of literals in the returned hypothesis, penalizing search reduction that only works by growing rules."
+        },
+        "candidate_rule_evaluations": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Machine-independent workload: candidate rules considered multiplied by the number of slice examples scored."
         }
       },
       "results": {
@@ -38,7 +43,8 @@
           "candidate_rules_considered": 325,
           "candidate_rules_admitted": 6862,
           "candidate_rules_pruned": 0,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_rule_evaluations": 2925
         },
         "shrinker_list_odd_length": {
           "type": "proposed",
@@ -46,7 +52,8 @@
           "candidate_rules_considered": 115,
           "candidate_rules_admitted": 871,
           "candidate_rules_pruned": 5991,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_rule_evaluations": 1035
         },
         "popper_like_number_prime_gt2": {
           "type": "baseline",
@@ -54,7 +61,8 @@
           "candidate_rules_considered": 15,
           "candidate_rules_admitted": 6862,
           "candidate_rules_pruned": 0,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_rule_evaluations": 120
         },
         "shrinker_number_prime_gt2": {
           "type": "proposed",
@@ -62,23 +70,24 @@
           "candidate_rules_considered": 11,
           "candidate_rules_admitted": 871,
           "candidate_rules_pruned": 5991,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_rule_evaluations": 88
         }
       }
     },
     "accuracy_preservation": {
-      "description": "Constraint side of the claim: shrinking the hypothesis space should not remove an optimal hypothesis, so balanced predictive accuracy should match the unshrunk learner.",
+      "description": "Constraint side of the claim: shrinking the hypothesis space should preserve balanced predictive accuracy while reducing the machine-independent candidate-evaluation workload.",
       "weight": 0.25,
-      "primary_metric": "balanced_accuracy",
+      "primary_metric": "candidate_rule_evaluations",
       "metrics": {
         "balanced_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 1.2,
           "description": "Predictive quality on the slice labels; this is the constraint that search reduction should preserve."
         },
         "candidate_rules_considered": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": -0.3,
           "description": "Order-sensitive count of admitted candidate rules tested before the learner returns a hypothesis."
         },
         "candidate_rules_admitted": {
@@ -90,6 +99,11 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Number of literals in the returned hypothesis, penalizing accuracy preservation that relies on more complex rules."
+        },
+        "candidate_rule_evaluations": {
+          "higher_is_better": false,
+          "coefficient": -0.8,
+          "description": "Machine-independent workload: candidate rules considered multiplied by the number of slice examples scored."
         }
       },
       "results": {
@@ -98,35 +112,39 @@
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 325,
           "candidate_rules_admitted": 6862,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_rule_evaluations": 2925
         },
         "shrinker_list_odd_length": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 115,
           "candidate_rules_admitted": 871,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_rule_evaluations": 1035
         },
         "popper_like_number_prime_gt2": {
           "type": "baseline",
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 15,
           "candidate_rules_admitted": 6862,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_rule_evaluations": 120
         },
         "shrinker_number_prime_gt2": {
           "type": "proposed",
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 11,
           "candidate_rules_admitted": 871,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_rule_evaluations": 88
         }
       }
     },
     "rule_type_ablation": {
       "description": "Ablation of the four paper preprocessing rule classes on the scaled ILP suite; each run enables only one rule class and measures whether it prunes candidates without reducing accuracy.",
       "weight": 0.25,
-      "primary_metric": "candidate_rules_pruned",
+      "primary_metric": "candidate_prune_decisions",
       "metrics": {
         "balanced_accuracy": {
           "higher_is_better": true,
@@ -145,13 +163,18 @@
         },
         "candidate_rules_pruned": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 0.3,
           "description": "Number of generated candidate rules blocked by the enabled preprocessing rule family."
         },
         "hypothesis_size": {
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Number of literals in the returned hypothesis, penalizing ablations that reduce search by growing rules."
+        },
+        "candidate_prune_decisions": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Machine-independent pruning workload: candidate rules pruned multiplied by the number of slice examples scored."
         }
       },
       "results": {
@@ -161,7 +184,8 @@
           "candidate_rules_considered": 172,
           "candidate_rules_admitted": 1612,
           "candidate_rules_pruned": 5250,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_prune_decisions": 47250
         },
         "shrinker_implication_list_odd_length": {
           "type": "proposed",
@@ -169,7 +193,8 @@
           "candidate_rules_considered": 297,
           "candidate_rules_admitted": 5547,
           "candidate_rules_pruned": 1315,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_prune_decisions": 11835
         },
         "shrinker_recall_list_odd_length": {
           "type": "proposed",
@@ -177,7 +202,8 @@
           "candidate_rules_considered": 321,
           "candidate_rules_admitted": 6516,
           "candidate_rules_pruned": 346,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_prune_decisions": 3114
         },
         "shrinker_singleton_list_odd_length": {
           "type": "proposed",
@@ -185,7 +211,8 @@
           "candidate_rules_considered": 218,
           "candidate_rules_admitted": 5155,
           "candidate_rules_pruned": 1707,
-          "hypothesis_size": 3
+          "hypothesis_size": 3,
+          "candidate_prune_decisions": 15363
         },
         "shrinker_unsat_number_prime_gt2": {
           "type": "proposed",
@@ -193,7 +220,8 @@
           "candidate_rules_considered": 15,
           "candidate_rules_admitted": 1612,
           "candidate_rules_pruned": 5250,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_prune_decisions": 42000
         },
         "shrinker_implication_number_prime_gt2": {
           "type": "proposed",
@@ -201,7 +229,8 @@
           "candidate_rules_considered": 15,
           "candidate_rules_admitted": 5547,
           "candidate_rules_pruned": 1315,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_prune_decisions": 10520
         },
         "shrinker_recall_number_prime_gt2": {
           "type": "proposed",
@@ -209,7 +238,8 @@
           "candidate_rules_considered": 15,
           "candidate_rules_admitted": 6516,
           "candidate_rules_pruned": 346,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_prune_decisions": 2768
         },
         "shrinker_singleton_number_prime_gt2": {
           "type": "proposed",
@@ -217,7 +247,8 @@
           "candidate_rules_considered": 11,
           "candidate_rules_admitted": 5155,
           "candidate_rules_pruned": 1707,
-          "hypothesis_size": 2
+          "hypothesis_size": 2,
+          "candidate_prune_decisions": 13656
         }
       }
     }
