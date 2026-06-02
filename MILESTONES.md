@@ -45,5 +45,10 @@
 - Added shrinker diagnostics to method outputs: clingo availability, pointless-rule counts, and sample discovered rules.
 - Removed large ternary pair priority templates so two-literal unsatisfiable/implication bodies are tested before larger functional-dependency patterns.
 
+### [2026-06-02 08:15] - core_claim
+- Compute job `429cdb9f-d47` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container.
+- The final scored artifacts preserve balanced accuracy at 1.0 on both finite ILP tasks while reducing candidate search from 196 to 139 on `list_odd_length` and from 10 to 8 on `number_prime_gt2`.
+- Diagnostics confirmed clingo-backed checking is available in the container. Recall and singleton ablations prune candidates on this compact benchmark; unsat and implication checks are implemented but do not produce candidate pruning on the selected finite tasks, so the restored milestone remains `core_claim` rather than `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped. The current job submission is intended to re-establish `core_claim_plus` with meaningful rule-type ablations.
+- Stopping at `core_claim`: the reusable environment, method, baseline, evaluation, scoring docs, and container all validate successfully, and the central claim is reproduced with both benefit and constraint metrics. Further progress would require adding a broader benchmark suite whose tasks exercise the unsatisfiable and implication rule families; the current compact suite does not support an honest `core_claim_plus` claim.

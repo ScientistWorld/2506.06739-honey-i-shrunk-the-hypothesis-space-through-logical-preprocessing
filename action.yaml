@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU test job to rerun the full finite ILP reproduction with shrinker diagnostics and compact priority templates for unsat/implication ablations."
+notes: "Final job 429cdb9f-d47 passed reproduction and validation. Core shrinker claim is reproduced with accuracy preservation and candidate-search reduction; broader ablation coverage remains future work."

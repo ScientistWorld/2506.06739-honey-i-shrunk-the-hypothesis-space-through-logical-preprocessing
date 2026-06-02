@@ -17,17 +17,19 @@ Corrected compute job `97ac99ae-0f4` passed. Its reproduced results are:
 
 These results support the central claim at small scale. I added priority ordering for paper-shaped shared-variable templates so the timeout-limited ASP stage can find unsatisfiable and implication-reducible rules early; a follow-up job is regenerating scores for `core_claim_plus`.
 
-Follow-up job `379b50b1-27a` passed validation but still saved zero unsat/implication pruning. I added diagnostics to the shrinker artifacts and simplified priority ordering so compact two-literal bodies are reached before larger ternary patterns. Local smoke testing with a 0.5 second preprocessing budget finds both unsatisfiable and implication-reducible rules.
+Follow-up job `379b50b1-27a` passed validation but still saved zero unsat/implication pruning. I added diagnostics to the shrinker artifacts and simplified priority ordering so compact two-literal bodies are reached before larger ternary patterns. Final job `429cdb9f-d47` passed the full reproduction and validation path in the container. It confirmed that clingo-backed checking is available, but the selected finite tasks still do not produce candidate pruning from the unsat-only or implication-only ablations.
 
 ## Remaining
 
-The reusable environment is complete at `core_claim_plus`. Higher milestones would require integrating the paper's full 419-task benchmark suite and comparing many more task families, which is outside the minimum validated core environment.
+The reusable environment is complete at `core_claim`. Higher milestones would require integrating a broader task suite that exercises all four preprocessing rule families, especially unsatisfiable and implication-reducible bodies. The full paper evaluates 419 tasks, so expanding task coverage is the natural next step for future agents.
 
 ## Issues
 
 An audit found that the previous rule/template enumeration was too narrow: it required every literal to contain the head variable. I fixed this by allowing all variable patterns and filtering whole bodies/rules by connectedness to the head variable.
 
 Job `97ac99ae-0f4` then showed the timeout-limited exhaustive stream reached no unsatisfiable or implication-reducible templates in the ablation budget. Job `379b50b1-27a` still showed zero unsat/implication pruning after the first priority attempt, so I added explicit diagnostics and made the priority ordering focus on compact two-literal bodies before larger templates.
+
+Job `429cdb9f-d47` showed the implementation and container are functioning, but also confirmed that the current benchmark does not exercise unsat/implication pruning in the candidate rules scored by the learner. This is documented as a coverage limitation rather than treated as a reproduced secondary claim.
 
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 
