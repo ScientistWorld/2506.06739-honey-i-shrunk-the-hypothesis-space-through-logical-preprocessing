@@ -44,6 +44,8 @@ The continuation audit found a more serious fidelity issue: the generator was Py
 
 After inspecting why unsat and implication ablations still showed zero pruning, I found a bug in the Clingo-backed background checks: they treated any stable model as a successful witness/counterexample rather than inspecting the shown atom. I fixed `method/asp_checks.py` so satisfiability checks require a shown `witness/0` and implication checks require absence of a shown `counterexample/0`. I also changed `method/shrinker.py` to retain only minimal pointless bodies, which preserves pruning semantics while avoiding redundant ASP constraints. A follow-up CPU job is needed to regenerate scores for this repaired shrinker.
 
+Follow-up job `4ad625c2-e58` failed before evaluation because a discovered pointless template instantiated a variable tuple that is outside the bounded generator's `vars/2` language. I fixed `method/asp_generate.py` so pointless-template instantiations are emitted only when every literal can match an admitted generated `blit/3` tuple.
+
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 
 ## Deviations from Paper

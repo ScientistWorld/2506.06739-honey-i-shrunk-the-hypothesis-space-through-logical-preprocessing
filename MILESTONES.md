@@ -22,3 +22,8 @@
 ### [2026-06-02 07:10] - core_claim_plus
 - Fixed Clingo witness/counterexample checks used by shrinker discovery and retained only minimal pointless bodies.
 - This may improve unsat/implication ablation coverage, but the milestone remains `core_claim_plus` until a follow-up job verifies the repaired shrinker outputs.
+
+### [2026-06-02 07:14] - core_claim_plus
+- Job `4ad625c2-e58` exposed a bounded-generator mismatch for pointless-rule variable tuples.
+- Fixed ASP constraint emission to skip pointless-template instantiations that cannot match the finite `vars/2` language.
+- Current verified milestone remains `core_claim_plus`; regenerated scores are still pending.

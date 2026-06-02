@@ -219,10 +219,19 @@ def _pointless_constraint_lines(
         body_vars = sorted({arg for atom in body for arg in atom.args if arg[:1].isupper()})
         for values in product(variables, repeat=len(body_vars)):
             subst = dict(zip(body_vars, values))
-            lines.append(f"pointless_inst(pi{inst_id},{len(body)}).")
+            instantiated: list[tuple[int, Atom, str]] = []
+            valid_for_generator = True
             for lit_id, atom in enumerate(body):
                 tuple_key = tuple(variable_ids[subst.get(arg, arg)] for arg in atom.args)
-                tuple_id = tuple_ids[tuple_key]
+                tuple_id = tuple_ids.get(tuple_key)
+                if tuple_id is None:
+                    valid_for_generator = False
+                    break
+                instantiated.append((lit_id, atom, tuple_id))
+            if not valid_for_generator:
+                continue
+            lines.append(f"pointless_inst(pi{inst_id},{len(body)}).")
+            for lit_id, atom, tuple_id in instantiated:
                 lines.append(f"pointless_lit(pi{inst_id},{lit_id},{atom.pred},{tuple_id}).")
             inst_id += 1
     if inst_id:

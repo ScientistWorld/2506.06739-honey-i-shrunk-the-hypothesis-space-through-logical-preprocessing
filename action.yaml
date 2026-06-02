@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU test job to regenerate scores after fixing Clingo witness/counterexample checks and minimal pointless-rule retention; compare is non-fatal so new reference values can be updated from artifacts."
+notes: "CPU test job to rerun repaired shrinker after skipping pointless-rule instantiations outside the bounded vars/2 generator language; compare remains non-fatal pending refreshed reference values."
