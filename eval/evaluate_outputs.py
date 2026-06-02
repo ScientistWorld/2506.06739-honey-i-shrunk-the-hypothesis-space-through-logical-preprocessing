@@ -29,29 +29,50 @@ def aggregate(runs: list[dict]) -> dict:
     for (task, method), rows in grouped.items():
         name = f"{method}_{task}"
         avg_considered = mean(r["candidate_rules_considered"] for r in rows)
+        avg_admitted = mean(r["candidate_rules_admitted"] for r in rows)
         avg_pruned = mean(r["candidate_rules_pruned"] for r in rows)
         avg_acc = mean(r["test_balanced_accuracy"] for r in rows)
         avg_size = mean(r["hypothesis_size"] for r in rows)
+        avg_evaluations = mean(
+            r["candidate_rules_considered"] * _example_count(r["task"]) for r in rows
+        )
+        avg_prune_decisions = mean(
+            r["candidate_rules_pruned"] * _example_count(r["task"]) for r in rows
+        )
         if method in {"popper_like", "shrinker"}:
             experiments["core_search_reduction"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_rule_evaluations": avg_evaluations,
                 "candidate_rules_considered": avg_considered,
+                "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,
                 "hypothesis_size": avg_size,
             }
             experiments["accuracy_preservation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_rule_evaluations": avg_evaluations,
                 "candidate_rules_considered": avg_considered,
+                "candidate_rules_admitted": avg_admitted,
                 "hypothesis_size": avg_size,
             }
         if method.startswith("shrinker_"):
             experiments["rule_type_ablation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
+                "candidate_prune_decisions": avg_prune_decisions,
                 "candidate_rules_considered": avg_considered,
+                "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,
                 "hypothesis_size": avg_size,
             }
     return {"experiments": experiments}
+
+
+def _example_count(task: str) -> int:
+    if task == "list_odd_length":
+        return 9
+    if task == "number_prime_gt2":
+        return 8
+    raise KeyError(f"unknown task: {task}")
 
 
 def main() -> None:

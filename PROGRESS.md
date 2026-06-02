@@ -57,6 +57,8 @@ Job `2891ba7f-42e` verified that the tuple-language fix works and that unsat/imp
 
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 
+Final packaging audit found that the default evaluator was lagging behind the train/test evaluators and omitted `candidate_rules_admitted`, `candidate_rule_evaluations`, and `candidate_prune_decisions` from `scoring/scores.json`. I updated `eval/evaluate_outputs.py`, regenerated `scoring/scores.json`, aligned `scoring/TARGETS.md` with `scoring/reference.json`, and local `python validate.py --compare` passed with all metrics present. A CPU verification job is being submitted to rerun the full reproduction and validation path inside the container.
+
 ## Deviations from Paper
 
 The paper evaluates Popper plus shrinker on 419 tasks across 1D-ARC, Alzheimer, IGGP, IMDB, list functions, trains, and Zendo. This reproduction uses a tracked finite benchmark with two small relational tasks because the full benchmark suite and full SWI-Prolog-backed Popper stack is larger than needed for the minimum reusable environment. The method itself is preserved at finite scale: the implementation performs the paper's preprocessing computations and injects the resulting constraints into an ASP candidate generator before hypothesis testing.

@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: core_claim
-notes: "Packaging audit passed: no external pre-existing artifacts are required, data/ilp_tasks.py is tracked, download.sh is a valid no-op, and validation passed."
+test: true
+milestone: secondary_claims
+notes: "CPU verification for final scoring-contract fix: rerun reproduction, default evaluator, validate.py --compare, and train/test slice evaluators inside the container."
