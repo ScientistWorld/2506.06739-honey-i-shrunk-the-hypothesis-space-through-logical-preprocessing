@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations
@@ -11,6 +12,7 @@ from time import perf_counter
 
 from data.ilp_tasks import body_predicates, examples_for_task, facts, types
 from method.logic import Atom, FactBase, Rule, balanced_accuracy
+from method.asp_checks import clingo_available
 from method.shrinker import shrinker, violates_shrinker
 
 
@@ -133,8 +135,19 @@ def learn(
         candidate_rules_pruned=pruned,
         hypothesis_size=(1 + len(rule.body)) if rule else 0,
         elapsed_seconds=perf_counter() - start,
-        shrinker_summary=shrink.to_json() if shrink is not None else None,
+        shrinker_summary=_shrinker_summary(shrink) if shrink is not None else None,
     )
+
+
+def _shrinker_summary(shrink) -> dict:
+    summary = shrink.to_json()
+    counts = Counter(rule.kind for rule in shrink.pointless_rules)
+    summary["diagnostics"] = {
+        "clingo_available": clingo_available(),
+        "pointless_rule_counts": dict(sorted(counts.items())),
+        "pointless_rule_examples": [rule.to_json() for rule in shrink.pointless_rules[:10]],
+    }
+    return summary
 
 
 def run_suite(

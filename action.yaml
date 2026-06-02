@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU test job to rerun the full finite ILP reproduction after prioritizing shared-variable ASP templates so unsat and implication ablations can be evaluated."
+notes: "CPU test job to rerun the full finite ILP reproduction with shrinker diagnostics and compact priority templates for unsat/implication ablations."

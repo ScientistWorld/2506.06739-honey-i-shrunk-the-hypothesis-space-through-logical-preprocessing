@@ -40,5 +40,10 @@
 - Added priority ordering for paper-shaped shared-variable templates before the exhaustive stream; a one-second smoke test found both unsatisfiable and implication-reducible rules.
 - Submitting another CPU job to verify whether this restores `core_claim_plus`.
 
+### [2026-06-02 08:05] - core_claim
+- Compute job `379b50b1-27a` passed validation but still reported zero unsat/implication ablation pruning in the saved artifacts.
+- Added shrinker diagnostics to method outputs: clingo availability, pointless-rule counts, and sample discovered rules.
+- Removed large ternary pair priority templates so two-literal unsatisfiable/implication bodies are tested before larger functional-dependency patterns.
+
 ## Stop Justification
 - Not stopped. The current job submission is intended to re-establish `core_claim_plus` with meaningful rule-type ablations.

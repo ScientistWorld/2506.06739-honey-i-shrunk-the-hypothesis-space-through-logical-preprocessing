@@ -17,6 +17,8 @@ Corrected compute job `97ac99ae-0f4` passed. Its reproduced results are:
 
 These results support the central claim at small scale. I added priority ordering for paper-shaped shared-variable templates so the timeout-limited ASP stage can find unsatisfiable and implication-reducible rules early; a follow-up job is regenerating scores for `core_claim_plus`.
 
+Follow-up job `379b50b1-27a` passed validation but still saved zero unsat/implication pruning. I added diagnostics to the shrinker artifacts and simplified priority ordering so compact two-literal bodies are reached before larger ternary patterns. Local smoke testing with a 0.5 second preprocessing budget finds both unsatisfiable and implication-reducible rules.
+
 ## Remaining
 
 The reusable environment is complete at `core_claim_plus`. Higher milestones would require integrating the paper's full 419-task benchmark suite and comparing many more task families, which is outside the minimum validated core environment.
@@ -25,7 +27,7 @@ The reusable environment is complete at `core_claim_plus`. Higher milestones wou
 
 An audit found that the previous rule/template enumeration was too narrow: it required every literal to contain the head variable. I fixed this by allowing all variable patterns and filtering whole bodies/rules by connectedness to the head variable.
 
-Job `97ac99ae-0f4` then showed the timeout-limited exhaustive stream reached no unsatisfiable or implication-reducible templates in the ablation budget. I fixed this by yielding paper-shaped shared-variable templates first, then continuing exhaustive enumeration.
+Job `97ac99ae-0f4` then showed the timeout-limited exhaustive stream reached no unsatisfiable or implication-reducible templates in the ablation budget. Job `379b50b1-27a` still showed zero unsat/implication pruning after the first priority attempt, so I added explicit diagnostics and made the priority ordering focus on compact two-literal bodies before larger templates.
 
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 

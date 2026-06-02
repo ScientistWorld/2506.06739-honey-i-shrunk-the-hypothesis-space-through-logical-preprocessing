@@ -174,7 +174,6 @@ def _priority_template_combos(
 
     unary = preds_by_arity.get(1, [])
     binary = preds_by_arity.get(2, [])
-    ternary = preds_by_arity.get(3, [])
     for var in variables:
         for p, q in product(unary, unary):
             yield (Atom(p, (var,)), Atom(q, (var,)))
@@ -186,10 +185,6 @@ def _priority_template_combos(
             for p, q in product(binary, binary):
                 yield (Atom(p, (x, y)), Atom(q, (y, x)))
                 yield (Atom(p, (x, y)), Atom(q, (x, y)))
-            for p, q in product(ternary, ternary):
-                for z in variables:
-                    if z not in {x, y}:
-                        yield (Atom(p, (x, y, z)), Atom(q, (x, y, z)))
 
     if max_size >= 3:
         for x, y, z in product(variables, repeat=3):
