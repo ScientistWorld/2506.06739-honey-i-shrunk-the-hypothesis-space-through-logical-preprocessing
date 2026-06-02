@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Rerun train/test evaluators with example-scaled workload metrics; populate scores_train.json and scores_test.json."
+notes: "Artifact-based train/test split with independent rule accuracy checks and example-scaled workload primaries; 48 train metrics, 48 test metrics; primary train/test gaps are nonzero while balanced accuracy remains 1.0 as the preservation constraint."
