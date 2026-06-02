@@ -16,14 +16,14 @@
         },
         "shrinker_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 217,
-          "candidate_rules_pruned": 1893,
+          "candidate_rules_considered": 115,
+          "candidate_rules_pruned": 5991,
           "hypothesis_size": 3
         },
         "shrinker_number_prime_gt2": {
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 11,
-          "candidate_rules_pruned": 1893,
+          "candidate_rules_pruned": 5991,
           "hypothesis_size": 2
         }
       }
@@ -42,7 +42,7 @@
         },
         "shrinker_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 217,
+          "candidate_rules_considered": 115,
           "hypothesis_size": 3
         },
         "shrinker_number_prime_gt2": {
@@ -56,14 +56,14 @@
       "results": {
         "shrinker_unsat_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 325,
-          "candidate_rules_pruned": 0,
+          "candidate_rules_considered": 172,
+          "candidate_rules_pruned": 5250,
           "hypothesis_size": 3
         },
         "shrinker_implication_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 325,
-          "candidate_rules_pruned": 0,
+          "candidate_rules_considered": 297,
+          "candidate_rules_pruned": 1315,
           "hypothesis_size": 3
         },
         "shrinker_recall_list_odd_length": {
@@ -81,13 +81,13 @@
         "shrinker_unsat_number_prime_gt2": {
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 15,
-          "candidate_rules_pruned": 0,
+          "candidate_rules_pruned": 5250,
           "hypothesis_size": 2
         },
         "shrinker_implication_number_prime_gt2": {
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 15,
-          "candidate_rules_pruned": 0,
+          "candidate_rules_pruned": 1315,
           "hypothesis_size": 2
         },
         "shrinker_recall_number_prime_gt2": {
