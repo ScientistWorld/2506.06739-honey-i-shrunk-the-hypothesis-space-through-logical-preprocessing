@@ -6,7 +6,7 @@ The workspace contains a complete scaled reproduction of the paper's method. `me
 
 ## Results
 
-Compute job `8a3e06c3-e40` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container.
+Compute jobs `8a3e06c3-e40` and `a37d8dd2-263` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container. The second job verified the expanded ablation suite.
 
 - `list_odd_length`: baseline balanced accuracy 1.0 with 166 candidate rules considered; shrinker balanced accuracy 1.0 with 100 considered and 66 pruned.
 - `number_prime_gt2`: baseline balanced accuracy 1.0 with 10 candidate rules considered; shrinker balanced accuracy 1.0 with 8 considered and 2 pruned.
@@ -17,7 +17,7 @@ These results support the central claim at small scale: the restricted hypothesi
 
 ## Remaining
 
-The next step is a CPU test job for the expanded ablation suite. If it passes, the appropriate milestone is `core_claim_plus` because the environment will cover the core result plus an additional preprocessing-rule axis.
+The reusable environment is complete at `core_claim_plus`. Higher milestones would require integrating the paper's full 419-task benchmark suite and comparing many more task families, which is outside the minimum validated core environment.
 
 ## Issues
 

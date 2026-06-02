@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -18,5 +18,10 @@
 - The scaled reproduction supports the central claim: shrinker preprocessing reduces candidate-rule search on both tasks while preserving balanced accuracy.
 - Added a rule-type ablation experiment to push beyond the minimum core-claim result.
 
+### [2026-06-02 06:34] - core_claim_plus
+- Reviewed compute job `a37d8dd2-263`; it exited successfully and `validate.py --compare` passed inside the container.
+- Verified the expanded `rule_type_ablation` experiment for unsat, implication, recall, and singleton preprocessing classes.
+- The environment now reproduces the core search-reduction claim plus an additional ablation axis from the paper's evaluation questions.
+
 ## Stop Justification
-- Not stopped. Current submission is for compute-environment validation of the expanded ablation suite.
+- Stopping at `core_claim_plus`: the CPU-only symbolic reproduction is packaged, validated in the compute container, and covers the central claim plus a secondary ablation axis. Reproducing the full 419-task paper benchmark would require substantially more benchmark integration than is needed for this reusable core environment.
