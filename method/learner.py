@@ -53,15 +53,27 @@ def enumerate_rules(max_body: int = 3, max_vars: int = 4) -> list[Rule]:
             3: [("A", "B", "C"), ("B", "C", "A"), ("A", "B", "D")],
         }[arity]
         for args in patterns:
-            if "A" in args:
-                atoms.append(Atom(pred, args))
+            atoms.append(Atom(pred, args))
     out: dict[tuple[str, tuple[Atom, ...]], Rule] = {}
     for size in range(1, max_body + 1):
         for combo in combinations(atoms, size):
             rule = Rule("target", ("A",), tuple(combo))
-            if len(rule.variables()) <= max_vars:
+            if len(rule.variables()) <= max_vars and _connected_rule(rule):
                 out[rule.canonical_key()] = Rule("target", ("A",), rule.canonical_body())
     return sorted(out.values(), key=lambda r: (len(r.body), str(r)))
+
+
+def _connected_rule(rule: Rule) -> bool:
+    reachable = set(rule.head_args)
+    changed = True
+    while changed:
+        changed = False
+        for atom in rule.body:
+            atom_vars = atom.variables()
+            if reachable & atom_vars and not atom_vars <= reachable:
+                reachable |= atom_vars
+                changed = True
+    return all(atom.variables() <= reachable for atom in rule.body)
 
 
 @lru_cache(maxsize=4)

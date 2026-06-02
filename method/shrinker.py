@@ -92,6 +92,8 @@ def find_unsat_impli(
         if not batch:
             break
         for body in batch:
+            if monotonic() - start_time >= timeout:
+                break
             if not _body_satisfiable(bk, body, use_asp):
                 key = ("unsat", canonical_body(body))
                 found[key] = PointlessRule("unsat", key[1], "body has no closed-world grounding")
@@ -129,8 +131,7 @@ def build_templates(
     for pred in bk.preds():
         arity = bk.arity(pred)
         for args in product(active_vars, repeat=arity):
-            if "A" in args:
-                atoms.append(Atom(pred, tuple(args)))
+            atoms.append(Atom(pred, tuple(args)))
     atoms = sorted(set(atoms), key=str)
 
     seen: set[tuple[Atom, ...]] = set()
@@ -243,7 +244,19 @@ def _body_vars(body: Iterable[Atom]) -> set[str]:
 
 
 def _connected_to_head(body: Iterable[Atom], head_var: str) -> bool:
-    return any(head_var in atom.args for atom in body)
+    atoms = list(body)
+    if not any(head_var in atom.args for atom in atoms):
+        return False
+    reachable = {head_var}
+    changed = True
+    while changed:
+        changed = False
+        for atom in atoms:
+            atom_vars = atom.variables()
+            if reachable & atom_vars and not atom_vars <= reachable:
+                reachable |= atom_vars
+                changed = True
+    return all(atom.variables() <= reachable for atom in atoms)
 
 
 def _contains_subrule(body: tuple[Atom, ...], sub: tuple[Atom, ...]) -> bool:

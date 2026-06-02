@@ -6,7 +6,7 @@ The workspace contains a complete scaled reproduction of the paper's method. `me
 
 ## Results
 
-Earlier compute jobs `8a3e06c3-e40` and `a37d8dd2-263` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container. After an implementation audit, I tightened the shrinker to use clingo-backed ASP checks and bounded exhaustive template generation. The earlier scores below describe the prior finite run; a new compute job is regenerating the evidence for the tightened implementation.
+Earlier compute jobs `8a3e06c3-e40` and `a37d8dd2-263` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container. After an implementation audit, I tightened the shrinker to use clingo-backed ASP checks and bounded exhaustive template generation. I also fixed candidate connectedness so literals may introduce non-head variables, which is required for rules such as `length(A,B), odd(B)`. The earlier scores below describe the prior finite run; a new compute job is regenerating the evidence for the tightened implementation.
 
 - `list_odd_length`: baseline balanced accuracy 1.0 with 166 candidate rules considered; shrinker balanced accuracy 1.0 with 100 considered and 66 pruned.
 - `number_prime_gt2`: baseline balanced accuracy 1.0 with 10 candidate rules considered; shrinker balanced accuracy 1.0 with 8 considered and 2 pruned.
@@ -21,7 +21,7 @@ The reusable environment is complete at `core_claim_plus`. Higher milestones wou
 
 ## Issues
 
-Initial rule/template enumeration was too broad for a quick benchmark. I constrained it to the explicit template families described in the paper and a compact task-language generator.
+An audit found that the previous rule/template enumeration was too narrow: it required every literal to contain the head variable. I fixed this by allowing all variable patterns and filtering whole bodies/rules by connectedness to the head variable.
 
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 
