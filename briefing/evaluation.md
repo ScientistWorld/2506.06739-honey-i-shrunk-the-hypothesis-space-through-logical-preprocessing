@@ -1,15 +1,19 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Balanced accuracy is the benefit metric:
+
+`0.5 * (TP / (TP + FN) + TN / (TN + FP))`
+
+The primary search-effort metric is `candidate_rules_considered`, the count of generated candidate rules tested by the learner before it returns its best hypothesis. This replaces wall-clock time because hardware varies across compute nodes. `candidate_rules_pruned` measures how many candidate rules were removed by preprocessing constraints. `hypothesis_size` counts the head literal plus body literals and guards against improving search by returning larger or less minimal hypotheses.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The baseline is the same finite rule-search learner without preprocessing constraints. The target method should match the baseline's balanced accuracy and lower `candidate_rules_considered`.
+
+The paper reports the large-scale target qualitatively and quantitatively: preprocessing decreased learning times on 170 of 419 tasks with a mean decrease of 17 minutes, with no significant predictive-accuracy difference on most tasks. This reproduction uses a small tracked finite benchmark so the environment can be run quickly and repeatedly.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/reproduce.sh` to generate baseline and preprocessed learner artifacts. Then run `scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run`; evaluation reads only `results.json` artifacts and writes `scoring/scores.json`.

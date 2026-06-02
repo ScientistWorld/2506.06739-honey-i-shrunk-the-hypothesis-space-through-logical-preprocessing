@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+mkdir -p checkpoints
+python -m baseline.run_baseline
+bash scripts/evaluate.sh checkpoints/baseline_run

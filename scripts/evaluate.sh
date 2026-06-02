@@ -26,5 +26,8 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -eq 0 ]; then
+  set -- checkpoints/baseline_run checkpoints/shrinker_run
+fi
+
+python -m eval.evaluate_outputs "$@" --output scoring/scores.json

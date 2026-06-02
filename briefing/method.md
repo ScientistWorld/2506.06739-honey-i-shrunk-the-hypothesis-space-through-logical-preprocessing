@@ -1,15 +1,20 @@
 # Paper's Method
 
-How the paper approaches the problem, i.e. the paper's core contributions.
-
 ## Key Contribution
 
-<!-- What is the paper's main contribution? -->
+The paper introduces `shrinker`, a preprocessing system for ILP. It uses only background knowledge, before seeing the training examples for a particular task, to identify body patterns that cannot appear in an optimal definite-clause hypothesis.
 
 ## Approach
 
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
+The method finds four classes of pointless rules:
+
+- Unsatisfiable rules, whose bodies have no grounding in the closed-world background knowledge.
+- Implication-reducible rules, where a captured body literal is entailed by the remaining body literals.
+- Recall-reducible rules, where background relation recall/functionality means multiple literals force variable equalities and one literal is redundant.
+- Singleton-reducible rules, where a total relation literal contains variables that otherwise occur only once.
+
+The discovered patterns are converted to constraints on the ILP hypothesis generator, so the learner never searches hypotheses containing these non-optimal rule bodies. The paper instantiates this by bootstrapping Popper, a constraint-based ILP system.
 
 ## Main Claims
 
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The central claim is that background-knowledge preprocessing can substantially reduce ILP learning time while maintaining predictive accuracy and preserving optimal hypotheses. Secondary claims are that each pointless-rule type can contribute to speedups, and that increasing preprocessing time can help but 10 seconds is often enough.

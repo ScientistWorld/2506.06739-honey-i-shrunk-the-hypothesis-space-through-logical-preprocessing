@@ -10,5 +10,6 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p checkpoints
+python -m method.learner --output checkpoints/shrinker_run --method
+bash scripts/evaluate.sh checkpoints/shrinker_run

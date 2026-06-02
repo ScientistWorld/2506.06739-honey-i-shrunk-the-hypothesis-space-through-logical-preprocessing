@@ -1,0 +1,56 @@
+{
+  "experiments": {
+    "core_search_reduction": {
+      "results": {
+        "popper_like_list_odd_length": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 166,
+          "candidate_rules_pruned": 0,
+          "hypothesis_size": 3
+        },
+        "popper_like_number_prime_gt2": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 10,
+          "candidate_rules_pruned": 0,
+          "hypothesis_size": 2
+        },
+        "shrinker_list_odd_length": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 100,
+          "candidate_rules_pruned": 66,
+          "hypothesis_size": 3
+        },
+        "shrinker_number_prime_gt2": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 8,
+          "candidate_rules_pruned": 2,
+          "hypothesis_size": 2
+        }
+      }
+    },
+    "accuracy_preservation": {
+      "results": {
+        "popper_like_list_odd_length": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 166,
+          "hypothesis_size": 3
+        },
+        "popper_like_number_prime_gt2": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 10,
+          "hypothesis_size": 2
+        },
+        "shrinker_list_odd_length": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 100,
+          "hypothesis_size": 3
+        },
+        "shrinker_number_prime_gt2": {
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 8,
+          "hypothesis_size": 2
+        }
+      }
+    }
+  }
+}

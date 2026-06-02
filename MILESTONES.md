@@ -1,21 +1,17 @@
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: method_runs**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 00:00] - none
+- Started reproduction work.
+- Read the paper markdown and identified the core method: shrinking ILP hypothesis spaces by finding unsatisfiable, implication-reducible, recall-reducible, and singleton-reducible rules from background knowledge.
+
+### [2026-06-02 00:00] - method_runs
+- Implemented a finite closed-world ILP benchmark with tracked background facts and two relational concept-learning tasks.
+- Implemented shrinker-style preprocessing and a Popper-like finite rule search that consumes the discovered constraints.
+- Local smoke run completed end to end and wrote `scoring/scores.json`; submitted CPU test job is intended to verify the same pipeline in the compute environment before claiming `core_claim`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. Current submission is for compute-environment validation.

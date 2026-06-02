@@ -1,0 +1,134 @@
+"""Finite rule-search learner used to measure shrinker preprocessing effects."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import combinations
+import json
+from pathlib import Path
+from time import perf_counter
+
+from data.ilp_tasks import body_predicates, examples_for_task, facts, types
+from method.logic import Atom, FactBase, Rule, balanced_accuracy
+from method.shrinker import shrinker, violates_shrinker
+
+
+@dataclass
+class LearnResult:
+    method: str
+    task: str
+    rule: Rule | None
+    train_balanced_accuracy: float
+    test_balanced_accuracy: float
+    candidate_rules_considered: int
+    candidate_rules_pruned: int
+    hypothesis_size: int
+    elapsed_seconds: float
+    shrinker_summary: dict | None
+
+    def to_json(self) -> dict:
+        return {
+            "method": self.method,
+            "task": self.task,
+            "rule": str(self.rule) if self.rule else None,
+            "train_balanced_accuracy": self.train_balanced_accuracy,
+            "test_balanced_accuracy": self.test_balanced_accuracy,
+            "candidate_rules_considered": self.candidate_rules_considered,
+            "candidate_rules_pruned": self.candidate_rules_pruned,
+            "hypothesis_size": self.hypothesis_size,
+            "elapsed_seconds": self.elapsed_seconds,
+            "shrinker_summary": self.shrinker_summary,
+        }
+
+
+def enumerate_rules(max_body: int = 3, max_vars: int = 4) -> list[Rule]:
+    bk = FactBase(facts())
+    atoms = []
+    for pred in body_predicates():
+        arity = bk.arity(pred)
+        patterns = {
+            1: [("A",), ("B",)],
+            2: [("A", "B"), ("B", "A"), ("B", "C"), ("A", "C")],
+            3: [("A", "B", "C"), ("B", "C", "A"), ("A", "B", "D")],
+        }[arity]
+        for args in patterns:
+            if "A" in args:
+                atoms.append(Atom(pred, args))
+    out: dict[tuple[str, tuple[Atom, ...]], Rule] = {}
+    for size in range(1, max_body + 1):
+        for combo in combinations(atoms, size):
+            rule = Rule("target", ("A",), tuple(combo))
+            if len(rule.variables()) <= max_vars:
+                out[rule.canonical_key()] = Rule("target", ("A",), rule.canonical_body())
+    return sorted(out.values(), key=lambda r: (len(r.body), str(r)))
+
+
+def learn(
+    task_name: str,
+    use_shrinker: bool,
+    kinds: set[str] | None = None,
+    max_body: int = 3,
+    max_vars: int = 4,
+) -> LearnResult:
+    start = perf_counter()
+    task = examples_for_task(task_name)
+    bk = FactBase(facts())
+    shrink = shrinker(bk, types(), max_size=3, max_vars=6, batch_size=1000, timeout=10.0)
+    rules = enumerate_rules(max_body=max_body, max_vars=max_vars)
+    best: tuple[tuple[int, int], Rule | None, float, float] = ((10**9, 10**9), None, 0.0, 0.0)
+    considered = 0
+    pruned = 0
+    for rule in rules:
+        if use_shrinker and violates_shrinker(rule, shrink, kinds=kinds):
+            pruned += 1
+            continue
+        considered += 1
+        entailed = bk.entails_unary(rule)
+        fp = len(entailed & task.train_neg)
+        fn = len(task.train_pos - entailed)
+        train_ba = balanced_accuracy(entailed, task.train_pos, task.train_neg)
+        test_ba = balanced_accuracy(entailed, task.test_pos, task.test_neg)
+        cost = (fp + fn, 1 + len(rule.body))
+        if cost < best[0]:
+            best = (cost, rule, train_ba, test_ba)
+            if cost[0] == 0:
+                break
+    rule = best[1]
+    return LearnResult(
+        method="shrinker" if use_shrinker else "popper_like",
+        task=task_name,
+        rule=rule,
+        train_balanced_accuracy=best[2],
+        test_balanced_accuracy=best[3],
+        candidate_rules_considered=considered,
+        candidate_rules_pruned=pruned,
+        hypothesis_size=(1 + len(rule.body)) if rule else 0,
+        elapsed_seconds=perf_counter() - start,
+        shrinker_summary=shrink.to_json() if use_shrinker else None,
+    )
+
+
+def run_suite(output: Path, include_baseline: bool = True, include_method: bool = True) -> None:
+    output.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for task in ("list_odd_length", "number_prime_gt2"):
+        if include_baseline:
+            rows.append(learn(task, use_shrinker=False).to_json())
+        if include_method:
+            rows.append(learn(task, use_shrinker=True).to_json())
+    (output / "results.json").write_text(json.dumps({"runs": rows}, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=Path("checkpoints/shrinker_run"))
+    parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--method", action="store_true")
+    args = parser.parse_args()
+    run_suite(
+        args.output,
+        include_baseline=args.baseline or not args.method,
+        include_method=args.method or not args.baseline,
+    )

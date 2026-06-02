@@ -18,7 +18,7 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+mkdir -p checkpoints scoring
+python -m method.learner --output checkpoints/baseline_run --baseline
+python -m method.learner --output checkpoints/shrinker_run --method
+bash scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run
