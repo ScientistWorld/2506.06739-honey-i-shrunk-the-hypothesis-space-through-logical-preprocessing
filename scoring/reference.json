@@ -1,9 +1,131 @@
 {
   "experiments": {
+    "paper_reported_main_summary": {
+      "description": "Paper-reported aggregate Q1 result over 419 tasks with 10 seconds of shrinker preprocessing and a 60 minute Popper learning limit.",
+      "notes": "Reference-only paper summary from Section 5.2.1. This compact gym does not rerun the full 419-task suite, so reproduced scores are reported under the scaled benchmark experiments below.",
+      "weight": 0.15,
+      "primary_metric": "tasks_time_decreased",
+      "metrics": {
+        "tasks_total": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of paper tasks in the aggregate study."
+        },
+        "tasks_time_decreased": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Number of tasks where shrinker significantly reduced learning time."
+        },
+        "tasks_time_increased": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Number of tasks where shrinker significantly increased learning time."
+        },
+        "mean_decrease_minutes": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean learning-time decrease on improved tasks, in minutes."
+        },
+        "mean_increase_seconds": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean learning-time increase on worsened tasks, in seconds."
+        },
+        "accuracy_increase_tasks": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Number of tasks where balanced predictive accuracy significantly increased."
+        },
+        "accuracy_decrease_tasks": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Number of tasks where balanced predictive accuracy significantly decreased."
+        }
+      },
+      "results": {
+        "shrinker_10s_reported": {
+          "type": "proposed",
+          "tasks_total": 419,
+          "tasks_time_decreased": 170,
+          "tasks_time_increased": 3,
+          "mean_decrease_minutes": 17,
+          "mean_increase_seconds": 2,
+          "accuracy_increase_tasks": 11,
+          "accuracy_decrease_tasks": 8
+        }
+      }
+    },
+    "paper_reported_rule_type_summary": {
+      "description": "Paper-reported Q2 ablation summary for using one pointless-rule class at a time over the 419-task suite.",
+      "notes": "Reference-only aggregate numbers from Section 5.2.2. The runnable scaled ablation is scored separately under rule_type_ablation.",
+      "weight": 0.1,
+      "primary_metric": "tasks_time_decreased",
+      "metrics": {
+        "tasks_total": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of paper tasks in the ablation study."
+        },
+        "tasks_time_decreased": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Number of tasks where the enabled rule class significantly reduced learning time."
+        },
+        "tasks_time_increased": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Number of tasks where the enabled rule class significantly increased learning time."
+        },
+        "mean_decrease_minutes": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean learning-time decrease on improved tasks, in minutes."
+        },
+        "mean_increase_seconds": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean learning-time increase on worsened tasks, in seconds."
+        }
+      },
+      "results": {
+        "shrinker_unsat_reported": {
+          "type": "proposed",
+          "tasks_total": 419,
+          "tasks_time_decreased": 40,
+          "tasks_time_increased": 5,
+          "mean_decrease_minutes": 2,
+          "mean_increase_seconds": 20
+        },
+        "shrinker_implication_reported": {
+          "type": "proposed",
+          "tasks_total": 419,
+          "tasks_time_decreased": 139,
+          "tasks_time_increased": 5,
+          "mean_decrease_minutes": 17,
+          "mean_increase_seconds": 8
+        },
+        "shrinker_recall_reported": {
+          "type": "proposed",
+          "tasks_total": 419,
+          "tasks_time_decreased": 64,
+          "tasks_time_increased": 4,
+          "mean_decrease_minutes": 3,
+          "mean_increase_seconds": 60
+        },
+        "shrinker_singleton_reported": {
+          "type": "proposed",
+          "tasks_total": 419,
+          "tasks_time_decreased": 57,
+          "tasks_time_increased": 4,
+          "mean_decrease_minutes": 2,
+          "mean_increase_seconds": 47
+        }
+      }
+    },
     "core_search_reduction": {
       "description": "Main claim: preprocessing the finite background knowledge before ILP search reduces the number of candidate rules considered while preserving predictive accuracy.",
       "notes": "The paper reports this claim primarily as wall-clock learning-time reductions over 419 tasks. This gym uses machine-independent candidate counts on a scaled finite benchmark, so these reference values are verified scaled-environment targets rather than literal paper table values.",
-      "weight": 0.5,
+      "weight": 0.35,
       "primary_metric": "candidate_rule_evaluations",
       "metrics": {
         "balanced_accuracy": {
@@ -79,7 +201,7 @@
     "accuracy_preservation": {
       "description": "Constraint side of the claim: shrinking the hypothesis space should preserve balanced predictive accuracy while reducing the machine-independent candidate-evaluation workload.",
       "notes": "The original paper reports no significant predictive-accuracy loss across most full-scale tasks. This scaled benchmark records the same constraint as balanced accuracy plus candidate-evaluation workload.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "candidate_rule_evaluations",
       "metrics": {
         "balanced_accuracy": {
@@ -146,7 +268,7 @@
     "rule_type_ablation": {
       "description": "Ablation of the four paper preprocessing rule classes on the scaled ILP suite; each run enables only one rule class and measures whether it prunes candidates without reducing accuracy.",
       "notes": "The paper studies multiple rule classes in a larger system. These values are from the verified compact benchmark and are included to expose whether each scored variant contributes candidate pruning while preserving accuracy.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "candidate_prune_decisions",
       "metrics": {
         "balanced_accuracy": {

@@ -4,6 +4,8 @@
 
 The workspace contains a scaled implementation of the paper's preprocessing method. `method/shrinker.py` discovers the four pointless-rule families from finite background knowledge. `method/asp_generate.py` now generates bounded single-rule hypotheses as Clingo models over Popper-style `blit/3` choice atoms, then injects shrinker constraints into that generator before any hypothesis testing. `method/learner.py` tests the admitted rules with and without preprocessing. `eval/evaluate_outputs.py` reads only produced artifacts and writes `scoring/scores.json`.
 
+`scoring/reference.json` includes two reference-only experiments with the paper's reported aggregate Q1 and Q2 numbers over 419 tasks. The reproduced `scores.json` intentionally contains only the scaled experiments actually run in this workspace.
+
 ## Results
 
 Earlier compute jobs `8a3e06c3-e40` and `a37d8dd2-263` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container. After an implementation audit, I tightened the shrinker to use clingo-backed ASP checks and bounded exhaustive template generation. I also fixed candidate connectedness so literals may introduce non-head variables, which is required for rules such as `length(A,B), odd(B)`.
