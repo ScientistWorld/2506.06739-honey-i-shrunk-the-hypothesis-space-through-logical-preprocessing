@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -30,5 +30,15 @@
 - Added an inner timeout check for clingo template batches so preprocessing respects the paper-style time budget.
 - Verified locally that the expected `length(A,B), odd(B)` candidate is enumerated and solves the list task in the unshrunk baseline.
 
+### [2026-06-02 07:45] - core_claim
+- Compute job `97ac99ae-0f4` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container.
+- Corrected reproduction preserved balanced accuracy at 1.0 on both tasks.
+- Full shrinker reduced candidate search from 196 to 139 on `list_odd_length` and from 10 to 8 on `number_prime_gt2`.
+
+### [2026-06-02 07:55] - core_claim
+- Audit of job `97ac99ae-0f4` showed unsat-only and implication-only ablations pruned zero candidates because timeout-limited exhaustive enumeration reached low-value templates first.
+- Added priority ordering for paper-shaped shared-variable templates before the exhaustive stream; a one-second smoke test found both unsatisfiable and implication-reducible rules.
+- Submitting another CPU job to verify whether this restores `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped. The current job submission is intended to re-establish `core_claim`/`core_claim_plus` with the tightened implementation.
+- Not stopped. The current job submission is intended to re-establish `core_claim_plus` with meaningful rule-type ablations.

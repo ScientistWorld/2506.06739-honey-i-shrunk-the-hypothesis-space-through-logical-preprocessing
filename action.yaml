@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU test job to rerun the full finite ILP reproduction after fixing connected rule/template enumeration and enforcing clingo preprocessing timeout."
+milestone: core_claim
+notes: "CPU test job to rerun the full finite ILP reproduction after prioritizing shared-variable ASP templates so unsat and implication ablations can be evaluated."

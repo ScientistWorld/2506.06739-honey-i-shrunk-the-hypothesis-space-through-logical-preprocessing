@@ -6,14 +6,16 @@ The workspace contains a complete scaled reproduction of the paper's method. `me
 
 ## Results
 
-Earlier compute jobs `8a3e06c3-e40` and `a37d8dd2-263` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container. After an implementation audit, I tightened the shrinker to use clingo-backed ASP checks and bounded exhaustive template generation. I also fixed candidate connectedness so literals may introduce non-head variables, which is required for rules such as `length(A,B), odd(B)`. The earlier scores below describe the prior finite run; a new compute job is regenerating the evidence for the tightened implementation.
+Earlier compute jobs `8a3e06c3-e40` and `a37d8dd2-263` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container. After an implementation audit, I tightened the shrinker to use clingo-backed ASP checks and bounded exhaustive template generation. I also fixed candidate connectedness so literals may introduce non-head variables, which is required for rules such as `length(A,B), odd(B)`.
 
-- `list_odd_length`: baseline balanced accuracy 1.0 with 166 candidate rules considered; shrinker balanced accuracy 1.0 with 100 considered and 66 pruned.
+Corrected compute job `97ac99ae-0f4` passed. Its reproduced results are:
+
+- `list_odd_length`: baseline balanced accuracy 1.0 with 196 candidate rules considered; shrinker balanced accuracy 1.0 with 139 considered and 57 pruned.
 - `number_prime_gt2`: baseline balanced accuracy 1.0 with 10 candidate rules considered; shrinker balanced accuracy 1.0 with 8 considered and 2 pruned.
-- Rule-type ablation, `list_odd_length`: unsat-only pruned 19 candidates, implication-only pruned 5, recall-only pruned 3, and singleton-only pruned 47, all with balanced accuracy 1.0.
+- Rule-type ablation, `list_odd_length`: recall-only pruned 3 candidates and singleton-only pruned 56, all with balanced accuracy 1.0. The unsat-only and implication-only ablations pruned zero under exhaustive timeout ordering.
 - Rule-type ablation, `number_prime_gt2`: singleton-only pruned 2 candidates; the other individual rule classes did not prune this compact task, and all maintained balanced accuracy 1.0.
 
-These earlier results supported the central claim at small scale. The milestone has been temporarily lowered to `method_runs` until the tightened implementation is verified by a fresh compute job.
+These results support the central claim at small scale. I added priority ordering for paper-shaped shared-variable templates so the timeout-limited ASP stage can find unsatisfiable and implication-reducible rules early; a follow-up job is regenerating scores for `core_claim_plus`.
 
 ## Remaining
 
@@ -22,6 +24,8 @@ The reusable environment is complete at `core_claim_plus`. Higher milestones wou
 ## Issues
 
 An audit found that the previous rule/template enumeration was too narrow: it required every literal to contain the head variable. I fixed this by allowing all variable patterns and filtering whole bodies/rules by connectedness to the head variable.
+
+Job `97ac99ae-0f4` then showed the timeout-limited exhaustive stream reached no unsatisfiable or implication-reducible templates in the ablation budget. I fixed this by yielding paper-shaped shared-variable templates first, then continuing exhaustive enumeration.
 
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 

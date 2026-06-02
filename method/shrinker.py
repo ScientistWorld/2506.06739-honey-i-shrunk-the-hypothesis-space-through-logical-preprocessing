@@ -135,6 +135,15 @@ def build_templates(
     atoms = sorted(set(atoms), key=str)
 
     seen: set[tuple[Atom, ...]] = set()
+    for combo in _priority_template_combos(bk, active_vars, max_size):
+        canon = canonical_body(combo)
+        if canon in seen:
+            continue
+        if len(_body_vars(canon)) > max_vars or not _connected_to_head(canon, "A"):
+            continue
+        seen.add(canon)
+        yield canon
+
     for size in range(1, max_size + 1):
         for combo in combinations(atoms, size):
             canon = canonical_body(combo)
@@ -144,6 +153,50 @@ def build_templates(
                 continue
             seen.add(canon)
             yield canon
+
+
+def _priority_template_combos(
+    bk: FactBase, variables: tuple[str, ...], max_size: int
+) -> Iterable[tuple[Atom, ...]]:
+    """Yield compact semantic templates before the exhaustive stream.
+
+    Algorithm 2 is timeout-limited, so template order matters. The paper's
+    examples and Popper constraints prioritize bodies with shared variables:
+    mutual exclusion/implication pairs, binary symmetry/asymmetry patterns, and
+    binary transitivity triangles. These are still ordinary bounded templates;
+    they are yielded first so a short preprocessing budget can discover useful
+    pointless rules before exhaustive enumeration continues.
+    """
+
+    preds_by_arity: dict[int, list[str]] = {}
+    for pred in bk.preds():
+        preds_by_arity.setdefault(bk.arity(pred), []).append(pred)
+
+    unary = preds_by_arity.get(1, [])
+    binary = preds_by_arity.get(2, [])
+    ternary = preds_by_arity.get(3, [])
+    for var in variables:
+        for p, q in product(unary, unary):
+            yield (Atom(p, (var,)), Atom(q, (var,)))
+
+    if max_size >= 2:
+        for x, y in product(variables, repeat=2):
+            if x == y:
+                continue
+            for p, q in product(binary, binary):
+                yield (Atom(p, (x, y)), Atom(q, (y, x)))
+                yield (Atom(p, (x, y)), Atom(q, (x, y)))
+            for p, q in product(ternary, ternary):
+                for z in variables:
+                    if z not in {x, y}:
+                        yield (Atom(p, (x, y, z)), Atom(q, (x, y, z)))
+
+    if max_size >= 3:
+        for x, y, z in product(variables, repeat=3):
+            if len({x, y, z}) < 3:
+                continue
+            for p, q, r in product(binary, binary, binary):
+                yield (Atom(p, (x, y)), Atom(q, (y, z)), Atom(r, (x, z)))
 
 
 def find_recall_reducible(bk: FactBase) -> list[RecallConstraint]:
