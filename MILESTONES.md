@@ -24,4 +24,4 @@
 - The environment now reproduces the core search-reduction claim plus an additional ablation axis from the paper's evaluation questions.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the CPU-only symbolic reproduction is packaged, validated in the compute container, and covers the central claim plus a secondary ablation axis. Reproducing the full 419-task paper benchmark would require substantially more benchmark integration than is needed for this reusable core environment.
+- Completed at milestone `core_claim_plus`.
