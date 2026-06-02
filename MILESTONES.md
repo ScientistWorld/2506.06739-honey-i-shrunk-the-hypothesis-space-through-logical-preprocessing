@@ -51,4 +51,4 @@
 - Diagnostics confirmed clingo-backed checking is available in the container. Recall and singleton ablations prune candidates on this compact benchmark; unsat and implication checks are implemented but do not produce candidate pruning on the selected finite tasks, so the restored milestone remains `core_claim` rather than `core_claim_plus`.
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable environment, method, baseline, evaluation, scoring docs, and container all validate successfully, and the central claim is reproduced with both benefit and constraint metrics. Further progress would require adding a broader benchmark suite whose tasks exercise the unsatisfiable and implication rule families; the current compact suite does not support an honest `core_claim_plus` claim.
+- Completed at milestone `core_claim`.
