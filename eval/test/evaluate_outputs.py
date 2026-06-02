@@ -61,6 +61,7 @@ def aggregate(runs: list[dict]) -> dict:
     for (task, method), rows in sorted(grouped.items()):
         name = f"{method}_{task}"
         avg_considered = mean(r["candidate_rules_considered"] for r in rows)
+        avg_admitted = mean(r["candidate_rules_admitted"] for r in rows)
         avg_pruned = mean(r["candidate_rules_pruned"] for r in rows)
         avg_acc = mean(row_accuracy(r) for r in rows)
         avg_size = mean(r["hypothesis_size"] for r in rows)
@@ -68,22 +69,25 @@ def aggregate(runs: list[dict]) -> dict:
             experiments["core_search_reduction"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
                 "candidate_rules_considered": avg_considered,
+                "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,
                 "hypothesis_size": avg_size,
             }
             experiments["accuracy_preservation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
                 "candidate_rules_considered": avg_considered,
+                "candidate_rules_admitted": avg_admitted,
                 "hypothesis_size": avg_size,
             }
         if method in ABLATION_METHODS:
             experiments["rule_type_ablation"]["results"][name] = {
                 "balanced_accuracy": avg_acc,
                 "candidate_rules_considered": avg_considered,
+                "candidate_rules_admitted": avg_admitted,
                 "candidate_rules_pruned": avg_pruned,
                 "hypothesis_size": avg_size,
             }
-    return {"experiments": experiments}
+    return {"slice": "test", "experiments": experiments}
 
 
 def align_to_train(scores: dict, train_scores_path: Path) -> dict:
@@ -91,7 +95,7 @@ def align_to_train(scores: dict, train_scores_path: Path) -> dict:
         return scores
 
     train_scores = json.loads(train_scores_path.read_text())
-    aligned = {"experiments": {}}
+    aligned = {"slice": "test", "experiments": {}}
     for exp_name, train_exp in train_scores["experiments"].items():
         test_exp = scores["experiments"].get(exp_name, {"results": {}})
         train_keys = list(train_exp.get("results", {}).keys())
