@@ -4,7 +4,7 @@
       "results": {
         "popper_like_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 166,
+          "candidate_rules_considered": 196,
           "candidate_rules_pruned": 0,
           "hypothesis_size": 3
         },
@@ -16,8 +16,8 @@
         },
         "shrinker_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 100,
-          "candidate_rules_pruned": 66,
+          "candidate_rules_considered": 139,
+          "candidate_rules_pruned": 57,
           "hypothesis_size": 3
         },
         "shrinker_number_prime_gt2": {
@@ -32,7 +32,7 @@
       "results": {
         "popper_like_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 166,
+          "candidate_rules_considered": 196,
           "hypothesis_size": 3
         },
         "popper_like_number_prime_gt2": {
@@ -42,7 +42,7 @@
         },
         "shrinker_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 100,
+          "candidate_rules_considered": 139,
           "hypothesis_size": 3
         },
         "shrinker_number_prime_gt2": {
@@ -56,26 +56,26 @@
       "results": {
         "shrinker_unsat_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 147,
-          "candidate_rules_pruned": 19,
+          "candidate_rules_considered": 196,
+          "candidate_rules_pruned": 0,
           "hypothesis_size": 3
         },
         "shrinker_implication_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 161,
-          "candidate_rules_pruned": 5,
+          "candidate_rules_considered": 196,
+          "candidate_rules_pruned": 0,
           "hypothesis_size": 3
         },
         "shrinker_recall_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 163,
+          "candidate_rules_considered": 193,
           "candidate_rules_pruned": 3,
           "hypothesis_size": 3
         },
         "shrinker_singleton_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 119,
-          "candidate_rules_pruned": 47,
+          "candidate_rules_considered": 140,
+          "candidate_rules_pruned": 56,
           "hypothesis_size": 3
         },
         "shrinker_unsat_number_prime_gt2": {
