@@ -16,4 +16,4 @@
 
 set -e
 
-# The reproduction uses only the Python standard library.
+uv pip install --system clingo==5.8.0

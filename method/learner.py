@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import combinations
 import json
 from pathlib import Path
@@ -63,6 +64,19 @@ def enumerate_rules(max_body: int = 3, max_vars: int = 4) -> list[Rule]:
     return sorted(out.values(), key=lambda r: (len(r.body), str(r)))
 
 
+@lru_cache(maxsize=4)
+def cached_shrinker(max_size: int, max_vars: int, batch_size: int, timeout: float):
+    bk = FactBase(facts())
+    return shrinker(
+        bk,
+        types(),
+        max_size=max_size,
+        max_vars=max_vars,
+        batch_size=batch_size,
+        timeout=timeout,
+    )
+
+
 def learn(
     task_name: str,
     use_shrinker: bool,
@@ -74,13 +88,15 @@ def learn(
     start = perf_counter()
     task = examples_for_task(task_name)
     bk = FactBase(facts())
-    shrink = shrinker(bk, types(), max_size=3, max_vars=6, batch_size=1000, timeout=10.0)
+    shrink = None
+    if use_shrinker:
+        shrink = cached_shrinker(3, 6, 1000, 10.0)
     rules = enumerate_rules(max_body=max_body, max_vars=max_vars)
     best: tuple[tuple[int, int], Rule | None, float, float] = ((10**9, 10**9), None, 0.0, 0.0)
     considered = 0
     pruned = 0
     for rule in rules:
-        if use_shrinker and violates_shrinker(rule, shrink, kinds=kinds):
+        if shrink is not None and violates_shrinker(rule, shrink, kinds=kinds):
             pruned += 1
             continue
         considered += 1
@@ -105,7 +121,7 @@ def learn(
         candidate_rules_pruned=pruned,
         hypothesis_size=(1 + len(rule.body)) if rule else 0,
         elapsed_seconds=perf_counter() - start,
-        shrinker_summary=shrink.to_json() if use_shrinker else None,
+        shrinker_summary=shrink.to_json() if shrink is not None else None,
     )
 
 

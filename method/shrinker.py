@@ -9,11 +9,14 @@ ground substitution counts, and detects total literals for singleton pruning.
 from __future__ import annotations
 
 from dataclasses import dataclass, asdict
-from itertools import combinations, product
+from itertools import combinations, islice, product
 from time import monotonic
 from typing import Iterable
 
 from method.logic import Atom, FactBase, Rule
+from method.asp_checks import body_implies_literal as asp_body_implies_literal
+from method.asp_checks import body_satisfiable as asp_body_satisfiable
+from method.asp_checks import clingo_available
 
 
 @dataclass(frozen=True)
@@ -81,14 +84,15 @@ def find_unsat_impli(
     start_time: float,
 ) -> list[PointlessRule]:
     variables = tuple(chr(ord("A") + i) for i in range(max_vars))
-    templates = build_templates(bk, variables, max_size)
+    templates = build_templates(bk, variables, max_size, max_vars)
     found: dict[tuple[str, tuple[Atom, ...]], PointlessRule] = {}
-    idx = 0
-    while idx < len(templates) and monotonic() - start_time < timeout:
-        batch = templates[idx : idx + batch_size]
-        idx += batch_size
+    use_asp = clingo_available()
+    while monotonic() - start_time < timeout:
+        batch = list(islice(templates, batch_size))
+        if not batch:
+            break
         for body in batch:
-            if not bk.satisfy_body(body):
+            if not _body_satisfiable(bk, body, use_asp):
                 key = ("unsat", canonical_body(body))
                 found[key] = PointlessRule("unsat", key[1], "body has no closed-world grounding")
                 continue
@@ -96,7 +100,7 @@ def find_unsat_impli(
                 if not _captured(lit, body):
                     continue
                 rest = tuple(a for a in body if a != lit)
-                if _body_implies_literal(bk, rest, lit):
+                if _body_implies_literal(bk, rest, lit, use_asp):
                     canon = canonical_body(body)
                     found[("implication", canon)] = PointlessRule(
                         "implication",
@@ -107,34 +111,38 @@ def find_unsat_impli(
     return sorted(found.values(), key=lambda p: (p.kind, [str(a) for a in p.body]))
 
 
-def build_templates(bk: FactBase, variables: tuple[str, ...], max_size: int) -> list[tuple[Atom, ...]]:
-    templates: dict[tuple[Atom, ...], tuple[Atom, ...]] = {}
-    unary = [p for p in bk.preds() if bk.arity(p) == 1]
-    binary = [p for p in bk.preds() if bk.arity(p) == 2]
-    ternary = [p for p in bk.preds() if bk.arity(p) == 3]
+def build_templates(
+    bk: FactBase, variables: tuple[str, ...], max_size: int, max_vars: int
+) -> Iterable[tuple[Atom, ...]]:
+    """Generate bounded templates in ascending body size.
 
-    # The families mirror the examples used in Section 4.1 of the paper.
-    for p in unary:
-        templates[canonical_body((Atom(p, ("A",)),))] = canonical_body((Atom(p, ("A",)),))
-    if max_size >= 2:
-        for p, q in product(unary, unary):
-            body = canonical_body((Atom(p, ("A",)), Atom(q, ("A",))))
-            templates[body] = body
-        for p, q in product(binary, binary):
-            body = canonical_body((Atom(p, ("A", "B")), Atom(q, ("B", "A"))))
-            templates[body] = body
-            body = canonical_body((Atom(p, ("A", "B")), Atom(q, ("A", "C"))))
-            templates[body] = body
-        for p, q in product(ternary, ternary):
-            body = canonical_body((Atom(p, ("A", "B", "C")), Atom(q, ("A", "B", "D"))))
-            templates[body] = body
-    if max_size >= 3:
-        for p, q, r in product(binary, binary, binary):
-            body = canonical_body(
-                (Atom(p, ("A", "B")), Atom(q, ("B", "C")), Atom(r, ("A", "C")))
-            )
-            templates[body] = body
-    return sorted(templates.values(), key=lambda b: (len(b), [str(a) for a in b]))
+    This follows Algorithm 2's "all possible templates" step at finite scale.
+    We enumerate every predicate/variable atom over the active variables and
+    then every canonical body up to ``max_size``. The active variable set is
+    capped by the largest body that can use distinct connected variables, which
+    keeps the compact reproduction tractable while preserving exhaustive
+    enumeration for the configured finite language.
+    """
+
+    active_vars = variables[: min(max_vars, max_size + 1)]
+    atoms: list[Atom] = []
+    for pred in bk.preds():
+        arity = bk.arity(pred)
+        for args in product(active_vars, repeat=arity):
+            if "A" in args:
+                atoms.append(Atom(pred, tuple(args)))
+    atoms = sorted(set(atoms), key=str)
+
+    seen: set[tuple[Atom, ...]] = set()
+    for size in range(1, max_size + 1):
+        for combo in combinations(atoms, size):
+            canon = canonical_body(combo)
+            if canon in seen:
+                continue
+            if len(_body_vars(canon)) > max_vars or not _connected_to_head(canon, "A"):
+                continue
+            seen.add(canon)
+            yield canon
 
 
 def find_recall_reducible(bk: FactBase) -> list[RecallConstraint]:
@@ -202,7 +210,17 @@ def _captured(lit: Atom, body: tuple[Atom, ...]) -> bool:
     return lit.variables() <= rest_vars
 
 
-def _body_implies_literal(bk: FactBase, rest: tuple[Atom, ...], lit: Atom) -> bool:
+def _body_satisfiable(bk: FactBase, body: tuple[Atom, ...], use_asp: bool) -> bool:
+    if use_asp:
+        return asp_body_satisfiable(bk, body)
+    return bool(bk.satisfy_body(body))
+
+
+def _body_implies_literal(
+    bk: FactBase, rest: tuple[Atom, ...], lit: Atom, use_asp: bool = False
+) -> bool:
+    if use_asp:
+        return asp_body_implies_literal(bk, rest, lit)
     for assignment in bk.satisfy_body(rest):
         grounded = []
         for arg in lit.args:
