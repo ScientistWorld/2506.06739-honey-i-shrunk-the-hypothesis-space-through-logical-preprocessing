@@ -2,7 +2,7 @@
   "experiments": {
     "core_search_reduction": {
       "description": "Main claim: preprocessing the finite background knowledge before ILP search reduces the number of candidate rules considered while preserving predictive accuracy.",
-      "weight": 0.7,
+      "weight": 0.5,
       "primary_metric": "candidate_rules_considered",
       "metrics": {
         "balanced_accuracy": {
@@ -55,7 +55,7 @@
     },
     "accuracy_preservation": {
       "description": "Constraint side of the claim: shrinking the hypothesis space should not remove an optimal hypothesis, so balanced predictive accuracy should match the unshrunk learner.",
-      "weight": 0.3,
+      "weight": 0.25,
       "primary_metric": "balanced_accuracy",
       "metrics": {
         "balanced_accuracy": {
@@ -94,6 +94,87 @@
           "type": "proposed",
           "balanced_accuracy": 1.0,
           "candidate_rules_considered": 8,
+          "hypothesis_size": 2
+        }
+      }
+    },
+    "rule_type_ablation": {
+      "description": "Ablation of the four paper preprocessing rule classes on the scaled ILP suite; each run enables only one rule class and measures whether it prunes candidates without reducing accuracy.",
+      "weight": 0.25,
+      "primary_metric": "candidate_rules_pruned",
+      "metrics": {
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "candidate_rules_considered": {
+          "higher_is_better": false,
+          "coefficient": -0.7
+        },
+        "candidate_rules_pruned": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "hypothesis_size": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "shrinker_unsat_list_odd_length": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 147,
+          "candidate_rules_pruned": 19,
+          "hypothesis_size": 3
+        },
+        "shrinker_implication_list_odd_length": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 161,
+          "candidate_rules_pruned": 5,
+          "hypothesis_size": 3
+        },
+        "shrinker_recall_list_odd_length": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 163,
+          "candidate_rules_pruned": 3,
+          "hypothesis_size": 3
+        },
+        "shrinker_singleton_list_odd_length": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 119,
+          "candidate_rules_pruned": 47,
+          "hypothesis_size": 3
+        },
+        "shrinker_unsat_number_prime_gt2": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 10,
+          "candidate_rules_pruned": 0,
+          "hypothesis_size": 2
+        },
+        "shrinker_implication_number_prime_gt2": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 10,
+          "candidate_rules_pruned": 0,
+          "hypothesis_size": 2
+        },
+        "shrinker_recall_number_prime_gt2": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 10,
+          "candidate_rules_pruned": 0,
+          "hypothesis_size": 2
+        },
+        "shrinker_singleton_number_prime_gt2": {
+          "type": "proposed",
+          "balanced_accuracy": 1.0,
+          "candidate_rules_considered": 8,
+          "candidate_rules_pruned": 2,
           "hypothesis_size": 2
         }
       }

@@ -24,6 +24,7 @@ def aggregate(runs: list[dict]) -> dict:
     experiments: dict[str, dict] = {
         "core_search_reduction": {"results": {}},
         "accuracy_preservation": {"results": {}},
+        "rule_type_ablation": {"results": {}},
     }
     for (task, method), rows in grouped.items():
         name = f"{method}_{task}"
@@ -31,17 +32,25 @@ def aggregate(runs: list[dict]) -> dict:
         avg_pruned = mean(r["candidate_rules_pruned"] for r in rows)
         avg_acc = mean(r["test_balanced_accuracy"] for r in rows)
         avg_size = mean(r["hypothesis_size"] for r in rows)
-        experiments["core_search_reduction"]["results"][name] = {
-            "balanced_accuracy": avg_acc,
-            "candidate_rules_considered": avg_considered,
-            "candidate_rules_pruned": avg_pruned,
-            "hypothesis_size": avg_size,
-        }
-        experiments["accuracy_preservation"]["results"][name] = {
-            "balanced_accuracy": avg_acc,
-            "candidate_rules_considered": avg_considered,
-            "hypothesis_size": avg_size,
-        }
+        if method in {"popper_like", "shrinker"}:
+            experiments["core_search_reduction"]["results"][name] = {
+                "balanced_accuracy": avg_acc,
+                "candidate_rules_considered": avg_considered,
+                "candidate_rules_pruned": avg_pruned,
+                "hypothesis_size": avg_size,
+            }
+            experiments["accuracy_preservation"]["results"][name] = {
+                "balanced_accuracy": avg_acc,
+                "candidate_rules_considered": avg_considered,
+                "hypothesis_size": avg_size,
+            }
+        if method.startswith("shrinker_"):
+            experiments["rule_type_ablation"]["results"][name] = {
+                "balanced_accuracy": avg_acc,
+                "candidate_rules_considered": avg_considered,
+                "candidate_rules_pruned": avg_pruned,
+                "hypothesis_size": avg_size,
+            }
     return {"experiments": experiments}
 
 

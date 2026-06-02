@@ -15,3 +15,11 @@ Tests whether the reduced search space still contains a predictive hypothesis as
 - **Metric**: `balanced_accuracy` (higher is better)
 - **Constraint metrics**: `candidate_rules_considered` and `hypothesis_size` should not increase.
 - **Run**: `bash scripts/reproduce.sh && bash scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run`
+
+## Secondary: rule_type_ablation
+
+Tests whether individual preprocessing rule families independently reduce candidate-rule search on the finite benchmark while preserving predictive accuracy.
+
+- **Metric**: `candidate_rules_pruned` (higher is better)
+- **Constraint metrics**: `balanced_accuracy` must remain high, `candidate_rules_considered` should decrease, and `hypothesis_size` should not grow.
+- **Run**: `bash scripts/reproduce.sh && bash scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run`

@@ -6,20 +6,24 @@ The workspace contains a complete scaled reproduction of the paper's method. `me
 
 ## Results
 
-Local smoke test:
+Compute job `8a3e06c3-e40` passed `scripts/reproduce.sh` and `python validate.py --compare` inside the container.
 
 - `list_odd_length`: baseline balanced accuracy 1.0 with 166 candidate rules considered; shrinker balanced accuracy 1.0 with 100 considered and 66 pruned.
 - `number_prime_gt2`: baseline balanced accuracy 1.0 with 10 candidate rules considered; shrinker balanced accuracy 1.0 with 8 considered and 2 pruned.
+- Rule-type ablation, `list_odd_length`: unsat-only pruned 19 candidates, implication-only pruned 5, recall-only pruned 3, and singleton-only pruned 47, all with balanced accuracy 1.0.
+- Rule-type ablation, `number_prime_gt2`: singleton-only pruned 2 candidates; the other individual rule classes did not prune this compact task, and all maintained balanced accuracy 1.0.
 
 These results support the central claim at small scale: the restricted hypothesis space preserves predictive accuracy and reduces candidate-rule search.
 
 ## Remaining
 
-The next step is the submitted CPU test job, which should run `scripts/reproduce.sh` and `python validate.py --compare` inside the compute container. After the job succeeds, the appropriate milestone is `core_claim`.
+The next step is a CPU test job for the expanded ablation suite. If it passes, the appropriate milestone is `core_claim_plus` because the environment will cover the core result plus an additional preprocessing-rule axis.
 
 ## Issues
 
 Initial rule/template enumeration was too broad for a quick benchmark. I constrained it to the explicit template families described in the paper and a compact task-language generator.
+
+The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 
 ## Deviations from Paper
 

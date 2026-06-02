@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -13,5 +13,10 @@
 - Implemented shrinker-style preprocessing and a Popper-like finite rule search that consumes the discovered constraints.
 - Local smoke run completed end to end and wrote `scoring/scores.json`; submitted CPU test job is intended to verify the same pipeline in the compute environment before claiming `core_claim`.
 
+### [2026-06-02 06:32] - core_claim
+- Reviewed compute job `8a3e06c3-e40`; it exited successfully and `validate.py --compare` passed inside the container.
+- The scaled reproduction supports the central claim: shrinker preprocessing reduces candidate-rule search on both tasks while preserving balanced accuracy.
+- Added a rule-type ablation experiment to push beyond the minimum core-claim result.
+
 ## Stop Justification
-- Not stopped. Current submission is for compute-environment validation.
+- Not stopped. Current submission is for compute-environment validation of the expanded ablation suite.

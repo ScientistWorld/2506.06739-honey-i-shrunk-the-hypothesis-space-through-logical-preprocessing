@@ -7,3 +7,7 @@ Tests whether the main claimed efficiency effect appears on the finite benchmark
 ## accuracy_preservation
 
 Tests whether the efficiency gain comes without losing predictive quality. This experiment checks that the restricted search space still allows hypotheses that classify held-out positive and negative examples as well as the unrestricted baseline.
+
+## rule_type_ablation
+
+Tests whether smaller parts of the preprocessing restriction set still have measurable pruning effects. Each scored run enables one restriction family and checks candidate search reduction under the same held-out classification objective.

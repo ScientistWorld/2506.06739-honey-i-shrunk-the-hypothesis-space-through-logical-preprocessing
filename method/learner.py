@@ -67,6 +67,7 @@ def learn(
     task_name: str,
     use_shrinker: bool,
     kinds: set[str] | None = None,
+    method_name: str | None = None,
     max_body: int = 3,
     max_vars: int = 4,
 ) -> LearnResult:
@@ -95,7 +96,7 @@ def learn(
                 break
     rule = best[1]
     return LearnResult(
-        method="shrinker" if use_shrinker else "popper_like",
+        method=method_name or ("shrinker" if use_shrinker else "popper_like"),
         task=task_name,
         rule=rule,
         train_balanced_accuracy=best[2],
@@ -108,7 +109,12 @@ def learn(
     )
 
 
-def run_suite(output: Path, include_baseline: bool = True, include_method: bool = True) -> None:
+def run_suite(
+    output: Path,
+    include_baseline: bool = True,
+    include_method: bool = True,
+    include_ablations: bool = False,
+) -> None:
     output.mkdir(parents=True, exist_ok=True)
     rows = []
     for task in ("list_odd_length", "number_prime_gt2"):
@@ -116,6 +122,16 @@ def run_suite(output: Path, include_baseline: bool = True, include_method: bool 
             rows.append(learn(task, use_shrinker=False).to_json())
         if include_method:
             rows.append(learn(task, use_shrinker=True).to_json())
+        if include_ablations:
+            for kind in ("unsat", "implication", "recall", "singleton"):
+                rows.append(
+                    learn(
+                        task,
+                        use_shrinker=True,
+                        kinds={kind},
+                        method_name=f"shrinker_{kind}",
+                    ).to_json()
+                )
     (output / "results.json").write_text(json.dumps({"runs": rows}, indent=2) + "\n")
 
 
@@ -126,9 +142,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path("checkpoints/shrinker_run"))
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--method", action="store_true")
+    parser.add_argument("--ablations", action="store_true")
     args = parser.parse_args()
     run_suite(
         args.output,
-        include_baseline=args.baseline or not args.method,
-        include_method=args.method or not args.baseline,
+        include_baseline=args.baseline or not (args.method or args.ablations),
+        include_method=args.method or not (args.baseline or args.ablations),
+        include_ablations=args.ablations,
     )

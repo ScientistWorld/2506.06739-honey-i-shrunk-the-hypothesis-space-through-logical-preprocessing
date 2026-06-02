@@ -8,7 +8,7 @@
 
 ## Scoring
 - [x] `scoring/reference.json`
-- [ ] Workspace validated via `python validate.py`
+- [x] Workspace validated via `python validate.py`
 - [x] `scoring/scores.json`
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
@@ -35,8 +35,8 @@
 
 ## Milestones
 - [x] `method_runs` — executes end-to-end locally
-- [ ] `core_claim` — pending submitted job result
-- [ ] `core_claim_plus`
+- [x] `core_claim` — compute job verified search reduction with accuracy preservation
+- [ ] `core_claim_plus` — pending submitted ablation job result
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

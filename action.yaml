@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU smoke job to run scripts/reproduce.sh and validate.py --compare for the shrinker ILP reproduction."
+milestone: core_claim
+notes: "CPU test job to verify the expanded shrinker rule-type ablation suite and validate.py --compare inside the container."

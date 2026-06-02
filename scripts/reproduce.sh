@@ -20,5 +20,5 @@ cd /home/user
 
 mkdir -p checkpoints scoring
 python -m method.learner --output checkpoints/baseline_run --baseline
-python -m method.learner --output checkpoints/shrinker_run --method
+python -m method.learner --output checkpoints/shrinker_run --method --ablations
 bash scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run
