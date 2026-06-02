@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed: the scaled shrinker reproduction reaches secondary_claims, scores validate, separation checks pass, and reference.json now records the paper-reported aggregate summaries alongside the runnable benchmark targets."
+notes: "Final verification passed at secondary_claims: docs are method-safe, evaluate.sh discovers artifacts by default, train/test scoring is wired correctly, and validate.py --compare passes."

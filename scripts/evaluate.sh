@@ -26,8 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-if [ "$#" -eq 0 ]; then
-  set -- checkpoints/baseline_run checkpoints/shrinker_run
-fi
-
 python -m eval.evaluate_outputs "$@" --output scoring/scores.json

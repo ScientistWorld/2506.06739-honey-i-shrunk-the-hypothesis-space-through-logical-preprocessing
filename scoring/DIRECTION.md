@@ -6,11 +6,11 @@ This benchmark studies how to reduce the search space of inductive logic program
 
 ## Core Contribution
 
-The contribution area is declarative preprocessing for ILP hypothesis spaces: discovering rule-body patterns that are redundant, impossible, or non-discriminative before task-specific search begins.
+The contribution area is declarative reduction of ILP hypothesis spaces: identifying parts of a finite rule language that need not be searched while preserving the best predictive hypothesis.
 
 ## Approach Scope
 
-Scientists may improve the discovery of pointless rules, the ordering or batching of templates, the conversion of discovered patterns into constraints, or the way the ILP search consumes constraints. They should stay within finite, closed-world, definite-clause relational learning.
+Scientists may improve how the finite rule space is analyzed, reduced, ordered, or searched. They should stay within finite, closed-world, definite-clause relational learning.
 
 ## Out of Bounds
 
