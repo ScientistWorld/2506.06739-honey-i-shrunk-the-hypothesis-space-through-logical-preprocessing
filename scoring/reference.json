@@ -2,6 +2,7 @@
   "experiments": {
     "core_search_reduction": {
       "description": "Main claim: preprocessing the finite background knowledge before ILP search reduces the number of candidate rules considered while preserving predictive accuracy.",
+      "notes": "The paper reports this claim primarily as wall-clock learning-time reductions over 419 tasks. This gym uses machine-independent candidate counts on a scaled finite benchmark, so these reference values are verified scaled-environment targets rather than literal paper table values.",
       "weight": 0.5,
       "primary_metric": "candidate_rule_evaluations",
       "metrics": {
@@ -77,6 +78,7 @@
     },
     "accuracy_preservation": {
       "description": "Constraint side of the claim: shrinking the hypothesis space should preserve balanced predictive accuracy while reducing the machine-independent candidate-evaluation workload.",
+      "notes": "The original paper reports no significant predictive-accuracy loss across most full-scale tasks. This scaled benchmark records the same constraint as balanced accuracy plus candidate-evaluation workload.",
       "weight": 0.25,
       "primary_metric": "candidate_rule_evaluations",
       "metrics": {
@@ -143,6 +145,7 @@
     },
     "rule_type_ablation": {
       "description": "Ablation of the four paper preprocessing rule classes on the scaled ILP suite; each run enables only one rule class and measures whether it prunes candidates without reducing accuracy.",
+      "notes": "The paper studies multiple rule classes in a larger system. These values are from the verified compact benchmark and are included to expose whether each scored variant contributes candidate pruning while preserving accuracy.",
       "weight": 0.25,
       "primary_metric": "candidate_prune_decisions",
       "metrics": {

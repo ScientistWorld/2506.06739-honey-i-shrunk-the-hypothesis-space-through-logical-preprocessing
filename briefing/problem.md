@@ -6,8 +6,8 @@ Can an inductive logic programming learner solve relational concept-learning tas
 
 ## Why It Matters
 
-ILP hypothesis spaces grow combinatorially with the number of predicates, variables, and body literals. A useful system should avoid exploring rules that cannot help any optimal solution, while still preserving the declarative guarantees and predictive behavior expected from ILP.
+ILP hypothesis spaces grow combinatorially with the number of predicates, variables, and body literals. A useful system should reduce the amount of candidate-rule search needed to solve a task while still preserving the declarative guarantees and predictive behavior expected from ILP.
 
 ## Success Criteria
 
-A successful solution learns definite-clause hypotheses from finite background facts and labeled examples. It should preserve balanced predictive accuracy against an unshrunk learner and reduce a machine-independent search-effort measure, here the number of candidate rules considered before finding the best hypothesis.
+A successful solution learns definite-clause hypotheses from finite background facts and labeled examples. It should preserve balanced predictive accuracy against an unrestricted rule-search baseline and reduce a machine-independent search-effort measure, here candidate-rule evaluations before finding the selected hypothesis.

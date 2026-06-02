@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "CPU verification for final scoring-contract fix: rerun reproduction, default evaluator, validate.py --compare, and train/test slice evaluators inside the container."
+notes: "Final verification passed: scoring, separation, standalone evaluation, and documentation are ready for scaled gym use."

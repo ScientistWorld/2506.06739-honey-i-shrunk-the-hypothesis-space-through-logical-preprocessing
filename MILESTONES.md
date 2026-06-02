@@ -33,3 +33,7 @@
 - Core search reduction improved on the list task from 325 baseline candidates tested to 115 with shrinker, with balanced accuracy still 1.0.
 - The rule-family ablation now shows all four shrinker families pruning the bounded generator on the list task: unsat, implication, recall, and singleton.
 - Refreshed `scoring/reference.json` to the verified repaired-generator outputs and restored strict post-reproducer comparison in `scripts/run.sh`.
+
+### [2026-06-02 07:44] - secondary_claims
+- Final verification passed after documentation and evaluator portability cleanup.
+- `python validate.py --compare` passes, `scripts/evaluate.sh` works standalone from existing artifacts, and method/problem separation is clean for gym use.

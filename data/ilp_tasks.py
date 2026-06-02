@@ -1,8 +1,7 @@
-"""Small finite ILP tasks for reproducing shrinker-style preprocessing.
+"""Small finite relational learning tasks for ILP search-space benchmarks.
 
-The facts intentionally include common logical regularities from the paper:
-odd/even exclusivity, successor functionality/injectivity, successor
-antitransitivity, unary type implications, and total list length.
+The facts include typed list, integer, ordering, successor, and modular
+arithmetic relations so candidate-rule search has meaningful structure.
 """
 
 from __future__ import annotations
