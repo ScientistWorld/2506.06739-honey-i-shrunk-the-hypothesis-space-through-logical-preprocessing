@@ -28,9 +28,16 @@ CPU verification job `717fb83c-27c` ran the corrected pathway inside the contain
 - Rule-type ablation, `list_odd_length`: recall-only pruned 346 generator candidates and singleton-only pruned 1707, while preserving balanced accuracy 1.0. Unsat-only and implication-only did not prune this compact task.
 - Rule-type ablation, `number_prime_gt2`: singleton-only pruned 1707 candidates and reduced tested rules from 15 to 11. Recall-only pruned candidates but did not reduce the tested prefix before the first perfect hypothesis. Unsat-only and implication-only did not prune this compact task.
 
+Job `2891ba7f-42e` passed the repaired reproduction path after the Clingo witness/counterexample fix and bounded-generator tuple guard. The final verified results are:
+
+- `list_odd_length`: baseline balanced accuracy 1.0 with 325 candidate rules tested; shrinker balanced accuracy 1.0 with 115 tested and 5991 generator candidates pruned.
+- `number_prime_gt2`: baseline balanced accuracy 1.0 with 15 candidate rules tested; shrinker balanced accuracy 1.0 with 11 tested and 5991 generator candidates pruned.
+- Rule-family ablation, `list_odd_length`: unsat-only tested 172 rules and pruned 5250 candidates, implication-only tested 297 and pruned 1315, recall-only tested 321 and pruned 346, and singleton-only tested 218 and pruned 1707. All preserved balanced accuracy 1.0.
+- Rule-family ablation, `number_prime_gt2`: all four families pruned generator candidates, and singleton-only also reduced the tested prefix from 15 to 11. All preserved balanced accuracy 1.0.
+
 ## Remaining
 
-The current defensible milestone is `core_claim_plus`: the core search-reduction claim holds on both finite benchmark tasks, not just a single minimum setting. Higher milestones would require integrating a broader task suite that exercises all four preprocessing rule families, especially unsatisfiable and implication-reducible bodies. The full paper evaluates 419 tasks, so expanding task coverage is the natural next step for future agents.
+The current defensible milestone is `secondary_claims`: the core search-reduction claim holds on both finite benchmark tasks, and the rule-family ablation demonstrates pruning from all four paper preprocessing families on the list task. Higher milestones would require integrating a broader task suite closer to the paper's 419 tasks and reproducing more of the timeout comparison results.
 
 ## Issues
 
@@ -42,9 +49,11 @@ Job `429cdb9f-d47` showed the implementation and container are functioning, but 
 
 The continuation audit found a more serious fidelity issue: the generator was Python-side enumeration plus ASP filtering, not Popper-style ASP hypothesis generation. I fixed this in `method/asp_generate.py`. Job `717fb83c-27c` verified the corrected generator, and `scoring/scores.json` now reflects that path.
 
-After inspecting why unsat and implication ablations still showed zero pruning, I found a bug in the Clingo-backed background checks: they treated any stable model as a successful witness/counterexample rather than inspecting the shown atom. I fixed `method/asp_checks.py` so satisfiability checks require a shown `witness/0` and implication checks require absence of a shown `counterexample/0`. I also changed `method/shrinker.py` to retain only minimal pointless bodies, which preserves pruning semantics while avoiding redundant ASP constraints. A follow-up CPU job is needed to regenerate scores for this repaired shrinker.
+After inspecting why unsat and implication ablations still showed zero pruning, I found a bug in the Clingo-backed background checks: they treated any stable model as a successful witness/counterexample rather than inspecting the shown atom. I fixed `method/asp_checks.py` so satisfiability checks require a shown `witness/0` and implication checks require absence of a shown `counterexample/0`. I also changed `method/shrinker.py` to retain only minimal pointless bodies, which preserves pruning semantics while avoiding redundant ASP constraints. Job `2891ba7f-42e` regenerated scores for this repaired shrinker.
 
 Follow-up job `4ad625c2-e58` failed before evaluation because a discovered pointless template instantiated a variable tuple that is outside the bounded generator's `vars/2` language. I fixed `method/asp_generate.py` so pointless-template instantiations are emitted only when every literal can match an admitted generated `blit/3` tuple.
+
+Job `2891ba7f-42e` verified that the tuple-language fix works and that unsat/implication ablations now prune the bounded generator on the list task.
 
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 

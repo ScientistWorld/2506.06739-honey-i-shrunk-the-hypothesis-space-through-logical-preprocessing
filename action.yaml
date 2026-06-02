@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim_plus
-notes: "CPU test job to rerun repaired shrinker after skipping pointless-rule instantiations outside the bounded vars/2 generator language; compare remains non-fatal pending refreshed reference values."
+action: done
+milestone: secondary_claims
+notes: "Reproduced the core search-reduction claim on two finite ILP tasks and the rule-family ablation secondary claim with the repaired bounded Popper-style ASP generator; environment is packaged and validation passes."

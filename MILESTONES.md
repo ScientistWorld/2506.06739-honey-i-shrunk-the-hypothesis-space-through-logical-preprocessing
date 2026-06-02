@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -27,3 +27,9 @@
 - Job `4ad625c2-e58` exposed a bounded-generator mismatch for pointless-rule variable tuples.
 - Fixed ASP constraint emission to skip pointless-template instantiations that cannot match the finite `vars/2` language.
 - Current verified milestone remains `core_claim_plus`; regenerated scores are still pending.
+
+### [2026-06-02 07:16] - secondary_claims
+- Job `2891ba7f-42e` passed the repaired reproduction path and validation inside the container.
+- Core search reduction improved on the list task from 325 baseline candidates tested to 115 with shrinker, with balanced accuracy still 1.0.
+- The rule-family ablation now shows all four shrinker families pruning the bounded generator on the list task: unsat, implication, recall, and singleton.
+- Refreshed `scoring/reference.json` to the verified repaired-generator outputs and restored strict post-reproducer comparison in `scripts/run.sh`.

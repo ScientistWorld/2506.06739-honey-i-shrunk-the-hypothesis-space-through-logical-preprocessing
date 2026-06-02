@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json`
 - [x] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — pending regeneration after Clingo witness/counterexample fix
+- [x] `scoring/scores.json`
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -37,7 +37,7 @@
 - [x] `method_runs` — executes end-to-end locally
 - [x] `core_claim` — Popper-style ASP generation reduces candidate search while preserving accuracy
 - [x] `core_claim_plus` — core claim reproduced on both finite benchmark tasks
-- [ ] `secondary_claims`
+- [x] `secondary_claims` — rule-family ablation shows all four families prune on the list task
 - [ ] `majority`
 - [ ] `near_complete`
 - [ ] `full`
