@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim verified: shrinker reduces candidate rules considered versus popper_like on both finite ILP tasks while preserving balanced accuracy at 1.0 and hypothesis size; train/test scoring split is populated and validated."
+notes: "Packaging audit passed: no external pre-existing artifacts are required, data/ilp_tasks.py is tracked, download.sh is a valid no-op, and validation passed."
