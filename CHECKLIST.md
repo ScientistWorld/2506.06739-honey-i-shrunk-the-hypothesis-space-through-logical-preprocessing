@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json`
 - [x] Workspace validated via `python validate.py`
-- [x] `scoring/scores.json`
+- [ ] `scoring/scores.json` — stale until the Popper-style ASP generator job completes
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`

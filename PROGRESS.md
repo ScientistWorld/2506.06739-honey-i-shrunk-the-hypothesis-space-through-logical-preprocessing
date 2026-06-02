@@ -2,7 +2,7 @@
 
 ## What Works
 
-The workspace contains a scaled implementation of the paper's preprocessing method. `method/shrinker.py` discovers the four pointless-rule families from finite background knowledge. `method/asp_generate.py` turns those discoveries into Clingo constraints over `body_literal` facts, matching the paper's core mechanism of injecting background-knowledge constraints into the ILP generator. `method/learner.py` then tests the admitted rules with and without preprocessing. `eval/evaluate_outputs.py` reads only produced artifacts and writes `scoring/scores.json`.
+The workspace contains a scaled implementation of the paper's preprocessing method. `method/shrinker.py` discovers the four pointless-rule families from finite background knowledge. `method/asp_generate.py` now generates bounded single-rule hypotheses as Clingo models over Popper-style `blit/3` choice atoms, then injects shrinker constraints into that generator before any hypothesis testing. `method/learner.py` tests the admitted rules with and without preprocessing. `eval/evaluate_outputs.py` reads only produced artifacts and writes `scoring/scores.json`.
 
 ## Results
 
@@ -19,11 +19,11 @@ These results support the central claim at small scale. I added priority orderin
 
 Follow-up job `379b50b1-27a` passed validation but still saved zero unsat/implication pruning. I added diagnostics to the shrinker artifacts and simplified priority ordering so compact two-literal bodies are reached before larger ternary patterns. Final job `429cdb9f-d47` passed the full reproduction and validation path in the container. It confirmed that clingo-backed checking is available, but the selected finite tasks still do not produce candidate pruning from the unsat-only or implication-only ablations.
 
-After a method-fidelity audit, I found that candidate pruning was being applied after Python-side enumeration rather than through the generator itself. I added `method/asp_generate.py`, which uses Clingo to admit or block finite candidate bodies under generated shrinker constraints before testing. The next submitted CPU job verifies this corrected pathway inside the container.
+After a method-fidelity audit, I found that candidate pruning was being applied after Python-side enumeration rather than through the generator itself. I replaced that pathway with a bounded Popper-style ASP generator: `vars/2` and `body_pred/2` facts define the finite hypothesis language, `blit/3` choice rules generate candidate bodies by size, and shrinker discoveries become ASP constraints over those generated literals. The next submitted CPU job verifies this corrected pathway inside the container.
 
 ## Remaining
 
-The current defensible milestone is `method_runs` until the ASP-constrained generator job completes. If the job confirms that preprocessing reduces admitted candidates while preserving balanced accuracy, this will support `core_claim`. Higher milestones would require integrating a broader task suite that exercises all four preprocessing rule families, especially unsatisfiable and implication-reducible bodies. The full paper evaluates 419 tasks, so expanding task coverage is the natural next step for future agents.
+The current defensible milestone is `method_runs` until the Popper-style ASP generator job completes and regenerates `checkpoints/*/results.json` plus `scoring/scores.json`. If the job confirms that preprocessing reduces admitted candidates while preserving balanced accuracy, this will support `core_claim`. Higher milestones would require integrating a broader task suite that exercises all four preprocessing rule families, especially unsatisfiable and implication-reducible bodies. The full paper evaluates 419 tasks, so expanding task coverage is the natural next step for future agents.
 
 ## Issues
 
@@ -31,7 +31,9 @@ An audit found that the previous rule/template enumeration was too narrow: it re
 
 Job `97ac99ae-0f4` then showed the timeout-limited exhaustive stream reached no unsatisfiable or implication-reducible templates in the ablation budget. Job `379b50b1-27a` still showed zero unsat/implication pruning after the first priority attempt, so I added explicit diagnostics and made the priority ordering focus on compact two-literal bodies before larger templates.
 
-Job `429cdb9f-d47` showed the implementation and container are functioning, but also confirmed that the current benchmark does not exercise unsat/implication pruning in the candidate rules scored by the learner. This is documented as a coverage limitation rather than treated as a reproduced secondary claim.
+Job `429cdb9f-d47` showed the implementation and container are functioning, but also confirmed that the previous benchmark path did not exercise unsat/implication pruning in the candidate rules scored by the learner. This is documented as a coverage limitation rather than treated as a reproduced secondary claim.
+
+The continuation audit found a more serious fidelity issue: the generator was Python-side enumeration plus ASP filtering, not Popper-style ASP hypothesis generation. I fixed this in `method/asp_generate.py`; current checked-in scores are stale until the next job completes.
 
 The first ablation validator run failed because ablation methods were included in the main comparison experiments. I fixed the evaluator so baseline/full-shrinker scores remain in `core_search_reduction` and `accuracy_preservation`, while individual rule-family runs are scored only under `rule_type_ablation`.
 

@@ -13,7 +13,7 @@ The method finds four classes of pointless rules:
 - Recall-reducible rules, where background relation recall/functionality means multiple literals force variable equalities and one literal is redundant.
 - Singleton-reducible rules, where a total relation literal contains variables that otherwise occur only once.
 
-The discovered patterns are converted to constraints on the ILP hypothesis generator, so the learner never searches hypotheses containing these non-optimal rule bodies. The paper instantiates this by bootstrapping Popper, a constraint-based ILP system. This compact reproduction uses a finite Popper-style rule generator: candidate bodies are represented as `body_literal` facts in Clingo, and the shrinker emits ASP constraints that block candidates containing pointless subrules before the local closed-world tester scores any hypothesis.
+The discovered patterns are converted to constraints on the ILP hypothesis generator, so the learner never searches hypotheses containing these non-optimal rule bodies. The paper instantiates this by bootstrapping Popper, a constraint-based ILP system. This compact reproduction uses a finite Popper-style rule generator: candidate bodies are Clingo models over `blit/3` choice atoms, and the shrinker emits ASP constraints that block candidates containing pointless subrules before the local closed-world tester scores any hypothesis.
 
 ## Main Claims
 
