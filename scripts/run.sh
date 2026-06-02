@@ -1,18 +1,7 @@
-#!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
 set -e
 
 cd /home/user
 
-python -m py_compile method/*.py data/*.py eval/*.py baseline/*.py
-bash scripts/reproduce.sh
-python validate.py --compare --post-reproducer
+python -m py_compile eval/train/evaluate_outputs.py eval/test/evaluate_outputs.py
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

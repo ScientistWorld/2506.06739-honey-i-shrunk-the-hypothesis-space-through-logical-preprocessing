@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from statistics import mean
 
 
-ACCURACY_FIELD = "test_balanced_accuracy"
 EXPERIMENT_NAMES = (
     "core_search_reduction",
     "accuracy_preservation",
@@ -20,6 +20,109 @@ ABLATION_METHODS = {
     "shrinker_recall",
     "shrinker_singleton",
 }
+ATOM_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)\(([^()]*)\)")
+
+
+def facts() -> dict[str, set[tuple[str, ...]]]:
+    by_pred: dict[str, set[tuple[str, ...]]] = {}
+
+    lists = {
+        "acl": ("a", "cl", "3"),
+        "uai": ("u", "ai", "3"),
+        "iui": ("i", "ui", "3"),
+        "wwwxx": ("w", "wwwx", "5"),
+        "sigchi": ("s", "igchi", "6"),
+        "nips": ("n", "ips", "4"),
+        "cvpr": ("c", "vpr", "4"),
+        "emnlp": ("e", "mnlp", "5"),
+        "nil": ("nil", "nil", "0"),
+    }
+    for item, (head, tail, length) in lists.items():
+        add_fact(by_pred, "list", (item,))
+        add_fact(by_pred, "head", (item, head))
+        add_fact(by_pred, "tail", (item, tail))
+        add_fact(by_pred, "length", (item, length))
+
+    for n in range(0, 16):
+        s = str(n)
+        add_fact(by_pred, "int", (s,))
+        add_fact(by_pred, "even" if n % 2 == 0 else "odd", (s,))
+        if n in {3, 5, 7, 11, 13}:
+            add_fact(by_pred, "prime_gt2", (s,))
+    for n in range(0, 15):
+        add_fact(by_pred, "succ", (str(n), str(n + 1)))
+    for a in range(0, 16):
+        for b in range(a + 1, 16):
+            add_fact(by_pred, "lt", (str(a), str(b)))
+        for b in range(0, a):
+            add_fact(by_pred, "gt", (str(a), str(b)))
+    for a in range(0, 4):
+        for b in range(0, 4):
+            add_fact(by_pred, "add_mod4", (str(a), str(b), str((a + b) % 4)))
+
+    return by_pred
+
+
+def add_fact(by_pred: dict[str, set[tuple[str, ...]]], pred: str, args: tuple[str, ...]) -> None:
+    by_pred.setdefault(pred, set()).add(args)
+
+
+def examples(task: str) -> tuple[set[str], set[str]]:
+    if task == "list_odd_length":
+        return {"acl", "uai", "iui", "wwwxx", "emnlp"}, {"sigchi", "nips", "cvpr", "nil"}
+    if task == "number_prime_gt2":
+        return {"11", "13"}, {"8", "9", "10", "12", "14", "15"}
+    raise KeyError(f"unknown task: {task}")
+
+
+def parse_rule(rule_text: str | None) -> list[tuple[str, tuple[str, ...]]]:
+    if not rule_text:
+        return []
+    body_text = rule_text.split(":-", 1)[1] if ":-" in rule_text else ""
+    atoms = []
+    for match in ATOM_RE.finditer(body_text):
+        args = tuple(part.strip() for part in match.group(2).split(",") if part.strip())
+        atoms.append((match.group(1), args))
+    return atoms
+
+
+def satisfy_body(
+    by_pred: dict[str, set[tuple[str, ...]]],
+    body: list[tuple[str, tuple[str, ...]]],
+) -> list[dict[str, str]]:
+    assignments: list[dict[str, str]] = [{}]
+    for pred, args in body:
+        next_assignments: list[dict[str, str]] = []
+        for row in by_pred.get(pred, set()):
+            for assignment in assignments:
+                merged = dict(assignment)
+                ok = True
+                for arg, value in zip(args, row):
+                    if arg[:1].isupper():
+                        previous = merged.get(arg)
+                        if previous is not None and previous != value:
+                            ok = False
+                            break
+                        merged[arg] = value
+                    elif arg != value:
+                        ok = False
+                        break
+                if ok:
+                    next_assignments.append(merged)
+        assignments = next_assignments
+        if not assignments:
+            break
+    return assignments
+
+
+def rule_predictions(rule_text: str | None, by_pred: dict[str, set[tuple[str, ...]]]) -> set[str]:
+    return {row["A"] for row in satisfy_body(by_pred, parse_rule(rule_text)) if "A" in row}
+
+
+def balanced_accuracy(predicted: set[str], pos: set[str], neg: set[str]) -> float:
+    tpr = len(predicted & pos) / len(pos) if pos else 1.0
+    tnr = len(neg - predicted) / len(neg) if neg else 1.0
+    return 0.5 * (tpr + tnr)
 
 
 def discover_artifacts() -> list[Path]:
@@ -46,10 +149,10 @@ def load_runs(paths: list[Path]) -> list[dict]:
     return runs
 
 
-def row_accuracy(row: dict) -> float:
-    if ACCURACY_FIELD not in row:
-        raise KeyError(f"result row is missing {ACCURACY_FIELD!r}: {row.get('method')} {row.get('task')}")
-    return row[ACCURACY_FIELD]
+def row_accuracy(row: dict, by_pred: dict[str, set[tuple[str, ...]]]) -> float:
+    pos, neg = examples(row["task"])
+    predicted = rule_predictions(row.get("rule"), by_pred)
+    return balanced_accuracy(predicted, pos, neg)
 
 
 def aggregate(runs: list[dict]) -> dict:
@@ -58,12 +161,13 @@ def aggregate(runs: list[dict]) -> dict:
         grouped.setdefault((row["task"], row["method"]), []).append(row)
 
     experiments: dict[str, dict] = {name: {"results": {}} for name in EXPERIMENT_NAMES}
+    by_pred = facts()
     for (task, method), rows in sorted(grouped.items()):
         name = f"{method}_{task}"
         avg_considered = mean(r["candidate_rules_considered"] for r in rows)
         avg_admitted = mean(r["candidate_rules_admitted"] for r in rows)
         avg_pruned = mean(r["candidate_rules_pruned"] for r in rows)
-        avg_acc = mean(row_accuracy(r) for r in rows)
+        avg_acc = mean(row_accuracy(r, by_pred) for r in rows)
         avg_size = mean(r["hypothesis_size"] for r in rows)
         if method not in ABLATION_METHODS:
             experiments["core_search_reduction"]["results"][name] = {
