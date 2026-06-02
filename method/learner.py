@@ -11,6 +11,7 @@ from pathlib import Path
 from time import perf_counter
 
 from data.ilp_tasks import body_predicates, examples_for_task, facts, types
+from method.asp_generate import constrained_candidate_indices
 from method.logic import Atom, FactBase, Rule, balanced_accuracy
 from method.asp_checks import clingo_available
 from method.shrinker import shrinker, violates_shrinker
@@ -25,9 +26,11 @@ class LearnResult:
     test_balanced_accuracy: float
     candidate_rules_considered: int
     candidate_rules_pruned: int
+    candidate_rules_tested: int
     hypothesis_size: int
     elapsed_seconds: float
     shrinker_summary: dict | None
+    asp_generation: dict | None
 
     def to_json(self) -> dict:
         return {
@@ -38,9 +41,11 @@ class LearnResult:
             "test_balanced_accuracy": self.test_balanced_accuracy,
             "candidate_rules_considered": self.candidate_rules_considered,
             "candidate_rules_pruned": self.candidate_rules_pruned,
+            "candidate_rules_tested": self.candidate_rules_tested,
             "hypothesis_size": self.hypothesis_size,
             "elapsed_seconds": self.elapsed_seconds,
             "shrinker_summary": self.shrinker_summary,
+            "asp_generation": self.asp_generation,
         }
 
 
@@ -106,14 +111,12 @@ def learn(
     if use_shrinker:
         shrink = cached_shrinker(3, 6, 1000, 10.0)
     rules = enumerate_rules(max_body=max_body, max_vars=max_vars)
+    generated = constrained_candidate_indices(rules, shrink, kinds=kinds)
     best: tuple[tuple[int, int], Rule | None, float, float] = ((10**9, 10**9), None, 0.0, 0.0)
-    considered = 0
-    pruned = 0
-    for rule in rules:
-        if shrink is not None and violates_shrinker(rule, shrink, kinds=kinds):
-            pruned += 1
-            continue
-        considered += 1
+    tested = 0
+    for rule_index in generated.accepted_indices:
+        rule = rules[rule_index]
+        tested += 1
         entailed = bk.entails_unary(rule)
         fp = len(entailed & task.train_neg)
         fn = len(task.train_pos - entailed)
@@ -125,17 +128,26 @@ def learn(
             if cost[0] == 0:
                 break
     rule = best[1]
+    asp_generation = {
+        "used_clingo": generated.used_clingo,
+        "total_candidate_rules": len(rules),
+        "accepted_candidate_rules": len(generated.accepted_indices),
+        "pruned_candidate_rules": len(generated.pruned_indices),
+        "constraint_counts": generated.constraint_counts,
+    }
     return LearnResult(
         method=method_name or ("shrinker" if use_shrinker else "popper_like"),
         task=task_name,
         rule=rule,
         train_balanced_accuracy=best[2],
         test_balanced_accuracy=best[3],
-        candidate_rules_considered=considered,
-        candidate_rules_pruned=pruned,
+        candidate_rules_considered=len(generated.accepted_indices),
+        candidate_rules_pruned=len(generated.pruned_indices),
+        candidate_rules_tested=tested,
         hypothesis_size=(1 + len(rule.body)) if rule else 0,
         elapsed_seconds=perf_counter() - start,
         shrinker_summary=_shrinker_summary(shrink) if shrink is not None else None,
+        asp_generation=asp_generation if shrink is not None else None,
     )
 
 

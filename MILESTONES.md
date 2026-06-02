@@ -4,5 +4,6 @@
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `method_runs`.
+### [2026-06-02 06:57] - method_runs
+- Implemented a Clingo-backed finite candidate generator that receives shrinker constraints before hypothesis testing.
+- Current milestone remains `method_runs` until the corrected ASP-constrained reproduction path is verified by a compute job.

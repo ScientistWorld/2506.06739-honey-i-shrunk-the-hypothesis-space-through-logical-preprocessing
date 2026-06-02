@@ -36,6 +36,9 @@ class Rule:
     def canonical_body(self) -> tuple[Atom, ...]:
         mapping: dict[str, str] = {}
         names = [chr(ord("A") + i) for i in range(12)]
+        for arg in self.head_args:
+            if arg[:1].isupper() and arg not in mapping:
+                mapping[arg] = names[len(mapping)]
 
         def canon_arg(arg: str) -> str:
             if not arg[:1].isupper():

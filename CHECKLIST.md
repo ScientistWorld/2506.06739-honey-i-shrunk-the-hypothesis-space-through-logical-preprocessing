@@ -35,7 +35,7 @@
 
 ## Milestones
 - [x] `method_runs` — executes end-to-end locally
-- [x] `core_claim` — compute job verified search reduction with accuracy preservation
+- [ ] `core_claim` — pending compute verification of ASP-constrained generation with accuracy preservation
 - [ ] `core_claim_plus` — needs broader tasks that exercise unsat and implication ablations
 - [ ] `secondary_claims`
 - [ ] `majority`

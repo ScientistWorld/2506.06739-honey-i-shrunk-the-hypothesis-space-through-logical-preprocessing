@@ -6,7 +6,7 @@ Balanced accuracy is the benefit metric:
 
 `0.5 * (TP / (TP + FN) + TN / (TN + FP))`
 
-The primary search-effort metric is `candidate_rules_considered`, the count of generated candidate rules tested by the learner before it returns its best hypothesis. This replaces wall-clock time because hardware varies across compute nodes. `candidate_rules_pruned` measures how many candidate rules were removed by preprocessing constraints. `hypothesis_size` counts the head literal plus body literals and guards against improving search by returning larger or less minimal hypotheses.
+The primary search-effort metric is `candidate_rules_considered`, the count of candidate rules admitted by the ASP generator after preprocessing constraints are applied. This replaces wall-clock time because hardware varies across compute nodes. `candidate_rules_pruned` measures how many candidate rules were removed by preprocessing constraints, and `candidate_rules_tested` in the raw artifacts records how many admitted candidates were evaluated before the learner returned a hypothesis. `hypothesis_size` counts the head literal plus body literals and guards against improving search by returning larger or less minimal hypotheses.
 
 ## Baselines and Targets
 

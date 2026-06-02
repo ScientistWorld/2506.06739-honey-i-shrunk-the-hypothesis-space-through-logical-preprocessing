@@ -2,7 +2,7 @@
 
 ## What Works
 
-The workspace contains a complete scaled reproduction of the paper's method. `method/shrinker.py` discovers the four pointless-rule families from finite background knowledge. `method/learner.py` runs an ILP rule search with and without those constraints. The unshrunk baseline now avoids running the preprocessing step, while the shrinker condition uses the discovered constraints to prune candidate rules. `eval/evaluate_outputs.py` reads only produced artifacts and writes `scoring/scores.json`.
+The workspace contains a scaled implementation of the paper's preprocessing method. `method/shrinker.py` discovers the four pointless-rule families from finite background knowledge. `method/asp_generate.py` turns those discoveries into Clingo constraints over `body_literal` facts, matching the paper's core mechanism of injecting background-knowledge constraints into the ILP generator. `method/learner.py` then tests the admitted rules with and without preprocessing. `eval/evaluate_outputs.py` reads only produced artifacts and writes `scoring/scores.json`.
 
 ## Results
 
@@ -19,9 +19,11 @@ These results support the central claim at small scale. I added priority orderin
 
 Follow-up job `379b50b1-27a` passed validation but still saved zero unsat/implication pruning. I added diagnostics to the shrinker artifacts and simplified priority ordering so compact two-literal bodies are reached before larger ternary patterns. Final job `429cdb9f-d47` passed the full reproduction and validation path in the container. It confirmed that clingo-backed checking is available, but the selected finite tasks still do not produce candidate pruning from the unsat-only or implication-only ablations.
 
+After a method-fidelity audit, I found that candidate pruning was being applied after Python-side enumeration rather than through the generator itself. I added `method/asp_generate.py`, which uses Clingo to admit or block finite candidate bodies under generated shrinker constraints before testing. The next submitted CPU job verifies this corrected pathway inside the container.
+
 ## Remaining
 
-The reusable environment is complete at `core_claim`. Higher milestones would require integrating a broader task suite that exercises all four preprocessing rule families, especially unsatisfiable and implication-reducible bodies. The full paper evaluates 419 tasks, so expanding task coverage is the natural next step for future agents.
+The current defensible milestone is `method_runs` until the ASP-constrained generator job completes. If the job confirms that preprocessing reduces admitted candidates while preserving balanced accuracy, this will support `core_claim`. Higher milestones would require integrating a broader task suite that exercises all four preprocessing rule families, especially unsatisfiable and implication-reducible bodies. The full paper evaluates 419 tasks, so expanding task coverage is the natural next step for future agents.
 
 ## Issues
 
@@ -35,6 +37,6 @@ The first ablation validator run failed because ablation methods were included i
 
 ## Deviations from Paper
 
-The paper evaluates Popper plus shrinker on 419 tasks across 1D-ARC, Alzheimer, IGGP, IMDB, list functions, trains, and Zendo. This reproduction uses a tracked finite benchmark with two small relational tasks because the full benchmark suite and Popper setup are too large for a first-turn reusable environment. The method itself is not replaced: the implementation still performs the paper's preprocessing computations and uses the resulting constraints to shrink ILP rule search.
+The paper evaluates Popper plus shrinker on 419 tasks across 1D-ARC, Alzheimer, IGGP, IMDB, list functions, trains, and Zendo. This reproduction uses a tracked finite benchmark with two small relational tasks because the full benchmark suite and full SWI-Prolog-backed Popper stack is larger than needed for the minimum reusable environment. The method itself is preserved at finite scale: the implementation performs the paper's preprocessing computations and injects the resulting constraints into an ASP candidate generator before hypothesis testing.
 
 The paper reports wall-clock learning time. This environment scores `candidate_rules_considered` instead, following the instruction not to score on wall-clock speed across variable hardware.

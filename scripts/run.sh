@@ -15,4 +15,4 @@ cd /home/user
 
 python -m py_compile method/*.py data/*.py eval/*.py baseline/*.py
 bash scripts/reproduce.sh
-python validate.py --compare
+python validate.py --compare --post-reproducer
