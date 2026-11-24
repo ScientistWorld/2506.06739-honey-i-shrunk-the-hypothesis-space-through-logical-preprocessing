@@ -41,7 +41,7 @@ Patterns match rules by an injective renaming of variables. A *typed value* of a
 
 ## Metrics (per configuration, averaged over the tasks)
 
-- `mean_log10_rules_tested` (lower is better; primary): mean over tasks of `log10(1 + rules tested)`. The learner tests rules in a fixed canonical order. A task stops when optimality is proved or after 30,000 tested rules.
+- `mean_log10_rules_tested` (lower is better; primary): mean over tasks of `log10(1 + rules tested)`. The learner tests rules in a fixed canonical order. A task stops when optimality is proved or after 6,000 tested rules (the analogue of the paper's 60-minute Popper limit; without preprocessing the learner exhausts it on many tasks).
 - `tasks_optimality_proven` (higher is better): fraction of tasks where the learner proved optimality within budget.
 - `balanced_accuracy` (higher is better; constraint): `0.5 * (TP/(TP+FN) + TN/(TN+FP))` of the learned program on held-out examples of the task.
 - `mean_rules_tested`: arithmetic mean of rules tested (reported, not scored).
@@ -53,4 +53,4 @@ All counts are produced by the evaluator, which is deterministic. They do not de
 - `core_search_reduction`: rows `with_preprocessing` (the submission's claims) and `without_preprocessing` (no claims; fixed by the evaluator).
 - `rule_type_ablation`: rows `unsat_claims_only`, `implication_claims_only`, `recall_claims_only`, `singleton_claims_only`. Each keeps only the submission's claims of that type.
 
-A failed run (crash, timeout, malformed or false claim, or modified evaluator files) scores the worst value of every metric in every `with_preprocessing` and ablation row: `log10(30001)`, `0`, `0`.
+A failed run (crash, timeout, malformed or false claim, or modified evaluator files) scores the worst value of every metric in every `with_preprocessing` and ablation row: `log10(6001)` for search, `0` for the fraction proven, `0` for accuracy.

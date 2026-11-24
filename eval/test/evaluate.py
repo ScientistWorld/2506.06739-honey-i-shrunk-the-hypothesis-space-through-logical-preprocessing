@@ -32,7 +32,7 @@ SLICE = "test"
 DOMAINS_FILE = HERE / "hidden_domains.json"
 TASKS_FILE = HERE / "hidden_tasks.json"
 
-MAX_TESTED = 30000          # learner budget per task (rules tested), fixed by eval
+MAX_TESTED = 6000           # learner budget per task (rules tested), fixed by eval
 PREPROCESS_TIMEOUT = 60     # wall-clock cap per domain for the method's preprocessing
 FULL = "with_preprocessing"
 BASE = "without_preprocessing"
