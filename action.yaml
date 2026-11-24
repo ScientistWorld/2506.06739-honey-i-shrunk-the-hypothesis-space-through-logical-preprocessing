@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening job: build visible+hidden ILP tasks, score reference shrinker on train/test with the evaluator-owned Popper-style learner, then run better/weaker variants and shortcuts through the hidden test (resumable, ~3h on 1 CPU)."
+notes: "Hardening rerun: rebuild tasks (baseline-finishable only), score reference with 6000-test budget, regenerate reference.json, rerun variants/shortcuts through hidden test, validate (~1.5h, 1 CPU)."

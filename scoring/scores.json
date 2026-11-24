@@ -4,74 +4,74 @@
     "core_search_reduction": {
       "results": {
         "with_preprocessing": {
-          "mean_log10_rules_tested": 2.7514043908551042,
+          "mean_log10_rules_tested": 2.567582484712944,
           "tasks_optimality_proven": 0.9230769230769231,
-          "balanced_accuracy": 0.9855769230769231,
-          "mean_rules_tested": 4039.5384615384614
+          "balanced_accuracy": 0.9663461538461539,
+          "mean_rules_tested": 1572.1923076923076
         },
         "without_preprocessing": {
-          "mean_log10_rules_tested": 2.9701284378505663,
-          "tasks_optimality_proven": 0.9230769230769231,
-          "balanced_accuracy": 0.9855769230769231,
-          "mean_rules_tested": 5143.961538461538
+          "mean_log10_rules_tested": 2.7788716823146453,
+          "tasks_optimality_proven": 0.8846153846153846,
+          "balanced_accuracy": 0.9663461538461539,
+          "mean_rules_tested": 2385.1923076923076
         }
       }
     },
     "rule_type_ablation": {
       "results": {
         "unsat_claims_only": {
-          "mean_log10_rules_tested": 2.939952021533884,
-          "tasks_optimality_proven": 0.9230769230769231,
-          "balanced_accuracy": 0.9855769230769231,
-          "mean_rules_tested": 4903.7307692307695
+          "mean_log10_rules_tested": 2.7467529129048076,
+          "tasks_optimality_proven": 0.8846153846153846,
+          "balanced_accuracy": 0.9663461538461539,
+          "mean_rules_tested": 2204.153846153846
         },
         "implication_claims_only": {
-          "mean_log10_rules_tested": 2.9428898987875676,
-          "tasks_optimality_proven": 0.9230769230769231,
-          "balanced_accuracy": 0.9855769230769231,
-          "mean_rules_tested": 4893.923076923077
+          "mean_log10_rules_tested": 2.7562806259249415,
+          "tasks_optimality_proven": 0.8846153846153846,
+          "balanced_accuracy": 0.9663461538461539,
+          "mean_rules_tested": 2264.4615384615386
         },
         "recall_claims_only": {
-          "mean_log10_rules_tested": 2.9215040352272914,
+          "mean_log10_rules_tested": 2.736759319218422,
           "tasks_optimality_proven": 0.9230769230769231,
-          "balanced_accuracy": 0.9855769230769231,
-          "mean_rules_tested": 4739.961538461538
+          "balanced_accuracy": 0.9663461538461539,
+          "mean_rules_tested": 2128.3076923076924
         },
         "singleton_claims_only": {
-          "mean_log10_rules_tested": 2.871466990887532,
+          "mean_log10_rules_tested": 2.683692478868762,
           "tasks_optimality_proven": 0.9230769230769231,
-          "balanced_accuracy": 0.9855769230769231,
-          "mean_rules_tested": 4813.538461538462
+          "balanced_accuracy": 0.9663461538461539,
+          "mean_rules_tested": 2108.269230769231
         }
       }
     }
   },
   "_details": {
     "method_failed": null,
-    "max_rules_tested_per_task": 30000,
+    "max_rules_tested_per_task": 6000,
     "preprocess": {
       "numbers": {
-        "seconds": 2.0,
+        "seconds": 1.58,
         "returncode": 0
       },
       "lists": {
-        "seconds": 0.39,
+        "seconds": 0.63,
         "returncode": 0
       },
       "trains": {
-        "seconds": 0.38,
+        "seconds": 0.69,
         "returncode": 0
       },
       "zendo": {
-        "seconds": 0.43,
+        "seconds": 0.27,
         "returncode": 0
       },
       "kinship": {
-        "seconds": 0.84,
+        "seconds": 0.68,
         "returncode": 0
       },
       "grid": {
-        "seconds": 0.71,
+        "seconds": 0.7,
         "returncode": 0
       }
     },
@@ -129,8 +129,8 @@
       {
         "task": "numbers_t0",
         "config": "without_preprocessing",
-        "rules_tested": 13172,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 5,
         "program": [
           "target(A) :- square(A).",
@@ -141,13 +141,11 @@
       {
         "task": "numbers_t1",
         "config": "without_preprocessing",
-        "rules_tested": 9573,
-        "optimality_proven": true,
-        "program_size": 4,
-        "program": [
-          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
-        ],
-        "balanced_accuracy": 1.0
+        "rules_tested": 6000,
+        "optimality_proven": false,
+        "program_size": null,
+        "program": [],
+        "balanced_accuracy": 0.5
       },
       {
         "task": "numbers_t2",
@@ -188,8 +186,8 @@
       {
         "task": "lists_t0",
         "config": "without_preprocessing",
-        "rules_tested": 7391,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 6,
         "program": [
           "target(A) :- empty(B), tail(A,B).",
@@ -312,30 +310,6 @@
       {
         "task": "kinship_t0",
         "config": "without_preprocessing",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- child(B,A), older(C,A).",
-          "target(A) :- married(A,B), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t1",
-        "config": "without_preprocessing",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- female(A).",
-          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t2",
-        "config": "without_preprocessing",
         "rules_tested": 3076,
         "optimality_proven": true,
         "program_size": 5,
@@ -346,7 +320,7 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t3",
+        "task": "kinship_t1",
         "config": "without_preprocessing",
         "rules_tested": 2731,
         "optimality_proven": true,
@@ -358,13 +332,35 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t4",
+        "task": "kinship_t2",
         "config": "without_preprocessing",
         "rules_tested": 2172,
         "optimality_proven": true,
         "program_size": 4,
         "program": [
           "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 230,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- child(A,B), male(A), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 178,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- married(B,C), sibling(A,B)."
         ],
         "balanced_accuracy": 1.0
       },
@@ -431,8 +427,8 @@
       {
         "task": "numbers_t0",
         "config": "with_preprocessing",
-        "rules_tested": 9424,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 5,
         "program": [
           "target(A) :- square(A).",
@@ -443,13 +439,11 @@
       {
         "task": "numbers_t1",
         "config": "with_preprocessing",
-        "rules_tested": 7061,
-        "optimality_proven": true,
-        "program_size": 4,
-        "program": [
-          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
-        ],
-        "balanced_accuracy": 1.0
+        "rules_tested": 6000,
+        "optimality_proven": false,
+        "program_size": null,
+        "program": [],
+        "balanced_accuracy": 0.5
       },
       {
         "task": "numbers_t2",
@@ -614,30 +608,6 @@
       {
         "task": "kinship_t0",
         "config": "with_preprocessing",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- child(B,A), older(C,A).",
-          "target(A) :- married(A,B), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t1",
-        "config": "with_preprocessing",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- female(A).",
-          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t2",
-        "config": "with_preprocessing",
         "rules_tested": 2256,
         "optimality_proven": true,
         "program_size": 5,
@@ -648,7 +618,7 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t3",
+        "task": "kinship_t1",
         "config": "with_preprocessing",
         "rules_tested": 1998,
         "optimality_proven": true,
@@ -660,13 +630,35 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t4",
+        "task": "kinship_t2",
         "config": "with_preprocessing",
         "rules_tested": 1532,
         "optimality_proven": true,
         "program_size": 4,
         "program": [
           "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 191,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- child(A,B), male(A), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 143,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- married(B,C), sibling(A,B)."
         ],
         "balanced_accuracy": 1.0
       },
@@ -733,8 +725,8 @@
       {
         "task": "numbers_t0",
         "config": "unsat_claims_only",
-        "rules_tested": 12299,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 5,
         "program": [
           "target(A) :- square(A).",
@@ -745,13 +737,11 @@
       {
         "task": "numbers_t1",
         "config": "unsat_claims_only",
-        "rules_tested": 9020,
-        "optimality_proven": true,
-        "program_size": 4,
-        "program": [
-          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
-        ],
-        "balanced_accuracy": 1.0
+        "rules_tested": 6000,
+        "optimality_proven": false,
+        "program_size": null,
+        "program": [],
+        "balanced_accuracy": 0.5
       },
       {
         "task": "numbers_t2",
@@ -792,8 +782,8 @@
       {
         "task": "lists_t0",
         "config": "unsat_claims_only",
-        "rules_tested": 7228,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 6,
         "program": [
           "target(A) :- empty(B), tail(A,B).",
@@ -916,30 +906,6 @@
       {
         "task": "kinship_t0",
         "config": "unsat_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- child(B,A), older(C,A).",
-          "target(A) :- married(A,B), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t1",
-        "config": "unsat_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- female(A).",
-          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t2",
-        "config": "unsat_claims_only",
         "rules_tested": 2611,
         "optimality_proven": true,
         "program_size": 5,
@@ -950,7 +916,7 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t3",
+        "task": "kinship_t1",
         "config": "unsat_claims_only",
         "rules_tested": 2336,
         "optimality_proven": true,
@@ -962,13 +928,35 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t4",
+        "task": "kinship_t2",
         "config": "unsat_claims_only",
         "rules_tested": 1781,
         "optimality_proven": true,
         "program_size": 4,
         "program": [
           "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 206,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- child(A,B), male(A), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 152,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- married(B,C), sibling(A,B)."
         ],
         "balanced_accuracy": 1.0
       },
@@ -1035,8 +1023,8 @@
       {
         "task": "numbers_t0",
         "config": "implication_claims_only",
-        "rules_tested": 11599,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 5,
         "program": [
           "target(A) :- square(A).",
@@ -1047,13 +1035,11 @@
       {
         "task": "numbers_t1",
         "config": "implication_claims_only",
-        "rules_tested": 8520,
-        "optimality_proven": true,
-        "program_size": 4,
-        "program": [
-          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
-        ],
-        "balanced_accuracy": 1.0
+        "rules_tested": 6000,
+        "optimality_proven": false,
+        "program_size": null,
+        "program": [],
+        "balanced_accuracy": 0.5
       },
       {
         "task": "numbers_t2",
@@ -1094,8 +1080,8 @@
       {
         "task": "lists_t0",
         "config": "implication_claims_only",
-        "rules_tested": 6640,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 6,
         "program": [
           "target(A) :- empty(B), tail(A,B).",
@@ -1218,30 +1204,6 @@
       {
         "task": "kinship_t0",
         "config": "implication_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- child(B,A), older(C,A).",
-          "target(A) :- married(A,B), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t1",
-        "config": "implication_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- female(A).",
-          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t2",
-        "config": "implication_claims_only",
         "rules_tested": 2841,
         "optimality_proven": true,
         "program_size": 5,
@@ -1252,7 +1214,7 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t3",
+        "task": "kinship_t1",
         "config": "implication_claims_only",
         "rules_tested": 2529,
         "optimality_proven": true,
@@ -1264,13 +1226,35 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t4",
+        "task": "kinship_t2",
         "config": "implication_claims_only",
         "rules_tested": 1958,
         "optimality_proven": true,
         "program_size": 4,
         "program": [
           "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 220,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- child(A,B), male(A), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 173,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- married(B,C), sibling(A,B)."
         ],
         "balanced_accuracy": 1.0
       },
@@ -1337,8 +1321,8 @@
       {
         "task": "numbers_t0",
         "config": "recall_claims_only",
-        "rules_tested": 11714,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 5,
         "program": [
           "target(A) :- square(A).",
@@ -1349,13 +1333,11 @@
       {
         "task": "numbers_t1",
         "config": "recall_claims_only",
-        "rules_tested": 8588,
-        "optimality_proven": true,
-        "program_size": 4,
-        "program": [
-          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
-        ],
-        "balanced_accuracy": 1.0
+        "rules_tested": 6000,
+        "optimality_proven": false,
+        "program_size": null,
+        "program": [],
+        "balanced_accuracy": 0.5
       },
       {
         "task": "numbers_t2",
@@ -1520,30 +1502,6 @@
       {
         "task": "kinship_t0",
         "config": "recall_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- child(B,A), older(C,A).",
-          "target(A) :- married(A,B), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t1",
-        "config": "recall_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- female(A).",
-          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t2",
-        "config": "recall_claims_only",
         "rules_tested": 2929,
         "optimality_proven": true,
         "program_size": 5,
@@ -1554,7 +1512,7 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t3",
+        "task": "kinship_t1",
         "config": "recall_claims_only",
         "rules_tested": 2558,
         "optimality_proven": true,
@@ -1566,13 +1524,35 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t4",
+        "task": "kinship_t2",
         "config": "recall_claims_only",
         "rules_tested": 2127,
         "optimality_proven": true,
         "program_size": 4,
         "program": [
           "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 225,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- child(A,B), male(A), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 174,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- married(B,C), sibling(A,B)."
         ],
         "balanced_accuracy": 1.0
       },
@@ -1639,8 +1619,8 @@
       {
         "task": "numbers_t0",
         "config": "singleton_claims_only",
-        "rules_tested": 13172,
-        "optimality_proven": true,
+        "rules_tested": 6000,
+        "optimality_proven": false,
         "program_size": 5,
         "program": [
           "target(A) :- square(A).",
@@ -1651,13 +1631,11 @@
       {
         "task": "numbers_t1",
         "config": "singleton_claims_only",
-        "rules_tested": 9573,
-        "optimality_proven": true,
-        "program_size": 4,
-        "program": [
-          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
-        ],
-        "balanced_accuracy": 1.0
+        "rules_tested": 6000,
+        "optimality_proven": false,
+        "program_size": null,
+        "program": [],
+        "balanced_accuracy": 0.5
       },
       {
         "task": "numbers_t2",
@@ -1822,30 +1800,6 @@
       {
         "task": "kinship_t0",
         "config": "singleton_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- child(B,A), older(C,A).",
-          "target(A) :- married(A,B), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t1",
-        "config": "singleton_claims_only",
-        "rules_tested": 30000,
-        "optimality_proven": false,
-        "program_size": 6,
-        "program": [
-          "target(A) :- female(A).",
-          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
-        ],
-        "balanced_accuracy": 1.0
-      },
-      {
-        "task": "kinship_t2",
-        "config": "singleton_claims_only",
         "rules_tested": 3076,
         "optimality_proven": true,
         "program_size": 5,
@@ -1856,7 +1810,7 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t3",
+        "task": "kinship_t1",
         "config": "singleton_claims_only",
         "rules_tested": 2731,
         "optimality_proven": true,
@@ -1868,13 +1822,35 @@
         "balanced_accuracy": 1.0
       },
       {
-        "task": "kinship_t4",
+        "task": "kinship_t2",
         "config": "singleton_claims_only",
         "rules_tested": 2172,
         "optimality_proven": true,
         "program_size": 4,
         "program": [
           "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 230,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- child(A,B), male(A), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 178,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- married(B,C), sibling(A,B)."
         ],
         "balanced_accuracy": 1.0
       },
@@ -1939,6 +1915,6 @@
         "balanced_accuracy": 1.0
       }
     ],
-    "eval_seconds": 151.6
+    "eval_seconds": 34.4
   }
 }

@@ -1,120 +1,6 @@
 [
  {
   "domain": "h1",
-  "target": "r10(B,A), r11(B) ; r05(A), r03(A,B)",
-  "train_pos": [
-   "k11",
-   "k14",
-   "k17",
-   "k18",
-   "k2",
-   "k20",
-   "k25",
-   "k26",
-   "k37",
-   "k39",
-   "k5",
-   "k6"
-  ],
-  "train_neg": [
-   "k0",
-   "k19",
-   "k27",
-   "k28",
-   "k29",
-   "k3",
-   "k31",
-   "k32",
-   "k33",
-   "k34",
-   "k36",
-   "k42",
-   "k43",
-   "k45",
-   "k47",
-   "k48",
-   "k8"
-  ],
-  "test_pos": [
-   "k13",
-   "k35",
-   "k40",
-   "k46"
-  ],
-  "test_neg": [
-   "k1",
-   "k12",
-   "k23",
-   "k38",
-   "k4",
-   "k41",
-   "k44",
-   "k7",
-   "k9"
-  ],
-  "baseline_tested": 30000,
-  "baseline_proven": false,
-  "name": "h1_t0"
- },
- {
-  "domain": "h1",
-  "target": "r05(A) ; r06(A), r04(B,A), r04(C,B)",
-  "train_pos": [
-   "k13",
-   "k14",
-   "k17",
-   "k19",
-   "k20",
-   "k25",
-   "k32",
-   "k35",
-   "k37",
-   "k47",
-   "k48",
-   "k6"
-  ],
-  "train_neg": [
-   "k0",
-   "k11",
-   "k18",
-   "k2",
-   "k26",
-   "k31",
-   "k33",
-   "k34",
-   "k36",
-   "k39",
-   "k4",
-   "k40",
-   "k41",
-   "k43",
-   "k7",
-   "k8",
-   "k9"
-  ],
-  "test_pos": [
-   "k1",
-   "k46",
-   "k5"
-  ],
-  "test_neg": [
-   "k12",
-   "k23",
-   "k27",
-   "k28",
-   "k29",
-   "k3",
-   "k38",
-   "k42",
-   "k44",
-   "k45"
-  ],
-  "baseline_tested": 30000,
-  "baseline_proven": false,
-  "name": "h1_t1"
- },
- {
-  "domain": "h1",
   "target": "r11(A) ; r03(A,B), r01(B,A), r05(B)",
   "train_pos": [
    "k1",
@@ -168,7 +54,7 @@
   ],
   "baseline_tested": 7076,
   "baseline_proven": true,
-  "name": "h1_t2"
+  "name": "h1_t0"
  },
  {
   "domain": "h1",
@@ -225,7 +111,7 @@
   ],
   "baseline_tested": 7044,
   "baseline_proven": true,
-  "name": "h1_t3"
+  "name": "h1_t1"
  },
  {
   "domain": "h1",
@@ -282,117 +168,121 @@
   ],
   "baseline_tested": 6875,
   "baseline_proven": true,
-  "name": "h1_t4"
+  "name": "h1_t2"
  },
  {
-  "domain": "h2",
-  "target": "r06(A,B), r00(B) ; r02(A), r04(A,B)",
+  "domain": "h1",
+  "target": "r05(A) ; r06(A), r04(A,B)",
   "train_pos": [
-   "k0",
+   "k11",
+   "k13",
+   "k14",
    "k17",
    "k19",
-   "k2",
-   "k21",
-   "k22",
    "k23",
    "k25",
-   "k28",
-   "k29",
-   "k3",
+   "k27",
    "k32",
-   "k4",
+   "k35",
+   "k36",
+   "k39",
+   "k43",
+   "k45",
+   "k46",
    "k5",
    "k6",
    "k7"
   ],
   "train_neg": [
-   "k10",
-   "k13",
-   "k15",
-   "k16",
+   "k1",
+   "k12",
    "k18",
    "k20",
-   "k26",
-   "k30",
-   "k31",
-   "k34",
-   "k36",
-   "k39"
-  ],
-  "test_pos": [
-   "k1",
-   "k11",
-   "k12",
-   "k24",
-   "k35",
-   "k8",
-   "k9"
-  ],
-  "test_neg": [
-   "k14",
-   "k27",
-   "k33",
-   "k37",
-   "k38"
-  ],
-  "baseline_tested": 30000,
-  "baseline_proven": false,
-  "name": "h2_t0"
- },
- {
-  "domain": "h2",
-  "target": "r00(A), r01(B,A) ; r02(A), r06(A,B)",
-  "train_pos": [
-   "k12",
-   "k17",
-   "k19",
-   "k20",
-   "k21",
-   "k22",
-   "k26",
    "k28",
    "k3",
-   "k30",
+   "k33",
    "k37",
-   "k39",
+   "k40",
+   "k47",
+   "k9"
+  ],
+  "test_pos": [
+   "k31",
+   "k42",
+   "k48"
+  ],
+  "test_neg": [
+   "k0",
+   "k2",
+   "k26",
+   "k29",
+   "k34",
+   "k38",
    "k4",
-   "k6"
+   "k41",
+   "k44",
+   "k8"
+  ],
+  "baseline_tested": 6846,
+  "baseline_proven": true,
+  "name": "h1_t3"
+ },
+ {
+  "domain": "h1",
+  "target": "r10(A,B), r06(A), r07(B,A), r10(B,C)",
+  "train_pos": [
+   "k14",
+   "k18",
+   "k27",
+   "k36",
+   "k37",
+   "k42",
+   "k43",
+   "k48",
+   "k7"
   ],
   "train_neg": [
    "k0",
-   "k10",
+   "k12",
    "k13",
-   "k14",
-   "k16",
-   "k18",
+   "k17",
    "k23",
-   "k25",
-   "k27",
+   "k28",
    "k29",
-   "k31",
-   "k34",
-   "k8",
-   "k9"
-  ],
-  "test_pos": [
-   "k1",
-   "k11",
-   "k35",
-   "k38",
-   "k7"
-  ],
-  "test_neg": [
-   "k15",
-   "k2",
-   "k24",
+   "k3",
    "k32",
    "k33",
-   "k36",
-   "k5"
+   "k34",
+   "k35",
+   "k39",
+   "k40",
+   "k41",
+   "k44",
+   "k46",
+   "k47",
+   "k6",
+   "k8"
   ],
-  "baseline_tested": 30000,
-  "baseline_proven": false,
-  "name": "h2_t1"
+  "test_pos": [
+   "k11",
+   "k31",
+   "k45"
+  ],
+  "test_neg": [
+   "k1",
+   "k19",
+   "k2",
+   "k20",
+   "k25",
+   "k26",
+   "k38",
+   "k4",
+   "k5",
+   "k9"
+  ],
+  "baseline_tested": 6402,
+  "baseline_proven": true,
+  "name": "h1_t4"
  },
  {
   "domain": "h2",
@@ -447,7 +337,7 @@
   ],
   "baseline_tested": 6170,
   "baseline_proven": true,
-  "name": "h2_t2"
+  "name": "h2_t0"
  },
  {
   "domain": "h2",
@@ -502,7 +392,7 @@
   ],
   "baseline_tested": 6148,
   "baseline_proven": true,
-  "name": "h2_t3"
+  "name": "h2_t1"
  },
  {
   "domain": "h2",
@@ -556,6 +446,116 @@
    "k4"
   ],
   "baseline_tested": 3247,
+  "baseline_proven": true,
+  "name": "h2_t2"
+ },
+ {
+  "domain": "h2",
+  "target": "r05(A,B), r02(A), r04(B,A), r07(A,C)",
+  "train_pos": [
+   "k1",
+   "k11",
+   "k12",
+   "k21",
+   "k23",
+   "k28",
+   "k3",
+   "k35",
+   "k6",
+   "k7"
+  ],
+  "train_neg": [
+   "k10",
+   "k13",
+   "k16",
+   "k19",
+   "k2",
+   "k20",
+   "k22",
+   "k24",
+   "k27",
+   "k30",
+   "k31",
+   "k32",
+   "k37",
+   "k38",
+   "k39",
+   "k4",
+   "k8",
+   "k9"
+  ],
+  "test_pos": [
+   "k17",
+   "k25",
+   "k29"
+  ],
+  "test_neg": [
+   "k0",
+   "k14",
+   "k15",
+   "k18",
+   "k26",
+   "k33",
+   "k34",
+   "k36",
+   "k5"
+  ],
+  "baseline_tested": 623,
+  "baseline_proven": true,
+  "name": "h2_t3"
+ },
+ {
+  "domain": "h2",
+  "target": "r07(A,B), r04(C,A), r07(C,B), r02(C)",
+  "train_pos": [
+   "k0",
+   "k15",
+   "k22",
+   "k24",
+   "k31",
+   "k32",
+   "k33",
+   "k38",
+   "k4"
+  ],
+  "train_neg": [
+   "k1",
+   "k10",
+   "k11",
+   "k18",
+   "k20",
+   "k21",
+   "k23",
+   "k25",
+   "k26",
+   "k28",
+   "k29",
+   "k3",
+   "k30",
+   "k35",
+   "k36",
+   "k37",
+   "k39",
+   "k5",
+   "k7"
+  ],
+  "test_pos": [
+   "k19",
+   "k34",
+   "k8",
+   "k9"
+  ],
+  "test_neg": [
+   "k12",
+   "k13",
+   "k14",
+   "k16",
+   "k17",
+   "k2",
+   "k27",
+   "k6"
+  ],
+  "baseline_tested": 459,
   "baseline_proven": true,
   "name": "h2_t4"
  },

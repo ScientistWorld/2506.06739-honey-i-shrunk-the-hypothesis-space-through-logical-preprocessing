@@ -754,108 +754,6 @@
  },
  {
   "domain": "kinship",
-  "target": "sibling(A,B), married(C,A) ; parent(A,B), older(C,A)",
-  "train_pos": [
-   "x10",
-   "x12",
-   "x15",
-   "x19",
-   "x21",
-   "x22",
-   "x26",
-   "x28",
-   "x31"
-  ],
-  "train_neg": [
-   "x0",
-   "x1",
-   "x11",
-   "x17",
-   "x20",
-   "x23",
-   "x27",
-   "x29",
-   "x3",
-   "x32",
-   "x34",
-   "x35",
-   "x5",
-   "x6",
-   "x7",
-   "x8"
-  ],
-  "test_pos": [
-   "x13",
-   "x16",
-   "x18"
-  ],
-  "test_neg": [
-   "x14",
-   "x2",
-   "x24",
-   "x25",
-   "x30",
-   "x33",
-   "x4",
-   "x9"
-  ],
-  "baseline_tested": 30000,
-  "baseline_proven": false,
-  "name": "kinship_t0"
- },
- {
-  "domain": "kinship",
-  "target": "female(A) ; sibling(B,A), married(C,A), married(B,D)",
-  "train_pos": [
-   "x10",
-   "x11",
-   "x12",
-   "x14",
-   "x15",
-   "x25",
-   "x27",
-   "x28",
-   "x29",
-   "x3",
-   "x31",
-   "x32",
-   "x33",
-   "x34",
-   "x5"
-  ],
-  "train_neg": [
-   "x13",
-   "x16",
-   "x17",
-   "x20",
-   "x26",
-   "x30",
-   "x35",
-   "x4",
-   "x6",
-   "x9"
-  ],
-  "test_pos": [
-   "x1",
-   "x18",
-   "x21",
-   "x23",
-   "x24",
-   "x7"
-  ],
-  "test_neg": [
-   "x0",
-   "x19",
-   "x2",
-   "x22",
-   "x8"
-  ],
-  "baseline_tested": 30000,
-  "baseline_proven": false,
-  "name": "kinship_t1"
- },
- {
-  "domain": "kinship",
   "target": "child(B,A) ; married(A,B), parent(C,B)",
   "train_pos": [
    "x0",
@@ -903,7 +801,7 @@
   ],
   "baseline_tested": 3076,
   "baseline_proven": true,
-  "name": "kinship_t2"
+  "name": "kinship_t0"
  },
  {
   "domain": "kinship",
@@ -954,7 +852,7 @@
   ],
   "baseline_tested": 2731,
   "baseline_proven": true,
-  "name": "kinship_t3"
+  "name": "kinship_t1"
  },
  {
   "domain": "kinship",
@@ -1004,6 +902,108 @@
    "x4"
   ],
   "baseline_tested": 2172,
+  "baseline_proven": true,
+  "name": "kinship_t2"
+ },
+ {
+  "domain": "kinship",
+  "target": "male(A), older(A,B), sibling(C,B), child(A,D)",
+  "train_pos": [
+   "x10",
+   "x26",
+   "x28",
+   "x8",
+   "x9"
+  ],
+  "train_neg": [
+   "x0",
+   "x1",
+   "x12",
+   "x16",
+   "x18",
+   "x19",
+   "x23",
+   "x24",
+   "x25",
+   "x27",
+   "x29",
+   "x3",
+   "x30",
+   "x32",
+   "x33",
+   "x35",
+   "x4",
+   "x5",
+   "x6",
+   "x7"
+  ],
+  "test_pos": [
+   "x17",
+   "x20",
+   "x31"
+  ],
+  "test_neg": [
+   "x11",
+   "x13",
+   "x14",
+   "x15",
+   "x2",
+   "x21",
+   "x22",
+   "x34"
+  ],
+  "baseline_tested": 230,
+  "baseline_proven": true,
+  "name": "kinship_t3"
+ },
+ {
+  "domain": "kinship",
+  "target": "sibling(A,B), married(C,B) ; sibling(A,B), married(A,B)",
+  "train_pos": [
+   "x10",
+   "x12",
+   "x14",
+   "x15",
+   "x18",
+   "x20",
+   "x21",
+   "x31",
+   "x33",
+   "x9"
+  ],
+  "train_neg": [
+   "x0",
+   "x1",
+   "x13",
+   "x19",
+   "x22",
+   "x23",
+   "x24",
+   "x27",
+   "x29",
+   "x3",
+   "x30",
+   "x34",
+   "x4",
+   "x5",
+   "x6"
+  ],
+  "test_pos": [
+   "x17",
+   "x25",
+   "x28",
+   "x8"
+  ],
+  "test_neg": [
+   "x11",
+   "x16",
+   "x2",
+   "x26",
+   "x32",
+   "x35",
+   "x7"
+  ],
+  "baseline_tested": 178,
   "baseline_proven": true,
   "name": "kinship_t4"
  },

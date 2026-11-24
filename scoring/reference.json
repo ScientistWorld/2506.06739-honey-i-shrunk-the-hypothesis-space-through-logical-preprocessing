@@ -1,379 +1,170 @@
 {
+  "_paper_reported": {
+    "note": "Numbers reported in the paper (Sections 5.2.1-5.2.3) over 419 tasks from 8 domains, measured as wall-clock learning time of Popper (60 minute limit, 10 repeats, significance tests). This gym is scaled (12 generated domains, ~60 tasks, a machine-independent count of rules tested), so these numbers are not on the gym's scale and are not scored.",
+    "q1_shrinker_10s": {
+      "tasks_total": 419,
+      "tasks_time_decreased": 170,
+      "tasks_time_increased": 3,
+      "mean_decrease_minutes": 17,
+      "mean_increase_seconds": 2,
+      "accuracy_increase_tasks": 11,
+      "accuracy_decrease_tasks": 8
+    },
+    "q2_single_rule_type": {
+      "unsat": {
+        "tasks_time_decreased": 40,
+        "tasks_time_increased": 5,
+        "mean_decrease_minutes": 2,
+        "mean_increase_seconds": 20
+      },
+      "implication": {
+        "tasks_time_decreased": 139,
+        "tasks_time_increased": 5,
+        "mean_decrease_minutes": 17,
+        "mean_increase_seconds": 8
+      },
+      "recall": {
+        "tasks_time_decreased": 64,
+        "tasks_time_increased": 4,
+        "mean_decrease_minutes": 3,
+        "mean_increase_seconds": 60
+      },
+      "singleton": {
+        "tasks_time_decreased": 57,
+        "tasks_time_increased": 4,
+        "mean_decrease_minutes": 2,
+        "mean_increase_seconds": 47
+      }
+    },
+    "q3_100s_vs_10s": {
+      "tasks_time_decreased": 28,
+      "tasks_time_increased": 14,
+      "mean_decrease_seconds": 46,
+      "mean_increase_seconds": 28
+    },
+    "examples": {
+      "list_function_043_minutes": {
+        "popper": 60,
+        "shrinker": 6
+      },
+      "iggp_duikoshi_next_control": {
+        "popper_minutes": 60,
+        "shrinker_seconds": 3
+      },
+      "iggp_scissors_paper_stone_next_score_seconds": {
+        "popper": 382,
+        "shrinker": 52
+      }
+    },
+    "settings": {
+      "max_size": 3,
+      "max_vars": 6,
+      "batch_size": 1000,
+      "timeout_seconds": 10,
+      "popper_max_vars": 6,
+      "popper_max_body": 10
+    }
+  },
   "experiments": {
-    "paper_reported_main_summary": {
-      "description": "Paper-reported aggregate Q1 result over 419 tasks with 10 seconds of shrinker preprocessing and a 60 minute Popper learning limit.",
-      "notes": "Reference-only paper summary from Section 5.2.1. This compact gym does not rerun the full 419-task suite, so reproduced scores are reported under the scaled benchmark experiments below.",
-      "weight": 0.15,
-      "primary_metric": "tasks_time_decreased",
-      "metrics": {
-        "tasks_total": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of paper tasks in the aggregate study."
-        },
-        "tasks_time_decreased": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Number of tasks where shrinker significantly reduced learning time."
-        },
-        "tasks_time_increased": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Number of tasks where shrinker significantly increased learning time."
-        },
-        "mean_decrease_minutes": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean learning-time decrease on improved tasks, in minutes."
-        },
-        "mean_increase_seconds": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean learning-time increase on worsened tasks, in seconds."
-        },
-        "accuracy_increase_tasks": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Number of tasks where balanced predictive accuracy significantly increased."
-        },
-        "accuracy_decrease_tasks": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of tasks where balanced predictive accuracy significantly decreased."
-        }
-      },
-      "results": {
-        "shrinker_10s_reported": {
-          "type": "proposed",
-          "tasks_total": 419,
-          "tasks_time_decreased": 170,
-          "tasks_time_increased": 3,
-          "mean_decrease_minutes": 17,
-          "mean_increase_seconds": 2,
-          "accuracy_increase_tasks": 11,
-          "accuracy_decrease_tasks": 8
-        }
-      }
-    },
-    "paper_reported_rule_type_summary": {
-      "description": "Paper-reported Q2 ablation summary for using one pointless-rule class at a time over the 419-task suite.",
-      "notes": "Reference-only aggregate numbers from Section 5.2.2. The runnable scaled ablation is scored separately under rule_type_ablation.",
-      "weight": 0.1,
-      "primary_metric": "tasks_time_decreased",
-      "metrics": {
-        "tasks_total": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of paper tasks in the ablation study."
-        },
-        "tasks_time_decreased": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Number of tasks where the enabled rule class significantly reduced learning time."
-        },
-        "tasks_time_increased": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Number of tasks where the enabled rule class significantly increased learning time."
-        },
-        "mean_decrease_minutes": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean learning-time decrease on improved tasks, in minutes."
-        },
-        "mean_increase_seconds": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean learning-time increase on worsened tasks, in seconds."
-        }
-      },
-      "results": {
-        "shrinker_unsat_reported": {
-          "type": "proposed",
-          "tasks_total": 419,
-          "tasks_time_decreased": 40,
-          "tasks_time_increased": 5,
-          "mean_decrease_minutes": 2,
-          "mean_increase_seconds": 20
-        },
-        "shrinker_implication_reported": {
-          "type": "proposed",
-          "tasks_total": 419,
-          "tasks_time_decreased": 139,
-          "tasks_time_increased": 5,
-          "mean_decrease_minutes": 17,
-          "mean_increase_seconds": 8
-        },
-        "shrinker_recall_reported": {
-          "type": "proposed",
-          "tasks_total": 419,
-          "tasks_time_decreased": 64,
-          "tasks_time_increased": 4,
-          "mean_decrease_minutes": 3,
-          "mean_increase_seconds": 60
-        },
-        "shrinker_singleton_reported": {
-          "type": "proposed",
-          "tasks_total": 419,
-          "tasks_time_decreased": 57,
-          "tasks_time_increased": 4,
-          "mean_decrease_minutes": 2,
-          "mean_increase_seconds": 47
-        }
-      }
-    },
     "core_search_reduction": {
-      "description": "Main claim: preprocessing the finite background knowledge before ILP search reduces the number of candidate rules considered while preserving predictive accuracy.",
-      "notes": "The paper reports this claim primarily as wall-clock learning-time reductions over 419 tasks. This gym uses machine-independent candidate counts on a scaled finite benchmark, so these reference values are verified scaled-environment targets rather than literal paper table values.",
-      "weight": 0.35,
-      "primary_metric": "candidate_rule_evaluations",
+      "description": "Q1: does BK-only preprocessing reduce the search of a constraint-based ILP learner while keeping predictive accuracy? The method's verified claims prune the evaluator's Popper-style learner on hidden tasks; rules tested are counted by the evaluator.",
+      "notes": "Scaled reproduction: wall-clock learning time is replaced by the number of rules the learner tests (budget 6000 per task, the analogue of Popper's 60 minute limit). Values are the reference method (shrinker, max_size=3, max_vars=6, exhaustive templates) on the hidden test slice. The without_preprocessing row is the evaluator's learner with no claims.",
+      "weight": 0.7,
+      "primary_metric": "mean_log10_rules_tested",
       "metrics": {
-        "balanced_accuracy": {
-          "higher_is_better": true,
+        "mean_log10_rules_tested": {
+          "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Predictive quality on the slice labels; catches pruning that removes the useful hypothesis."
+          "description": "Search effort: mean over tasks of log10(1 + rules tested by the evaluator's learner before it proves optimality or exhausts its budget). Counted by the evaluator."
         },
-        "candidate_rules_considered": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Order-sensitive count of admitted candidate rules tested before the learner returns a hypothesis."
-        },
-        "candidate_rules_admitted": {
-          "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Order-independent size of the candidate rule search space after preprocessing constraints are applied."
-        },
-        "candidate_rules_pruned": {
+        "tasks_optimality_proven": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Number of generated candidate rules blocked by preprocessing before learner search."
+          "coefficient": 0.5,
+          "description": "Fraction of tasks on which the learner proves an optimal program within its fixed budget of rule tests."
         },
-        "hypothesis_size": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of literals in the returned hypothesis, penalizing search reduction that only works by growing rules."
-        },
-        "candidate_rule_evaluations": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Machine-independent workload: candidate rules considered multiplied by the number of slice examples scored."
-        }
-      },
-      "results": {
-        "popper_like_list_odd_length": {
-          "type": "baseline",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 325,
-          "candidate_rules_admitted": 6862,
-          "candidate_rules_pruned": 0,
-          "hypothesis_size": 3,
-          "candidate_rule_evaluations": 2925
-        },
-        "shrinker_list_odd_length": {
-          "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 115,
-          "candidate_rules_admitted": 871,
-          "candidate_rules_pruned": 5991,
-          "hypothesis_size": 3,
-          "candidate_rule_evaluations": 1035
-        },
-        "popper_like_number_prime_gt2": {
-          "type": "baseline",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6862,
-          "candidate_rules_pruned": 0,
-          "hypothesis_size": 2,
-          "candidate_rule_evaluations": 120
-        },
-        "shrinker_number_prime_gt2": {
-          "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 871,
-          "candidate_rules_pruned": 5991,
-          "hypothesis_size": 2,
-          "candidate_rule_evaluations": 88
-        }
-      }
-    },
-    "accuracy_preservation": {
-      "description": "Constraint side of the claim: shrinking the hypothesis space should preserve balanced predictive accuracy while reducing the machine-independent candidate-evaluation workload.",
-      "notes": "The original paper reports no significant predictive-accuracy loss across most full-scale tasks. This scaled benchmark records the same constraint as balanced accuracy plus candidate-evaluation workload.",
-      "weight": 0.2,
-      "primary_metric": "candidate_rule_evaluations",
-      "metrics": {
         "balanced_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.2,
-          "description": "Predictive quality on the slice labels; this is the constraint that search reduction should preserve."
+          "coefficient": 2.0,
+          "description": "Constraint: mean balanced accuracy of the learned programs on held-out examples. Pruning must not cost accuracy."
         },
-        "candidate_rules_considered": {
+        "mean_rules_tested": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Order-sensitive count of admitted candidate rules tested before the learner returns a hypothesis."
-        },
-        "candidate_rules_admitted": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Order-independent size of the candidate rule search space after preprocessing constraints are applied."
-        },
-        "hypothesis_size": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of literals in the returned hypothesis, penalizing accuracy preservation that relies on more complex rules."
-        },
-        "candidate_rule_evaluations": {
-          "higher_is_better": false,
-          "coefficient": -0.8,
-          "description": "Machine-independent workload: candidate rules considered multiplied by the number of slice examples scored."
+          "coefficient": 0.0,
+          "description": "Arithmetic mean of rules tested per task (reported for reading, not scored)."
         }
       },
       "results": {
-        "popper_like_list_odd_length": {
-          "type": "baseline",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 325,
-          "candidate_rules_admitted": 6862,
-          "hypothesis_size": 3,
-          "candidate_rule_evaluations": 2925
-        },
-        "shrinker_list_odd_length": {
+        "with_preprocessing": {
           "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 115,
-          "candidate_rules_admitted": 871,
-          "hypothesis_size": 3,
-          "candidate_rule_evaluations": 1035
+          "mean_log10_rules_tested": 3.00382,
+          "tasks_optimality_proven": 0.846154,
+          "balanced_accuracy": 0.994406,
+          "mean_rules_tested": 2456.769231
         },
-        "popper_like_number_prime_gt2": {
+        "without_preprocessing": {
           "type": "baseline",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6862,
-          "hypothesis_size": 2,
-          "candidate_rule_evaluations": 120
-        },
-        "shrinker_number_prime_gt2": {
-          "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 871,
-          "hypothesis_size": 2,
-          "candidate_rule_evaluations": 88
+          "mean_log10_rules_tested": 3.24303,
+          "tasks_optimality_proven": 0.5,
+          "balanced_accuracy": 0.986072,
+          "mean_rules_tested": 3698.346154
         }
       }
     },
     "rule_type_ablation": {
-      "description": "Ablation of the four paper preprocessing rule classes on the scaled ILP suite; each run enables only one rule class and measures whether it prunes candidates without reducing accuracy.",
-      "notes": "The paper studies multiple rule classes in a larger system. These values are from the verified compact benchmark and are included to expose whether each scored variant contributes candidate pruning while preserving accuracy.",
-      "weight": 0.2,
-      "primary_metric": "candidate_prune_decisions",
+      "description": "Q2: does each type of pointless rule on its own reduce the search? The evaluator keeps only the method's claims of one type (unsatisfiable, implication reducible, recall reducible, singleton reducible) and reruns the learner.",
+      "notes": "Same tasks, budget and learner as core_search_reduction.",
+      "weight": 0.3,
+      "primary_metric": "mean_log10_rules_tested",
       "metrics": {
-        "balanced_accuracy": {
-          "higher_is_better": true,
+        "mean_log10_rules_tested": {
+          "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Predictive quality on the slice labels; catches rule-family ablations that over-prune useful hypotheses."
+          "description": "Search effort: mean over tasks of log10(1 + rules tested by the evaluator's learner before it proves optimality or exhausts its budget). Counted by the evaluator."
         },
-        "candidate_rules_considered": {
-          "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Order-sensitive count of admitted candidate rules tested before the learner returns a hypothesis."
-        },
-        "candidate_rules_admitted": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Order-independent size of the candidate rule search space after a single preprocessing rule family is applied."
-        },
-        "candidate_rules_pruned": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Number of generated candidate rules blocked by the enabled preprocessing rule family."
-        },
-        "hypothesis_size": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of literals in the returned hypothesis, penalizing ablations that reduce search by growing rules."
-        },
-        "candidate_prune_decisions": {
+        "tasks_optimality_proven": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Machine-independent pruning workload: candidate rules pruned multiplied by the number of slice examples scored."
+          "description": "Fraction of tasks on which the learner proves an optimal program within its fixed budget of rule tests."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 2.0,
+          "description": "Constraint: mean balanced accuracy of the learned programs on held-out examples. Pruning must not cost accuracy."
+        },
+        "mean_rules_tested": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Arithmetic mean of rules tested per task (reported for reading, not scored)."
         }
       },
       "results": {
-        "shrinker_unsat_list_odd_length": {
+        "unsat_claims_only": {
           "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 172,
-          "candidate_rules_admitted": 1612,
-          "candidate_rules_pruned": 5250,
-          "hypothesis_size": 3,
-          "candidate_prune_decisions": 47250
+          "mean_log10_rules_tested": 3.224917,
+          "tasks_optimality_proven": 0.692308,
+          "balanced_accuracy": 0.994406,
+          "mean_rules_tested": 3567.538462
         },
-        "shrinker_implication_list_odd_length": {
+        "implication_claims_only": {
           "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 297,
-          "candidate_rules_admitted": 5547,
-          "candidate_rules_pruned": 1315,
-          "hypothesis_size": 3,
-          "candidate_prune_decisions": 11835
+          "mean_log10_rules_tested": 3.223835,
+          "tasks_optimality_proven": 0.576923,
+          "balanced_accuracy": 0.986072,
+          "mean_rules_tested": 3591.307692
         },
-        "shrinker_recall_list_odd_length": {
+        "recall_claims_only": {
           "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 321,
-          "candidate_rules_admitted": 6516,
-          "candidate_rules_pruned": 346,
-          "hypothesis_size": 3,
-          "candidate_prune_decisions": 3114
+          "mean_log10_rules_tested": 3.201416,
+          "tasks_optimality_proven": 0.846154,
+          "balanced_accuracy": 0.994406,
+          "mean_rules_tested": 3488.538462
         },
-        "shrinker_singleton_list_odd_length": {
+        "singleton_claims_only": {
           "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 218,
-          "candidate_rules_admitted": 5155,
-          "candidate_rules_pruned": 1707,
-          "hypothesis_size": 3,
-          "candidate_prune_decisions": 15363
-        },
-        "shrinker_unsat_number_prime_gt2": {
-          "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 1612,
-          "candidate_rules_pruned": 5250,
-          "hypothesis_size": 2,
-          "candidate_prune_decisions": 42000
-        },
-        "shrinker_implication_number_prime_gt2": {
-          "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 5547,
-          "candidate_rules_pruned": 1315,
-          "hypothesis_size": 2,
-          "candidate_prune_decisions": 10520
-        },
-        "shrinker_recall_number_prime_gt2": {
-          "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6516,
-          "candidate_rules_pruned": 346,
-          "hypothesis_size": 2,
-          "candidate_prune_decisions": 2768
-        },
-        "shrinker_singleton_number_prime_gt2": {
-          "type": "proposed",
-          "balanced_accuracy": 1.0,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 5155,
-          "candidate_rules_pruned": 1707,
-          "hypothesis_size": 2,
-          "candidate_prune_decisions": 13656
+          "mean_log10_rules_tested": 3.136783,
+          "tasks_optimality_proven": 0.846154,
+          "balanced_accuracy": 0.994406,
+          "mean_rules_tested": 3238.653846
         }
       }
     }
