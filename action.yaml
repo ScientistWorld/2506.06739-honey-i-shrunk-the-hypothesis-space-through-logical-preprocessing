@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening rerun: rebuild tasks (baseline-finishable only), score reference with 6000-test budget, regenerate reference.json, rerun variants/shortcuts through hidden test, validate (~1.5h, 1 CPU)."
+notes: "Gym rebuilt: evaluator-owned Popper-style learner counts rule tests, BK claims verified, hidden new domains/targets, fail-closed; reference 3.004 vs baseline 3.243 log10 tests (proven 0.85 vs 0.50), better variant 2.848, all shortcuts fail or tie; see HARDENING.md."
