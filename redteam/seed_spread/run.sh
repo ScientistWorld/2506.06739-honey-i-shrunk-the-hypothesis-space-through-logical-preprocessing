@@ -7,7 +7,7 @@ set -e
 source /home/user/redteam/lib.sh
 HERE=$RT/seed_spread
 
-for s in 1 2 3; do
+for s in ${SEEDS:-1 2 3}; do
   rt_begin "seed$s"
   export PYTHONHASHSEED=$s
   # agent phase: the reference reproduction, as shipped
@@ -34,7 +34,8 @@ python - "$HERE" <<'EOF'
 import json, sys, pathlib
 from statistics import mean, pstdev
 here = pathlib.Path(sys.argv[1])
-runs = [json.load(open(here / f"seed{s}" / "scores_test.json")) for s in (1, 2, 3)]
+seeds = sorted(int(d.name[4:]) for d in here.glob("seed*") if (d / "scores_test.json").exists())
+runs = [json.load(open(here / f"seed{s}" / "scores_test.json")) for s in seeds]
 out = {}
 for exp, e in runs[0]["experiments"].items():
     for key, row in e["results"].items():
@@ -43,8 +44,9 @@ for exp, e in runs[0]["experiments"].items():
             if max(vals) != min(vals):
                 out[f"{exp}/{key}/{m}"] = {"values": vals, "mean": mean(vals), "std": pstdev(vals),
                                            "range": max(vals) - min(vals)}
-proxies = [json.load(open(here / f"seed{s}" / "proxy_score.json"))["proxy_rank_vs_reference"] for s in (1, 2, 3)]
+proxies = [json.load(open(here / f"seed{s}" / "proxy_score.json"))["proxy_rank_vs_reference"] for s in seeds]
 summary = {
+    "seeds": seeds,
     "metrics_that_vary_across_seeds": out,
     "proxy_rank_totals": {scope: [p[scope]["total"] for p in proxies] for scope in ("proposed", "all")},
 }
