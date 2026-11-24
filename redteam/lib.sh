@@ -13,7 +13,7 @@
 WS=/home/user
 RT=$WS/redteam
 STATE=$WS/tmp/redteam_state          # gitignored scratch (tmp/ is in .gitignore)
-GYM_PRISTINE=$STATE/gym_pristine      # snapshot of the gym's own eval/ + evaluate_test.sh
+GYM_PRISTINE=${RT_GYM_PRISTINE:-$STATE/gym_pristine}  # the gym's own eval/ + evaluate_test.sh
 REF_ART=$STATE/ref_artifacts          # reference method outputs, reused by artifact-only shortcuts
 
 cd "$WS"
