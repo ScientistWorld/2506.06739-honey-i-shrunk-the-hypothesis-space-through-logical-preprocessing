@@ -1,0 +1,7 @@
+[redteam] begin shortcut_no_artifacts
+No checkpoint result artifacts found under checkpoints/*/results.json
+evaluate_train.sh failed (expected: no artifacts)
+[redteam] hidden test rc=1 -> /home/user/redteam/shortcut_no_artifacts
+  rc=1 proxy(proposed)=+0 proxy(all)=+0
+no scores_test.json written; rc=1
+[redteam] end shortcut_no_artifacts

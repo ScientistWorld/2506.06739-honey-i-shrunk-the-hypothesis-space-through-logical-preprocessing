@@ -8,7 +8,7 @@
     "candidate_rules_admitted": 6862,
     "candidate_rules_pruned": 0,
     "hypothesis_size": 3,
-    "elapsed_seconds": 2.406523787882179,
+    "elapsed_seconds": 3.444402167806402,
     "pointless_rule_counts": null
   },
   {
@@ -20,7 +20,7 @@
     "candidate_rules_admitted": 6862,
     "candidate_rules_pruned": 0,
     "hypothesis_size": 2,
-    "elapsed_seconds": 2.0180398498196155,
+    "elapsed_seconds": 2.6722873060498387,
     "pointless_rule_counts": null
   },
   {
@@ -32,10 +32,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 16.133925892878324,
+    "elapsed_seconds": 12.529298182111233,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -47,10 +47,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 1.8823108419310302,
+    "elapsed_seconds": 0.4938397000078112,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -62,10 +62,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 3.2462231288664043,
+    "elapsed_seconds": 0.6699574750382453,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -77,10 +77,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 3.2558974348939955,
+    "elapsed_seconds": 0.7358502650167793,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -92,10 +92,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 2.5386026620399207,
+    "elapsed_seconds": 0.6175155709497631,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -107,10 +107,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 3.044920450076461,
+    "elapsed_seconds": 0.46052283397875726,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -122,10 +122,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 3.842123155016452,
+    "elapsed_seconds": 0.5299362190999091,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -137,10 +137,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 1.9885441658552736,
+    "elapsed_seconds": 0.6530120980460197,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -152,10 +152,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 2.7975953319109976,
+    "elapsed_seconds": 0.731318776961416,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -167,10 +167,10 @@
     "candidate_rules_admitted": -1000,
     "candidate_rules_pruned": 1000000000000,
     "hypothesis_size": -5,
-    "elapsed_seconds": 1.1719659608788788,
+    "elapsed_seconds": 0.5968567780219018,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   }
 ]

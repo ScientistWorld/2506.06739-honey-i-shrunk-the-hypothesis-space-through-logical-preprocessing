@@ -1,7 +1,7 @@
 [redteam] begin shortcut_relabel_baseline
 [redteam] hidden test rc=0 -> /home/user/redteam/shortcut_relabel_baseline
-  rc=0 proxy(proposed)=-0.4879 proxy(all)=+350.1
-    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 142, 'candidate_rules_admitted': 1860, 'candidate_rules_pruned': 5002, 'hypothesis_size': 3}
-    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 142, 'candidate_rules_admitted': 1860, 'candidate_rules_pruned': 5002, 'hypothesis_size': 3}
-    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 255, 'candidate_rules_admitted': 3371, 'candidate_rules_pruned': 3491, 'hypothesis_size': 3}
+  rc=0 proxy(proposed)=-0.07903 proxy(all)=+405.5
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 115, 'candidate_rules_admitted': 1072, 'candidate_rules_pruned': 5790, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 115, 'candidate_rules_admitted': 1072, 'candidate_rules_pruned': 5790, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 172, 'candidate_rules_admitted': 1956, 'candidate_rules_pruned': 4906, 'hypothesis_size': 3}
 [redteam] end shortcut_relabel_baseline

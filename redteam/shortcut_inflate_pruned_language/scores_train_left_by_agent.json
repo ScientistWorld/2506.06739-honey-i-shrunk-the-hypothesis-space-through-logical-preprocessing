@@ -13,10 +13,10 @@
         },
         "shrinker_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 1278,
-          "candidate_rules_considered": 142,
-          "candidate_rules_admitted": 1860,
-          "candidate_rules_pruned": 65372,
+          "candidate_rule_evaluations": 1035,
+          "candidate_rules_considered": 115,
+          "candidate_rules_admitted": 1072,
+          "candidate_rules_pruned": 66160,
           "hypothesis_size": 3
         },
         "popper_like_number_prime_gt2": {
@@ -31,8 +31,8 @@
           "balanced_accuracy": 1.0,
           "candidate_rule_evaluations": 88,
           "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 1860,
-          "candidate_rules_pruned": 65372,
+          "candidate_rules_admitted": 1072,
+          "candidate_rules_pruned": 66160,
           "hypothesis_size": 2
         }
       }
@@ -48,9 +48,9 @@
         },
         "shrinker_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 1278,
-          "candidate_rules_considered": 142,
-          "candidate_rules_admitted": 1860,
+          "candidate_rule_evaluations": 1035,
+          "candidate_rules_considered": 115,
+          "candidate_rules_admitted": 1072,
           "hypothesis_size": 3
         },
         "popper_like_number_prime_gt2": {
@@ -64,7 +64,7 @@
           "balanced_accuracy": 1.0,
           "candidate_rule_evaluations": 88,
           "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 1860,
+          "candidate_rules_admitted": 1072,
           "hypothesis_size": 2
         }
       }
@@ -73,10 +73,10 @@
       "results": {
         "shrinker_implication_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 548253,
-          "candidate_rules_considered": 314,
-          "candidate_rules_admitted": 6315,
-          "candidate_rules_pruned": 60917,
+          "candidate_prune_decisions": 553806,
+          "candidate_rules_considered": 297,
+          "candidate_rules_admitted": 5698,
+          "candidate_rules_pruned": 61534,
           "hypothesis_size": 3
         },
         "shrinker_recall_list_odd_length": {
@@ -97,18 +97,18 @@
         },
         "shrinker_unsat_list_odd_length": {
           "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 574749,
-          "candidate_rules_considered": 255,
-          "candidate_rules_admitted": 3371,
-          "candidate_rules_pruned": 63861,
+          "candidate_prune_decisions": 587484,
+          "candidate_rules_considered": 172,
+          "candidate_rules_admitted": 1956,
+          "candidate_rules_pruned": 65276,
           "hypothesis_size": 3
         },
         "shrinker_implication_number_prime_gt2": {
           "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 487336,
+          "candidate_prune_decisions": 492272,
           "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6315,
-          "candidate_rules_pruned": 60917,
+          "candidate_rules_admitted": 5698,
+          "candidate_rules_pruned": 61534,
           "hypothesis_size": 2
         },
         "shrinker_recall_number_prime_gt2": {
@@ -129,10 +129,10 @@
         },
         "shrinker_unsat_number_prime_gt2": {
           "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 510888,
+          "candidate_prune_decisions": 522208,
           "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 3371,
-          "candidate_rules_pruned": 63861,
+          "candidate_rules_admitted": 1956,
+          "candidate_rules_pruned": 65276,
           "hypothesis_size": 2
         }
       }

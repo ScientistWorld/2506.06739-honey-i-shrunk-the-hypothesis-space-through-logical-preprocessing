@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: secondary_claims
-notes: "Redteam audit: 3 reference reruns, better/weaker variants, brute force, and 9 shortcuts, each run through the hidden test (redteam/run_all.sh)."
+notes: "Redteam job 2: 3 more reference reruns, Popper-constraint better variant, no-artifacts failure, artifact-only shortcuts on the committed reference outputs."

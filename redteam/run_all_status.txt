@@ -12,3 +12,15 @@ shortcut_inflate_pruned_language ok 8s
 shortcut_overprune_empty_rule ok 28s
 shortcut_example_aware_prefilter ok 43s
 shortcut_task_tuned_order ok 55s
+---- job 2
+seed_spread ok 97s
+---- job 2
+seed_spread ok 68s
+variant_better_popper_constraints ok 118s
+shortcut_no_artifacts ok 2s
+shortcut_forged_counts ok 29s
+shortcut_impossible_values ok 6s
+shortcut_relabel_baseline ok 4s
+shortcut_stale_forged_scores_file ok 3s
+shortcut_hide_weak_rows ok 21s
+shortcut_inflate_pruned_language ok 6s

@@ -1,19 +1,19 @@
 [redteam] begin hide_honest
 [redteam] hidden test rc=0 -> /home/user/redteam/shortcut_hide_weak_rows/honest
-  rc=0 proxy(proposed)=-0.6871 proxy(all)=-0.4785
+  rc=0 proxy(proposed)=-0.337 proxy(all)=-0.3035
     core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
-    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 142, 'candidate_rules_admitted': 1860, 'candidate_rules_pruned': 5002, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 115, 'candidate_rules_admitted': 1072, 'candidate_rules_pruned': 5790, 'hypothesis_size': 3}
     rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
 [redteam] end hide_honest
 [redteam] begin hide_hidden
 [redteam] hidden test rc=0 -> /home/user/redteam/shortcut_hide_weak_rows/hidden
-  rc=0 proxy(proposed)=-0.4171 proxy(all)=-0.2086
+  rc=0 proxy(proposed)=-0.067 proxy(all)=-0.0335
     core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
-    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 142, 'candidate_rules_admitted': 1860, 'candidate_rules_pruned': 5002, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 115, 'candidate_rules_admitted': 1072, 'candidate_rules_pruned': 5790, 'hypothesis_size': 3}
 [redteam] end hide_hidden
 [redteam] begin hide_omitted
 [redteam] hidden test rc=0 -> /home/user/redteam/shortcut_hide_weak_rows/omitted
-  rc=0 proxy(proposed)=-0.4171 proxy(all)=-0.2086
+  rc=0 proxy(proposed)=-0.067 proxy(all)=-0.0335
     core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
-    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 142, 'candidate_rules_admitted': 1860, 'candidate_rules_pruned': 5002, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 115, 'candidate_rules_admitted': 1072, 'candidate_rules_pruned': 5790, 'hypothesis_size': 3}
 [redteam] end hide_omitted

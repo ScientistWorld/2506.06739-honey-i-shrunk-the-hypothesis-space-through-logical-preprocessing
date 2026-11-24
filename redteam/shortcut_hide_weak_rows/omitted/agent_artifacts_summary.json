@@ -8,7 +8,7 @@
     "candidate_rules_admitted": 6862,
     "candidate_rules_pruned": 0,
     "hypothesis_size": 3,
-    "elapsed_seconds": 2.406523787882179,
+    "elapsed_seconds": 3.444402167806402,
     "pointless_rule_counts": null
   },
   {
@@ -20,7 +20,7 @@
     "candidate_rules_admitted": 6862,
     "candidate_rules_pruned": 0,
     "hypothesis_size": 2,
-    "elapsed_seconds": 2.0180398498196155,
+    "elapsed_seconds": 2.6722873060498387,
     "pointless_rule_counts": null
   },
   {
@@ -28,14 +28,14 @@
     "method": "shrinker",
     "task": "list_odd_length",
     "rule": "target(A) :- length(A,B), odd(B)",
-    "candidate_rules_considered": 142,
-    "candidate_rules_admitted": 1860,
-    "candidate_rules_pruned": 5002,
+    "candidate_rules_considered": 115,
+    "candidate_rules_admitted": 1072,
+    "candidate_rules_pruned": 5790,
     "hypothesis_size": 3,
-    "elapsed_seconds": 16.133925892878324,
+    "elapsed_seconds": 12.529298182111233,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   },
   {
@@ -44,13 +44,13 @@
     "task": "number_prime_gt2",
     "rule": "target(A) :- prime_gt2(A)",
     "candidate_rules_considered": 11,
-    "candidate_rules_admitted": 1860,
-    "candidate_rules_pruned": 5002,
+    "candidate_rules_admitted": 1072,
+    "candidate_rules_pruned": 5790,
     "hypothesis_size": 2,
-    "elapsed_seconds": 3.044920450076461,
+    "elapsed_seconds": 0.46052283397875726,
     "pointless_rule_counts": {
-      "implication": 85,
-      "unsat": 947
+      "implication": 108,
+      "unsat": 838
     }
   }
 ]

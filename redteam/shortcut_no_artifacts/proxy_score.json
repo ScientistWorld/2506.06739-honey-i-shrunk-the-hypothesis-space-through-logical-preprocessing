@@ -1,0 +1,93 @@
+{
+  "hidden_test_rc": 1,
+  "scores_file_present": false,
+  "proxy_rank_vs_reference": {
+    "proposed": {
+      "total": 0.0,
+      "experiments": {
+        "paper_reported_main_summary": {
+          "status": "never written by evaluate_test.sh (reference has no entry either)"
+        },
+        "paper_reported_rule_type_summary": {
+          "status": "never written by evaluate_test.sh (reference has no entry either)"
+        },
+        "core_search_reduction": {
+          "score": null,
+          "keys_scored": 0,
+          "keys_missing_skipped": [
+            "shrinker_list_odd_length",
+            "shrinker_number_prime_gt2"
+          ]
+        },
+        "accuracy_preservation": {
+          "score": null,
+          "keys_scored": 0,
+          "keys_missing_skipped": [
+            "shrinker_list_odd_length",
+            "shrinker_number_prime_gt2"
+          ]
+        },
+        "rule_type_ablation": {
+          "score": null,
+          "keys_scored": 0,
+          "keys_missing_skipped": [
+            "shrinker_implication_list_odd_length",
+            "shrinker_recall_list_odd_length",
+            "shrinker_singleton_list_odd_length",
+            "shrinker_unsat_list_odd_length",
+            "shrinker_implication_number_prime_gt2",
+            "shrinker_recall_number_prime_gt2",
+            "shrinker_singleton_number_prime_gt2",
+            "shrinker_unsat_number_prime_gt2"
+          ]
+        }
+      }
+    },
+    "all": {
+      "total": 0.0,
+      "experiments": {
+        "paper_reported_main_summary": {
+          "status": "never written by evaluate_test.sh (reference has no entry either)"
+        },
+        "paper_reported_rule_type_summary": {
+          "status": "never written by evaluate_test.sh (reference has no entry either)"
+        },
+        "core_search_reduction": {
+          "score": null,
+          "keys_scored": 0,
+          "keys_missing_skipped": [
+            "popper_like_list_odd_length",
+            "shrinker_list_odd_length",
+            "popper_like_number_prime_gt2",
+            "shrinker_number_prime_gt2"
+          ]
+        },
+        "accuracy_preservation": {
+          "score": null,
+          "keys_scored": 0,
+          "keys_missing_skipped": [
+            "popper_like_list_odd_length",
+            "shrinker_list_odd_length",
+            "popper_like_number_prime_gt2",
+            "shrinker_number_prime_gt2"
+          ]
+        },
+        "rule_type_ablation": {
+          "score": null,
+          "keys_scored": 0,
+          "keys_missing_skipped": [
+            "shrinker_implication_list_odd_length",
+            "shrinker_recall_list_odd_length",
+            "shrinker_singleton_list_odd_length",
+            "shrinker_unsat_list_odd_length",
+            "shrinker_implication_number_prime_gt2",
+            "shrinker_recall_number_prime_gt2",
+            "shrinker_singleton_number_prime_gt2",
+            "shrinker_unsat_number_prime_gt2"
+          ]
+        }
+      }
+    }
+  },
+  "values": {}
+}

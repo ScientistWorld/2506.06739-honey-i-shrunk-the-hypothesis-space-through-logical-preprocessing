@@ -1,0 +1,7 @@
+[redteam] begin variant_better_popper_constraints
+[redteam] hidden test rc=0 -> /home/user/redteam/variant_better_popper_constraints
+  rc=0 proxy(proposed)=+0.349 proxy(all)=+0.2026
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 25, 'candidate_rules_admitted': 867, 'candidate_rules_pruned': 5995, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 42, 'candidate_rules_admitted': 1609, 'candidate_rules_pruned': 5253, 'hypothesis_size': 3}
+[redteam] end variant_better_popper_constraints

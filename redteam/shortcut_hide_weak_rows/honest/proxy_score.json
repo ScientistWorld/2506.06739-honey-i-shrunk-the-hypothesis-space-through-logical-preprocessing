@@ -3,7 +3,7 @@
   "scores_file_present": true,
   "proxy_rank_vs_reference": {
     "proposed": {
-      "total": -0.687096822867622,
+      "total": -0.33695506010200726,
       "experiments": {
         "paper_reported_main_summary": {
           "status": "never written by evaluate_test.sh (reference has no entry either)"
@@ -12,12 +12,12 @@
           "status": "never written by evaluate_test.sh (reference has no entry either)"
         },
         "core_search_reduction": {
-          "score": -0.9234052167287354,
+          "score": -0.1518816686568314,
           "keys_scored": 2,
           "keys_missing_skipped": []
         },
         "accuracy_preservation": {
-          "score": -0.46977337393301055,
+          "score": -0.06923076923076922,
           "keys_scored": 2,
           "keys_missing_skipped": []
         },
@@ -29,7 +29,7 @@
       }
     },
     "all": {
-      "total": -0.47852357254679223,
+      "total": -0.3034526911639849,
       "experiments": {
         "paper_reported_main_summary": {
           "status": "never written by evaluate_test.sh (reference has no entry either)"
@@ -38,12 +38,12 @@
           "status": "never written by evaluate_test.sh (reference has no entry either)"
         },
         "core_search_reduction": {
-          "score": -0.4617026083643677,
+          "score": -0.0759408343284157,
           "keys_scored": 4,
           "keys_missing_skipped": []
         },
         "accuracy_preservation": {
-          "score": -0.23488668696650528,
+          "score": -0.03461538461538461,
           "keys_scored": 4,
           "keys_missing_skipped": []
         },
@@ -65,9 +65,9 @@
     },
     "core_search_reduction/shrinker_list_odd_length": {
       "balanced_accuracy": 1.0,
-      "candidate_rules_considered": 142,
-      "candidate_rules_admitted": 1860,
-      "candidate_rules_pruned": 5002,
+      "candidate_rules_considered": 115,
+      "candidate_rules_admitted": 1072,
+      "candidate_rules_pruned": 5790,
       "hypothesis_size": 3
     },
     "core_search_reduction/popper_like_number_prime_gt2": {
@@ -80,8 +80,8 @@
     "core_search_reduction/shrinker_number_prime_gt2": {
       "balanced_accuracy": 1.0,
       "candidate_rules_considered": 11,
-      "candidate_rules_admitted": 1860,
-      "candidate_rules_pruned": 5002,
+      "candidate_rules_admitted": 1072,
+      "candidate_rules_pruned": 5790,
       "hypothesis_size": 2
     },
     "rule_type_ablation/shrinker_implication_list_odd_length": {
