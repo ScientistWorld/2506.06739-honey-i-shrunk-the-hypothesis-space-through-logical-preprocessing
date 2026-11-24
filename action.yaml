@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: secondary_claims
-notes: "Redteam job 3: rerun six artifact-only shortcuts on the committed reference outputs with a preemption-safe harness."
+notes: "Redteam job 4: task-tuned-order shortcut rerun with 100 s preprocessing (isolates ordering from wall-clock noise)."

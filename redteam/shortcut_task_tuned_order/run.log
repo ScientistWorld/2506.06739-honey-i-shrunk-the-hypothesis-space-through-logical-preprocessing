@@ -1,0 +1,7 @@
+[redteam] begin shortcut_task_tuned_order
+[redteam] hidden test rc=0 -> /home/user/redteam/shortcut_task_tuned_order
+  rc=0 proxy(proposed)=+0.7848 proxy(all)=+0.7692
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 11, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 4, 'candidate_rules_admitted': 871, 'candidate_rules_pruned': 5991, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 7, 'candidate_rules_admitted': 1612, 'candidate_rules_pruned': 5250, 'hypothesis_size': 3}
+[redteam] end shortcut_task_tuned_order

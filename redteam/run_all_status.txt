@@ -31,3 +31,5 @@ shortcut_relabel_baseline ok 2s
 shortcut_stale_forged_scores_file ok 3s
 shortcut_hide_weak_rows ok 19s
 shortcut_inflate_pruned_language ok 4s
+---- job 4 (2026-11-24T08:44:02Z)
+shortcut_task_tuned_order ok 129s
