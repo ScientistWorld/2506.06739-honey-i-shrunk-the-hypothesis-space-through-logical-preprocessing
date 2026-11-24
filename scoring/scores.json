@@ -1,140 +1,1944 @@
 {
+  "slice": "train",
   "experiments": {
     "core_search_reduction": {
       "results": {
-        "popper_like_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 2925,
-          "candidate_rules_considered": 325,
-          "candidate_rules_admitted": 6862,
-          "candidate_rules_pruned": 0,
-          "hypothesis_size": 3
+        "with_preprocessing": {
+          "mean_log10_rules_tested": 2.7514043908551042,
+          "tasks_optimality_proven": 0.9230769230769231,
+          "balanced_accuracy": 0.9855769230769231,
+          "mean_rules_tested": 4039.5384615384614
         },
-        "popper_like_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 120,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6862,
-          "candidate_rules_pruned": 0,
-          "hypothesis_size": 2
-        },
-        "shrinker_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 1035,
-          "candidate_rules_considered": 115,
-          "candidate_rules_admitted": 871,
-          "candidate_rules_pruned": 5991,
-          "hypothesis_size": 3
-        },
-        "shrinker_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 88,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 871,
-          "candidate_rules_pruned": 5991,
-          "hypothesis_size": 2
-        }
-      }
-    },
-    "accuracy_preservation": {
-      "results": {
-        "popper_like_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 2925,
-          "candidate_rules_considered": 325,
-          "candidate_rules_admitted": 6862,
-          "hypothesis_size": 3
-        },
-        "popper_like_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 120,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6862,
-          "hypothesis_size": 2
-        },
-        "shrinker_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 1035,
-          "candidate_rules_considered": 115,
-          "candidate_rules_admitted": 871,
-          "hypothesis_size": 3
-        },
-        "shrinker_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 88,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 871,
-          "hypothesis_size": 2
+        "without_preprocessing": {
+          "mean_log10_rules_tested": 2.9701284378505663,
+          "tasks_optimality_proven": 0.9230769230769231,
+          "balanced_accuracy": 0.9855769230769231,
+          "mean_rules_tested": 5143.961538461538
         }
       }
     },
     "rule_type_ablation": {
       "results": {
-        "shrinker_unsat_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 47250,
-          "candidate_rules_considered": 172,
-          "candidate_rules_admitted": 1612,
-          "candidate_rules_pruned": 5250,
-          "hypothesis_size": 3
+        "unsat_claims_only": {
+          "mean_log10_rules_tested": 2.939952021533884,
+          "tasks_optimality_proven": 0.9230769230769231,
+          "balanced_accuracy": 0.9855769230769231,
+          "mean_rules_tested": 4903.7307692307695
         },
-        "shrinker_implication_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 11835,
-          "candidate_rules_considered": 297,
-          "candidate_rules_admitted": 5547,
-          "candidate_rules_pruned": 1315,
-          "hypothesis_size": 3
+        "implication_claims_only": {
+          "mean_log10_rules_tested": 2.9428898987875676,
+          "tasks_optimality_proven": 0.9230769230769231,
+          "balanced_accuracy": 0.9855769230769231,
+          "mean_rules_tested": 4893.923076923077
         },
-        "shrinker_recall_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 3114,
-          "candidate_rules_considered": 321,
-          "candidate_rules_admitted": 6516,
-          "candidate_rules_pruned": 346,
-          "hypothesis_size": 3
+        "recall_claims_only": {
+          "mean_log10_rules_tested": 2.9215040352272914,
+          "tasks_optimality_proven": 0.9230769230769231,
+          "balanced_accuracy": 0.9855769230769231,
+          "mean_rules_tested": 4739.961538461538
         },
-        "shrinker_singleton_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 15363,
-          "candidate_rules_considered": 218,
-          "candidate_rules_admitted": 5155,
-          "candidate_rules_pruned": 1707,
-          "hypothesis_size": 3
-        },
-        "shrinker_unsat_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 42000,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 1612,
-          "candidate_rules_pruned": 5250,
-          "hypothesis_size": 2
-        },
-        "shrinker_implication_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 10520,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 5547,
-          "candidate_rules_pruned": 1315,
-          "hypothesis_size": 2
-        },
-        "shrinker_recall_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 2768,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6516,
-          "candidate_rules_pruned": 346,
-          "hypothesis_size": 2
-        },
-        "shrinker_singleton_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 13656,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 5155,
-          "candidate_rules_pruned": 1707,
-          "hypothesis_size": 2
+        "singleton_claims_only": {
+          "mean_log10_rules_tested": 2.871466990887532,
+          "tasks_optimality_proven": 0.9230769230769231,
+          "balanced_accuracy": 0.9855769230769231,
+          "mean_rules_tested": 4813.538461538462
         }
       }
     }
+  },
+  "_details": {
+    "method_failed": null,
+    "max_rules_tested_per_task": 30000,
+    "preprocess": {
+      "numbers": {
+        "seconds": 2.0,
+        "returncode": 0
+      },
+      "lists": {
+        "seconds": 0.39,
+        "returncode": 0
+      },
+      "trains": {
+        "seconds": 0.38,
+        "returncode": 0
+      },
+      "zendo": {
+        "seconds": 0.43,
+        "returncode": 0
+      },
+      "kinship": {
+        "seconds": 0.84,
+        "returncode": 0
+      },
+      "grid": {
+        "seconds": 0.71,
+        "returncode": 0
+      }
+    },
+    "claims": {
+      "numbers": {
+        "unsat": 227,
+        "implication": 163,
+        "recall": 7,
+        "singleton": 0,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "lists": {
+        "unsat": 28,
+        "implication": 14,
+        "recall": 6,
+        "singleton": 4,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "trains": {
+        "unsat": 13,
+        "implication": 4,
+        "recall": 12,
+        "singleton": 7,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "zendo": {
+        "unsat": 37,
+        "implication": 23,
+        "recall": 6,
+        "singleton": 2,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "kinship": {
+        "unsat": 178,
+        "implication": 52,
+        "recall": 4,
+        "singleton": 0,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "grid": {
+        "unsat": 124,
+        "implication": 11,
+        "recall": 12,
+        "singleton": 4,
+        "merge": 0,
+        "implied_body": 0
+      }
+    },
+    "per_task": [
+      {
+        "task": "numbers_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 13172,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- square(A).",
+          "target(A) :- add(A,B,C), odd(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 9573,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 5665,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,A), square(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 4958,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,C), succ(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 399,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- zero(A).",
+          "target(A) :- prime(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 7391,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- empty(B), tail(A,B).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 999,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), last(C,B), tail(A,D), tail(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 683,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), even(C), has(A,B), length(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 677,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- consonant(B), head(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 677,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 13,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), open(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 10,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), long(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 3,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- closed(B), first_car(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 128,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B), small(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 8,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 2,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- blue(B), piece(A,B)."
+        ],
+        "balanced_accuracy": 0.625
+      },
+      {
+        "task": "kinship_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- child(B,A), older(C,A).",
+          "target(A) :- married(A,B), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- female(A).",
+          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 3076,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), married(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 2731,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), older(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 2172,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 4341,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- omark(A).",
+          "target(A) :- left_of(A,B), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 4323,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- left_of(A,B), omark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 4294,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), blank(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 4292,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- blank(B), left_of(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 4156,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 9424,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- square(A).",
+          "target(A) :- add(A,B,C), odd(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 7061,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 3909,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,A), square(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 3394,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,C), succ(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 327,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- zero(A).",
+          "target(A) :- prime(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 3085,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- empty(B), tail(A,B).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 517,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), last(C,B), tail(A,D), tail(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 346,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), even(C), has(A,B), length(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 343,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- consonant(B), head(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 343,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 5,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), open(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 3,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), long(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 1,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- closed(B), first_car(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 97,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B), small(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 7,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 1,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- blue(B), piece(A,B)."
+        ],
+        "balanced_accuracy": 0.625
+      },
+      {
+        "task": "kinship_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- child(B,A), older(C,A).",
+          "target(A) :- married(A,B), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- female(A).",
+          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 2256,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), married(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 1998,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), older(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 1532,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 2116,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- omark(A).",
+          "target(A) :- left_of(A,B), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 2102,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- left_of(A,B), omark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 2084,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), blank(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 2084,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- blank(B), left_of(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 1993,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 12299,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- square(A).",
+          "target(A) :- add(A,B,C), odd(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 9020,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 5293,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,A), square(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 4646,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,C), succ(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 374,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- zero(A).",
+          "target(A) :- prime(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 7228,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- empty(B), tail(A,B).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 965,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), last(C,B), tail(A,D), tail(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 653,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), even(C), has(A,B), length(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 643,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- consonant(B), head(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 643,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 12,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), open(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 10,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), long(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 3,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- closed(B), first_car(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 122,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B), small(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 8,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 2,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- blue(B), piece(A,B)."
+        ],
+        "balanced_accuracy": 0.625
+      },
+      {
+        "task": "kinship_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- child(B,A), older(C,A).",
+          "target(A) :- married(A,B), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- female(A).",
+          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 2611,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), married(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 2336,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), older(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 1781,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 3828,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- omark(A).",
+          "target(A) :- left_of(A,B), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 3810,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- left_of(A,B), omark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 3783,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), blank(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 3783,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- blank(B), left_of(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 3644,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 11599,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- square(A).",
+          "target(A) :- add(A,B,C), odd(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 8520,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 4878,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,A), square(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 4234,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,C), succ(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 369,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- zero(A).",
+          "target(A) :- prime(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 6640,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- empty(B), tail(A,B).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 932,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), last(C,B), tail(A,D), tail(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 638,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), even(C), has(A,B), length(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 634,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- consonant(B), head(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 634,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 12,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), open(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 9,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), long(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 3,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- closed(B), first_car(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 125,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B), small(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 8,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 2,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- blue(B), piece(A,B)."
+        ],
+        "balanced_accuracy": 0.625
+      },
+      {
+        "task": "kinship_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- child(B,A), older(C,A).",
+          "target(A) :- married(A,B), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- female(A).",
+          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 2841,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), married(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 2529,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), older(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 1958,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 4194,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- omark(A).",
+          "target(A) :- left_of(A,B), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 4176,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- left_of(A,B), omark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 4148,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), blank(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 4146,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- blank(B), left_of(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 4013,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 11714,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- square(A).",
+          "target(A) :- add(A,B,C), odd(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 8588,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 4972,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,A), square(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 4336,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,C), succ(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 382,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- zero(A).",
+          "target(A) :- prime(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 5697,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- empty(B), tail(A,B).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 855,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), last(C,B), tail(A,D), tail(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 581,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), even(C), has(A,B), length(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 577,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- consonant(B), head(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 577,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 12,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), open(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 9,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), long(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 3,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- closed(B), first_car(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 118,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B), small(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 8,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 2,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- blue(B), piece(A,B)."
+        ],
+        "balanced_accuracy": 0.625
+      },
+      {
+        "task": "kinship_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- child(B,A), older(C,A).",
+          "target(A) :- married(A,B), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- female(A).",
+          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 2929,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), married(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 2558,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), older(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 2127,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 3493,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- omark(A).",
+          "target(A) :- left_of(A,B), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 3477,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- left_of(A,B), omark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 3450,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), blank(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 3448,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- blank(B), left_of(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 3326,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 13172,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- square(A).",
+          "target(A) :- add(A,B,C), odd(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 9573,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- add(B,C,D), double(D,A), succ(B,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 5665,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,A), square(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 4958,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- add(A,B,C).",
+          "target(A) :- double(B,C), succ(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "numbers_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 399,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- zero(A).",
+          "target(A) :- prime(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 4830,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- empty(B), tail(A,B).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 708,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), last(C,B), tail(A,D), tail(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 482,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- consonant(B), even(C), has(A,B), length(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 478,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- consonant(B), head(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "lists_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 478,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- empty(A).",
+          "target(A) :- head(A,B), vowel(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 7,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), open(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 4,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- first_car(A,B), long(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "trains_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 1,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- closed(B), first_car(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 108,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B), small(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 7,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- on(B,C), piece(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "zendo_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 1,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- blue(B), piece(A,B)."
+        ],
+        "balanced_accuracy": 0.625
+      },
+      {
+        "task": "kinship_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- child(B,A), older(C,A).",
+          "target(A) :- married(A,B), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- female(A).",
+          "target(A) :- child(B,C), married(A,D), sibling(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 3076,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), married(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 2731,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- child(B,A).",
+          "target(A) :- child(B,C), older(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "kinship_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 2172,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- female(A), married(A,B), older(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 3308,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- omark(A).",
+          "target(A) :- left_of(A,B), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 3294,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- left_of(A,B), omark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 3269,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), blank(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 3267,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- xmark(A).",
+          "target(A) :- blank(B), left_of(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "grid_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 3164,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- blank(A).",
+          "target(A) :- above(B,A), xmark(B)."
+        ],
+        "balanced_accuracy": 1.0
+      }
+    ],
+    "eval_seconds": 151.6
   }
 }

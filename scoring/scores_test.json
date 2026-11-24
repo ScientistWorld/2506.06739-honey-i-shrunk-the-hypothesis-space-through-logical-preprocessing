@@ -3,139 +3,1960 @@
   "experiments": {
     "core_search_reduction": {
       "results": {
-        "popper_like_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 3575,
-          "candidate_rules_considered": 325,
-          "candidate_rules_admitted": 6862,
-          "candidate_rules_pruned": 0,
-          "hypothesis_size": 3
+        "with_preprocessing": {
+          "mean_log10_rules_tested": 3.2521371064145495,
+          "tasks_optimality_proven": 0.8461538461538461,
+          "balanced_accuracy": 0.9944055944055943,
+          "mean_rules_tested": 7304.653846153846
         },
-        "shrinker_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 1265,
-          "candidate_rules_considered": 115,
-          "candidate_rules_admitted": 871,
-          "candidate_rules_pruned": 5991,
-          "hypothesis_size": 3
-        },
-        "popper_like_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 180,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6862,
-          "candidate_rules_pruned": 0,
-          "hypothesis_size": 2
-        },
-        "shrinker_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 132,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 871,
-          "candidate_rules_pruned": 5991,
-          "hypothesis_size": 2
-        }
-      }
-    },
-    "accuracy_preservation": {
-      "results": {
-        "popper_like_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 3575,
-          "candidate_rules_considered": 325,
-          "candidate_rules_admitted": 6862,
-          "hypothesis_size": 3
-        },
-        "shrinker_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 1265,
-          "candidate_rules_considered": 115,
-          "candidate_rules_admitted": 871,
-          "hypothesis_size": 3
-        },
-        "popper_like_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 180,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6862,
-          "hypothesis_size": 2
-        },
-        "shrinker_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_rule_evaluations": 132,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 871,
-          "hypothesis_size": 2
+        "without_preprocessing": {
+          "mean_log10_rules_tested": 3.498924483979038,
+          "tasks_optimality_proven": 0.8461538461538461,
+          "balanced_accuracy": 0.9944055944055943,
+          "mean_rules_tested": 9139.26923076923
         }
       }
     },
     "rule_type_ablation": {
       "results": {
-        "shrinker_implication_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 14465,
-          "candidate_rules_considered": 297,
-          "candidate_rules_admitted": 5547,
-          "candidate_rules_pruned": 1315,
-          "hypothesis_size": 3
+        "unsat_claims_only": {
+          "mean_log10_rules_tested": 3.4729051814727443,
+          "tasks_optimality_proven": 0.8461538461538461,
+          "balanced_accuracy": 0.9944055944055943,
+          "mean_rules_tested": 8773.76923076923
         },
-        "shrinker_recall_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 3806,
-          "candidate_rules_considered": 321,
-          "candidate_rules_admitted": 6516,
-          "candidate_rules_pruned": 346,
-          "hypothesis_size": 3
+        "implication_claims_only": {
+          "mean_log10_rules_tested": 3.467115103185431,
+          "tasks_optimality_proven": 0.8461538461538461,
+          "balanced_accuracy": 0.9944055944055943,
+          "mean_rules_tested": 8698.5
         },
-        "shrinker_singleton_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 18777,
-          "candidate_rules_considered": 218,
-          "candidate_rules_admitted": 5155,
-          "candidate_rules_pruned": 1707,
-          "hypothesis_size": 3
+        "recall_claims_only": {
+          "mean_log10_rules_tested": 3.437468567973656,
+          "tasks_optimality_proven": 0.8461538461538461,
+          "balanced_accuracy": 0.9944055944055943,
+          "mean_rules_tested": 8517.692307692309
         },
-        "shrinker_unsat_list_odd_length": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 57750,
-          "candidate_rules_considered": 172,
-          "candidate_rules_admitted": 1612,
-          "candidate_rules_pruned": 5250,
-          "hypothesis_size": 3
-        },
-        "shrinker_implication_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 15780,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 5547,
-          "candidate_rules_pruned": 1315,
-          "hypothesis_size": 2
-        },
-        "shrinker_recall_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 4152,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 6516,
-          "candidate_rules_pruned": 346,
-          "hypothesis_size": 2
-        },
-        "shrinker_singleton_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 20484,
-          "candidate_rules_considered": 11,
-          "candidate_rules_admitted": 5155,
-          "candidate_rules_pruned": 1707,
-          "hypothesis_size": 2
-        },
-        "shrinker_unsat_number_prime_gt2": {
-          "balanced_accuracy": 1.0,
-          "candidate_prune_decisions": 63000,
-          "candidate_rules_considered": 15,
-          "candidate_rules_admitted": 1612,
-          "candidate_rules_pruned": 5250,
-          "hypothesis_size": 2
+        "singleton_claims_only": {
+          "mean_log10_rules_tested": 3.3857407488000124,
+          "tasks_optimality_proven": 0.8461538461538461,
+          "balanced_accuracy": 0.9944055944055943,
+          "mean_rules_tested": 8502.461538461539
         }
       }
     }
+  },
+  "_details": {
+    "method_failed": null,
+    "max_rules_tested_per_task": 30000,
+    "preprocess": {
+      "h1": {
+        "seconds": 1.4,
+        "returncode": 0
+      },
+      "h2": {
+        "seconds": 1.37,
+        "returncode": 0
+      },
+      "h3": {
+        "seconds": 0.28,
+        "returncode": 0
+      },
+      "h4": {
+        "seconds": 0.26,
+        "returncode": 0
+      },
+      "h5": {
+        "seconds": 0.27,
+        "returncode": 0
+      },
+      "h6": {
+        "seconds": 1.65,
+        "returncode": 0
+      }
+    },
+    "claims": {
+      "h1": {
+        "unsat": 209,
+        "implication": 19,
+        "recall": 14,
+        "singleton": 3,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "h2": {
+        "unsat": 258,
+        "implication": 67,
+        "recall": 8,
+        "singleton": 2,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "h3": {
+        "unsat": 59,
+        "implication": 21,
+        "recall": 6,
+        "singleton": 2,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "h4": {
+        "unsat": 29,
+        "implication": 15,
+        "recall": 6,
+        "singleton": 5,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "h5": {
+        "unsat": 13,
+        "implication": 4,
+        "recall": 12,
+        "singleton": 7,
+        "merge": 0,
+        "implied_body": 0
+      },
+      "h6": {
+        "unsat": 237,
+        "implication": 187,
+        "recall": 7,
+        "singleton": 0,
+        "merge": 0,
+        "implied_body": 0
+      }
+    },
+    "per_task": [
+      {
+        "task": "h1_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r07(A,B), r11(B).",
+          "target(A) :- r01(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r04(B,A), r04(C,B), r06(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 7076,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r11(A).",
+          "target(A) :- r01(B,A), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 7044,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r06(B), r07(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 6875,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 0.9545454545454546
+      },
+      {
+        "task": "h2_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(B), r03(B,A).",
+          "target(A) :- r00(B), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A), r01(A,B).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 6170,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(A,B), r04(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 6148,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(B,C), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 3247,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r02(A), r03(B,C), r07(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 1861,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(B), r09(A,B), r09(A,C), r10(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 113,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r03(B,C), r05(B), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 6,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r03(B,C), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 7380,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r01(B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 7346,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r02(A,B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 1084,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r00(B), r04(A,C), r05(A,B), r07(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 676,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(A,B), r09(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 666,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r02(A,B), r08(C,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 2197,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A,B), r05(B).",
+          "target(A) :- r00(A,B), r02(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 1785,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r01(A,B), r02(B), r07(B), r11(B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 10,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r00(A,B), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t0",
+        "config": "without_preprocessing",
+        "rules_tested": 13710,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r04(A).",
+          "target(A) :- r02(A), r06(A,B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t1",
+        "config": "without_preprocessing",
+        "rules_tested": 13348,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t2",
+        "config": "without_preprocessing",
+        "rules_tested": 13253,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r03(A,B), r09(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t3",
+        "config": "without_preprocessing",
+        "rules_tested": 12196,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r04(A), r10(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t4",
+        "config": "without_preprocessing",
+        "rules_tested": 5430,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(A,B)."
+        ],
+        "balanced_accuracy": 0.9
+      },
+      {
+        "task": "h1_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r07(A,B), r11(B).",
+          "target(A) :- r01(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r04(B,A), r04(C,B), r06(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 3736,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r11(A).",
+          "target(A) :- r01(B,A), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 3716,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r06(B), r07(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 3590,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 0.9545454545454546
+      },
+      {
+        "task": "h2_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(B), r03(B,A).",
+          "target(A) :- r00(B), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A), r01(A,B).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 3384,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(A,B), r04(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 3382,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(B,C), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 1963,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r02(A), r03(B,C), r07(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 1112,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(B), r09(A,B), r09(A,C), r10(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 90,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r03(B,C), r05(B), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 5,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r03(B,C), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 2729,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r01(B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 2716,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r02(A,B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 490,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r00(B), r04(A,C), r05(A,B), r07(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 307,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(A,B), r09(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 303,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r02(A,B), r08(C,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 459,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A,B), r05(B).",
+          "target(A) :- r00(A,B), r02(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 344,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r01(A,B), r02(B), r07(B), r11(B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 3,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r00(A,B), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t0",
+        "config": "with_preprocessing",
+        "rules_tested": 9904,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r04(A).",
+          "target(A) :- r02(A), r06(A,B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t1",
+        "config": "with_preprocessing",
+        "rules_tested": 9590,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t2",
+        "config": "with_preprocessing",
+        "rules_tested": 9531,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r03(A,B), r09(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t3",
+        "config": "with_preprocessing",
+        "rules_tested": 8793,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r04(A), r10(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t4",
+        "config": "with_preprocessing",
+        "rules_tested": 3774,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(A,B)."
+        ],
+        "balanced_accuracy": 0.9
+      },
+      {
+        "task": "h1_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r07(A,B), r11(B).",
+          "target(A) :- r01(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r04(B,A), r04(C,B), r06(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 6098,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r11(A).",
+          "target(A) :- r01(B,A), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 6072,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r06(B), r07(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 5894,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 0.9545454545454546
+      },
+      {
+        "task": "h2_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(B), r03(B,A).",
+          "target(A) :- r00(B), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A), r01(A,B).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 5279,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(A,B), r04(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 5277,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(B,C), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 2780,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r02(A), r03(B,C), r07(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 1749,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(B), r09(A,B), r09(A,C), r10(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 109,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r03(B,C), r05(B), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 6,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r03(B,C), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 7214,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r01(B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 7178,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r02(A,B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 1044,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r00(B), r04(A,C), r05(A,B), r07(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 646,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(A,B), r09(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 635,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r02(A,B), r08(C,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 2148,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A,B), r05(B).",
+          "target(A) :- r00(A,B), r02(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 1755,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r01(A,B), r02(B), r07(B), r11(B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 10,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r00(A,B), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t0",
+        "config": "unsat_claims_only",
+        "rules_tested": 12840,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r04(A).",
+          "target(A) :- r02(A), r06(A,B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t1",
+        "config": "unsat_claims_only",
+        "rules_tested": 12473,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t2",
+        "config": "unsat_claims_only",
+        "rules_tested": 12399,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r03(A,B), r09(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t3",
+        "config": "unsat_claims_only",
+        "rules_tested": 11412,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r04(A), r10(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t4",
+        "config": "unsat_claims_only",
+        "rules_tested": 5100,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(A,B)."
+        ],
+        "balanced_accuracy": 0.9
+      },
+      {
+        "task": "h1_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r07(A,B), r11(B).",
+          "target(A) :- r01(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r04(B,A), r04(C,B), r06(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 6882,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r11(A).",
+          "target(A) :- r01(B,A), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 6850,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r06(B), r07(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 6684,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 0.9545454545454546
+      },
+      {
+        "task": "h2_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(B), r03(B,A).",
+          "target(A) :- r00(B), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A), r01(A,B).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 5540,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(A,B), r04(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 5518,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(B,C), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 2921,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r02(A), r03(B,C), r07(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 1752,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(B), r09(A,B), r09(A,C), r10(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 111,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r03(B,C), r05(B), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 6,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r03(B,C), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 6585,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r01(B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 6556,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r02(A,B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 999,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r00(B), r04(A,C), r05(A,B), r07(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 629,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(A,B), r09(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 621,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r02(A,B), r08(C,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 2010,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A,B), r05(B).",
+          "target(A) :- r00(A,B), r02(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 1574,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r01(A,B), r02(B), r07(B), r11(B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 9,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r00(A,B), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t0",
+        "config": "implication_claims_only",
+        "rules_tested": 12093,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r04(A).",
+          "target(A) :- r02(A), r06(A,B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t1",
+        "config": "implication_claims_only",
+        "rules_tested": 11758,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t2",
+        "config": "implication_claims_only",
+        "rules_tested": 11656,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r03(A,B), r09(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t3",
+        "config": "implication_claims_only",
+        "rules_tested": 10745,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r04(A), r10(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t4",
+        "config": "implication_claims_only",
+        "rules_tested": 4662,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(A,B)."
+        ],
+        "balanced_accuracy": 0.9
+      },
+      {
+        "task": "h1_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r07(A,B), r11(B).",
+          "target(A) :- r01(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r04(B,A), r04(C,B), r06(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 5845,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r11(A).",
+          "target(A) :- r01(B,A), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 5815,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r06(B), r07(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 5662,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 0.9545454545454546
+      },
+      {
+        "task": "h2_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(B), r03(B,A).",
+          "target(A) :- r00(B), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A), r01(A,B).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 5959,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(A,B), r04(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 5939,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(B,C), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 3195,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r02(A), r03(B,C), r07(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 1540,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(B), r09(A,B), r09(A,C), r10(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 104,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r03(B,C), r05(B), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 6,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r03(B,C), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 5687,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r01(B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 5673,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r02(A,B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 928,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r00(B), r04(A,C), r05(A,B), r07(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 576,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(A,B), r09(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 567,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r02(A,B), r08(C,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 1270,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A,B), r05(B).",
+          "target(A) :- r00(A,B), r02(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 1057,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r01(A,B), r02(B), r07(B), r11(B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 9,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r00(A,B), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t0",
+        "config": "recall_claims_only",
+        "rules_tested": 12235,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r04(A).",
+          "target(A) :- r02(A), r06(A,B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t1",
+        "config": "recall_claims_only",
+        "rules_tested": 11899,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t2",
+        "config": "recall_claims_only",
+        "rules_tested": 11827,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r03(A,B), r09(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t3",
+        "config": "recall_claims_only",
+        "rules_tested": 10891,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r04(A), r10(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t4",
+        "config": "recall_claims_only",
+        "rules_tested": 4776,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(A,B)."
+        ],
+        "balanced_accuracy": 0.9
+      },
+      {
+        "task": "h1_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r07(A,B), r11(B).",
+          "target(A) :- r01(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r04(B,A), r04(C,B), r06(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 5710,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r11(A).",
+          "target(A) :- r01(B,A), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 5682,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(A).",
+          "target(A) :- r06(B), r07(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h1_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 5548,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(B,A), r05(A)."
+        ],
+        "balanced_accuracy": 0.9545454545454546
+      },
+      {
+        "task": "h2_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(B), r03(B,A).",
+          "target(A) :- r00(B), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 30000,
+        "optimality_proven": false,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A), r01(A,B).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 4989,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(A,B), r04(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 4967,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r03(B,A).",
+          "target(A) :- r01(B,C), r04(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h2_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 2778,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r02(A), r03(B,C), r07(A,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 1463,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r05(B), r09(A,B), r09(A,C), r10(C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 100,
+        "optimality_proven": true,
+        "program_size": 4,
+        "program": [
+          "target(A) :- r03(B,C), r05(B), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h3_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 5,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r03(B,C), r09(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 4402,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r01(B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 4376,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r06(B), r08(A,B).",
+          "target(A) :- r02(A,B), r05(A,B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 698,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r00(B), r04(A,C), r05(A,B), r07(C,D)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 439,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r04(A,B), r09(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h4_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 432,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r06(A).",
+          "target(A) :- r02(A,B), r08(C,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 857,
+        "optimality_proven": true,
+        "program_size": 6,
+        "program": [
+          "target(A) :- r00(A,B), r05(B).",
+          "target(A) :- r00(A,B), r02(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 677,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r01(A,B), r02(B), r07(B), r11(B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h5_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 4,
+        "optimality_proven": true,
+        "program_size": 3,
+        "program": [
+          "target(A) :- r00(A,B), r05(B)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t0",
+        "config": "singleton_claims_only",
+        "rules_tested": 13710,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r04(A).",
+          "target(A) :- r02(A), r06(A,B,C)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t1",
+        "config": "singleton_claims_only",
+        "rules_tested": 13348,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(B,A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t2",
+        "config": "singleton_claims_only",
+        "rules_tested": 13253,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r03(A,B), r09(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t3",
+        "config": "singleton_claims_only",
+        "rules_tested": 12196,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r04(A), r10(A)."
+        ],
+        "balanced_accuracy": 1.0
+      },
+      {
+        "task": "h6_t4",
+        "config": "singleton_claims_only",
+        "rules_tested": 5430,
+        "optimality_proven": true,
+        "program_size": 5,
+        "program": [
+          "target(A) :- r07(A).",
+          "target(A) :- r02(A), r03(A,B)."
+        ],
+        "balanced_accuracy": 0.9
+      }
+    ],
+    "eval_seconds": 496.1
   }
 }

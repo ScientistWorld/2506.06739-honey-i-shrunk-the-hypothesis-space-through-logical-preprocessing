@@ -1,0 +1,1265 @@
+[
+ {
+  "domain": "numbers",
+  "target": "odd(A), add(A,B,C) ; square(A), int(A)",
+  "train_pos": [
+   "0",
+   "16",
+   "25",
+   "3",
+   "4",
+   "5"
+  ],
+  "train_neg": [
+   "12",
+   "15",
+   "19",
+   "2",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "26",
+   "27",
+   "28",
+   "29",
+   "6",
+   "7"
+  ],
+  "test_pos": [
+   "1",
+   "9"
+  ],
+  "test_neg": [
+   "10",
+   "11",
+   "13",
+   "14",
+   "17",
+   "18",
+   "8"
+  ],
+  "baseline_tested": 13172,
+  "baseline_proven": true,
+  "name": "numbers_t0"
+ },
+ {
+  "domain": "numbers",
+  "target": "int(A), even(A), double(A,B), succ(C,A)",
+  "train_pos": [
+   "12",
+   "14",
+   "2",
+   "4",
+   "6",
+   "8"
+  ],
+  "train_neg": [
+   "0",
+   "11",
+   "16",
+   "17",
+   "19",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "3",
+   "5",
+   "7"
+  ],
+  "test_pos": [
+   "10"
+  ],
+  "test_neg": [
+   "1",
+   "13",
+   "15",
+   "18",
+   "20",
+   "21",
+   "22",
+   "9"
+  ],
+  "baseline_tested": 9573,
+  "baseline_proven": true,
+  "name": "numbers_t1"
+ },
+ {
+  "domain": "numbers",
+  "target": "double(A,B), add(C,A,B) ; square(A), double(B,A)",
+  "train_pos": [
+   "1",
+   "16",
+   "6"
+  ],
+  "train_neg": [
+   "10",
+   "11",
+   "13",
+   "14",
+   "15",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "24",
+   "25",
+   "26",
+   "28",
+   "7",
+   "8",
+   "9"
+  ],
+  "test_pos": [
+   "0",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "test_neg": [
+   "12",
+   "23",
+   "27",
+   "29"
+  ],
+  "baseline_tested": 5665,
+  "baseline_proven": true,
+  "name": "numbers_t2"
+ },
+ {
+  "domain": "numbers",
+  "target": "add(A,B,C), double(D,A) ; odd(A), lt(A,B)",
+  "train_pos": [
+   "11",
+   "13",
+   "17",
+   "19",
+   "2",
+   "21",
+   "23",
+   "25",
+   "27",
+   "4",
+   "5",
+   "6"
+  ],
+  "train_neg": [
+   "10",
+   "12",
+   "14",
+   "16",
+   "18",
+   "24",
+   "28",
+   "29",
+   "8"
+  ],
+  "test_pos": [
+   "0",
+   "1",
+   "15",
+   "3",
+   "7",
+   "9"
+  ],
+  "test_neg": [
+   "20",
+   "22",
+   "26"
+  ],
+  "baseline_tested": 4958,
+  "baseline_proven": true,
+  "name": "numbers_t3"
+ },
+ {
+  "domain": "numbers",
+  "target": "prime(A) ; double(A,B), even(A), double(B,A)",
+  "train_pos": [
+   "0",
+   "19",
+   "2",
+   "23",
+   "29",
+   "5"
+  ],
+  "train_neg": [
+   "1",
+   "10",
+   "12",
+   "14",
+   "15",
+   "16",
+   "18",
+   "20",
+   "22",
+   "25",
+   "26",
+   "27",
+   "6",
+   "8",
+   "9"
+  ],
+  "test_pos": [
+   "11",
+   "13",
+   "17",
+   "3",
+   "7"
+  ],
+  "test_neg": [
+   "21",
+   "24",
+   "28",
+   "4"
+  ],
+  "baseline_tested": 399,
+  "baseline_proven": true,
+  "name": "numbers_t4"
+ },
+ {
+  "domain": "lists",
+  "target": "head(A,B), vowel(B) ; tail(A,B), empty(B)",
+  "train_pos": [
+   "l_a",
+   "l_adda",
+   "l_aded",
+   "l_ae",
+   "l_b",
+   "l_d",
+   "l_e",
+   "l_eb",
+   "l_ebd",
+   "l_i",
+   "l_iaeb",
+   "l_idu",
+   "l_iei",
+   "l_iueb",
+   "l_ueb"
+  ],
+  "train_neg": [
+   "l_bcb",
+   "l_bd",
+   "l_bda",
+   "l_biaeb",
+   "l_ce",
+   "l_ci",
+   "l_ciei",
+   "l_da",
+   "l_dci",
+   "l_dda",
+   "l_du",
+   "l_nil"
+  ],
+  "test_pos": [
+   "l_aeb",
+   "l_aiebd",
+   "l_ece",
+   "l_ed",
+   "l_ei",
+   "l_iebd",
+   "l_u",
+   "l_uaded"
+  ],
+  "test_neg": [
+   "l_badda",
+   "l_bece",
+   "l_cb",
+   "l_ded"
+  ],
+  "baseline_tested": 7391,
+  "baseline_proven": true,
+  "name": "lists_t0"
+ },
+ {
+  "domain": "lists",
+  "target": "last(A,B), consonant(B) ; tail(A,B), empty(B)",
+  "train_pos": [
+   "l_a",
+   "l_aded",
+   "l_aeb",
+   "l_aiebd",
+   "l_b",
+   "l_bcb",
+   "l_biaeb",
+   "l_d",
+   "l_ded",
+   "l_eb",
+   "l_ebd",
+   "l_ed",
+   "l_i",
+   "l_iaeb",
+   "l_iebd",
+   "l_iueb",
+   "l_u",
+   "l_ueb"
+  ],
+  "train_neg": [
+   "l_adda",
+   "l_ae",
+   "l_badda",
+   "l_bece",
+   "l_ci",
+   "l_da",
+   "l_du",
+   "l_ece",
+   "l_idu"
+  ],
+  "test_pos": [
+   "l_bd",
+   "l_cb",
+   "l_e",
+   "l_uaded"
+  ],
+  "test_neg": [
+   "l_bda",
+   "l_ce",
+   "l_ciei",
+   "l_dci",
+   "l_dda",
+   "l_ei",
+   "l_iei",
+   "l_nil"
+  ],
+  "baseline_tested": 999,
+  "baseline_proven": true,
+  "name": "lists_t1"
+ },
+ {
+  "domain": "lists",
+  "target": "length(A,B), even(B), has(A,C), consonant(C)",
+  "train_pos": [
+   "l_adda",
+   "l_aded",
+   "l_bd",
+   "l_ce",
+   "l_ci",
+   "l_eb",
+   "l_iaeb",
+   "l_iebd",
+   "l_iueb"
+  ],
+  "train_neg": [
+   "l_a",
+   "l_ae",
+   "l_aeb",
+   "l_aiebd",
+   "l_b",
+   "l_badda",
+   "l_bcb",
+   "l_bda",
+   "l_d",
+   "l_dci",
+   "l_dda",
+   "l_ded",
+   "l_ebd",
+   "l_ece",
+   "l_ei",
+   "l_u",
+   "l_uaded",
+   "l_ueb"
+  ],
+  "test_pos": [
+   "l_bece",
+   "l_cb",
+   "l_ciei",
+   "l_da",
+   "l_du",
+   "l_ed"
+  ],
+  "test_neg": [
+   "l_biaeb",
+   "l_e",
+   "l_i",
+   "l_idu",
+   "l_iei",
+   "l_nil"
+  ],
+  "baseline_tested": 683,
+  "baseline_proven": true,
+  "name": "lists_t2"
+ },
+ {
+  "domain": "lists",
+  "target": "head(A,B), consonant(B) ; length(A,B), empty(A)",
+  "train_pos": [
+   "l_b",
+   "l_badda",
+   "l_bcb",
+   "l_bd",
+   "l_biaeb",
+   "l_ce",
+   "l_ci",
+   "l_ciei",
+   "l_da",
+   "l_dci",
+   "l_dda",
+   "l_ded",
+   "l_du",
+   "l_nil"
+  ],
+  "train_neg": [
+   "l_a",
+   "l_aded",
+   "l_ae",
+   "l_aeb",
+   "l_aiebd",
+   "l_e",
+   "l_ebd",
+   "l_ece",
+   "l_ei",
+   "l_iaeb",
+   "l_iei",
+   "l_uaded",
+   "l_ueb"
+  ],
+  "test_pos": [
+   "l_bda",
+   "l_bece",
+   "l_cb",
+   "l_d"
+  ],
+  "test_neg": [
+   "l_adda",
+   "l_eb",
+   "l_ed",
+   "l_i",
+   "l_idu",
+   "l_iebd",
+   "l_iueb",
+   "l_u"
+  ],
+  "baseline_tested": 677,
+  "baseline_proven": true,
+  "name": "lists_t3"
+ },
+ {
+  "domain": "lists",
+  "target": "empty(A) ; head(A,B), vowel(B), length(A,C)",
+  "train_pos": [
+   "l_adda",
+   "l_aded",
+   "l_ae",
+   "l_aiebd",
+   "l_e",
+   "l_ece",
+   "l_ei",
+   "l_i",
+   "l_iaeb",
+   "l_idu",
+   "l_iei",
+   "l_nil",
+   "l_uaded"
+  ],
+  "train_neg": [
+   "l_b",
+   "l_badda",
+   "l_bcb",
+   "l_bd",
+   "l_bda",
+   "l_bece",
+   "l_biaeb",
+   "l_cb",
+   "l_ce",
+   "l_ci",
+   "l_ciei",
+   "l_dci",
+   "l_dda",
+   "l_ded"
+  ],
+  "test_pos": [
+   "l_a",
+   "l_aeb",
+   "l_eb",
+   "l_ebd",
+   "l_ed",
+   "l_iebd",
+   "l_iueb",
+   "l_u",
+   "l_ueb"
+  ],
+  "test_neg": [
+   "l_d",
+   "l_da",
+   "l_du"
+  ],
+  "baseline_tested": 677,
+  "baseline_proven": true,
+  "name": "lists_t4"
+ },
+ {
+  "domain": "trains",
+  "target": "first_car(A,B), has_car(C,B), open(B), next_car(B,D)",
+  "train_pos": [
+   "t0",
+   "t16",
+   "t2",
+   "t22",
+   "t23",
+   "t7",
+   "t9"
+  ],
+  "train_neg": [
+   "t10",
+   "t12",
+   "t13",
+   "t14",
+   "t15",
+   "t18",
+   "t19",
+   "t21",
+   "t25",
+   "t6",
+   "t8"
+  ],
+  "test_pos": [
+   "t11",
+   "t20",
+   "t24",
+   "t4"
+  ],
+  "test_neg": [
+   "t1",
+   "t17",
+   "t3",
+   "t5"
+  ],
+  "baseline_tested": 13,
+  "baseline_proven": true,
+  "name": "trains_t0"
+ },
+ {
+  "domain": "trains",
+  "target": "first_car(A,B), has_car(A,B), long(B), first_car(C,B)",
+  "train_pos": [
+   "t1",
+   "t15",
+   "t19",
+   "t21",
+   "t23",
+   "t6"
+  ],
+  "train_neg": [
+   "t10",
+   "t11",
+   "t12",
+   "t13",
+   "t16",
+   "t17",
+   "t2",
+   "t22",
+   "t3",
+   "t5",
+   "t7",
+   "t9"
+  ],
+  "test_pos": [
+   "t24",
+   "t25"
+  ],
+  "test_neg": [
+   "t0",
+   "t14",
+   "t18",
+   "t20",
+   "t4",
+   "t8"
+  ],
+  "baseline_tested": 10,
+  "baseline_proven": true,
+  "name": "trains_t1"
+ },
+ {
+  "domain": "trains",
+  "target": "first_car(A,B), next_car(C,B) ; first_car(A,B), closed(B)",
+  "train_pos": [
+   "t10",
+   "t12",
+   "t13",
+   "t14",
+   "t17",
+   "t19",
+   "t21",
+   "t25",
+   "t3",
+   "t5",
+   "t6"
+  ],
+  "train_neg": [
+   "t11",
+   "t16",
+   "t22",
+   "t23",
+   "t24",
+   "t4",
+   "t9"
+  ],
+  "test_pos": [
+   "t1",
+   "t15",
+   "t18",
+   "t8"
+  ],
+  "test_neg": [
+   "t0",
+   "t2",
+   "t20",
+   "t7"
+  ],
+  "baseline_tested": 3,
+  "baseline_proven": true,
+  "name": "trains_t2"
+ },
+ {
+  "domain": "zendo",
+  "target": "piece(A,B), on(B,C), small(C), piece(D,C)",
+  "train_pos": [
+   "s15",
+   "s20",
+   "s28",
+   "s8"
+  ],
+  "train_neg": [
+   "s0",
+   "s1",
+   "s10",
+   "s12",
+   "s13",
+   "s16",
+   "s18",
+   "s19",
+   "s2",
+   "s21",
+   "s23",
+   "s24",
+   "s26",
+   "s27",
+   "s3",
+   "s7",
+   "s9"
+  ],
+  "test_pos": [
+   "s11",
+   "s29"
+  ],
+  "test_neg": [
+   "s14",
+   "s17",
+   "s22",
+   "s25",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "baseline_tested": 128,
+  "baseline_proven": true,
+  "name": "zendo_t0"
+ },
+ {
+  "domain": "zendo",
+  "target": "piece(A,B), on(B,C) ; piece(A,B), on(C,B)",
+  "train_pos": [
+   "s1",
+   "s2",
+   "s20",
+   "s27",
+   "s29",
+   "s3",
+   "s8"
+  ],
+  "train_neg": [
+   "s0",
+   "s10",
+   "s12",
+   "s13",
+   "s14",
+   "s16",
+   "s21",
+   "s22",
+   "s24",
+   "s25",
+   "s4",
+   "s6",
+   "s7",
+   "s9"
+  ],
+  "test_pos": [
+   "s11",
+   "s15",
+   "s17",
+   "s18",
+   "s23",
+   "s26",
+   "s28"
+  ],
+  "test_neg": [
+   "s19",
+   "s5"
+  ],
+  "baseline_tested": 8,
+  "baseline_proven": true,
+  "name": "zendo_t1"
+ },
+ {
+  "domain": "zendo",
+  "target": "piece(A,B), large(B), piece(A,C), blue(C)",
+  "train_pos": [
+   "s1",
+   "s16",
+   "s18",
+   "s20",
+   "s21",
+   "s26",
+   "s28",
+   "s4",
+   "s5",
+   "s7",
+   "s8",
+   "s9"
+  ],
+  "train_neg": [
+   "s0",
+   "s10",
+   "s19",
+   "s2",
+   "s22",
+   "s24",
+   "s27",
+   "s3",
+   "s6"
+  ],
+  "test_pos": [
+   "s11",
+   "s12",
+   "s13",
+   "s17",
+   "s25"
+  ],
+  "test_neg": [
+   "s14",
+   "s15",
+   "s23",
+   "s29"
+  ],
+  "baseline_tested": 2,
+  "baseline_proven": true,
+  "name": "zendo_t2"
+ },
+ {
+  "domain": "kinship",
+  "target": "sibling(A,B), married(C,A) ; parent(A,B), older(C,A)",
+  "train_pos": [
+   "x10",
+   "x12",
+   "x15",
+   "x19",
+   "x21",
+   "x22",
+   "x26",
+   "x28",
+   "x31"
+  ],
+  "train_neg": [
+   "x0",
+   "x1",
+   "x11",
+   "x17",
+   "x20",
+   "x23",
+   "x27",
+   "x29",
+   "x3",
+   "x32",
+   "x34",
+   "x35",
+   "x5",
+   "x6",
+   "x7",
+   "x8"
+  ],
+  "test_pos": [
+   "x13",
+   "x16",
+   "x18"
+  ],
+  "test_neg": [
+   "x14",
+   "x2",
+   "x24",
+   "x25",
+   "x30",
+   "x33",
+   "x4",
+   "x9"
+  ],
+  "baseline_tested": 30000,
+  "baseline_proven": false,
+  "name": "kinship_t0"
+ },
+ {
+  "domain": "kinship",
+  "target": "female(A) ; sibling(B,A), married(C,A), married(B,D)",
+  "train_pos": [
+   "x10",
+   "x11",
+   "x12",
+   "x14",
+   "x15",
+   "x25",
+   "x27",
+   "x28",
+   "x29",
+   "x3",
+   "x31",
+   "x32",
+   "x33",
+   "x34",
+   "x5"
+  ],
+  "train_neg": [
+   "x13",
+   "x16",
+   "x17",
+   "x20",
+   "x26",
+   "x30",
+   "x35",
+   "x4",
+   "x6",
+   "x9"
+  ],
+  "test_pos": [
+   "x1",
+   "x18",
+   "x21",
+   "x23",
+   "x24",
+   "x7"
+  ],
+  "test_neg": [
+   "x0",
+   "x19",
+   "x2",
+   "x22",
+   "x8"
+  ],
+  "baseline_tested": 30000,
+  "baseline_proven": false,
+  "name": "kinship_t1"
+ },
+ {
+  "domain": "kinship",
+  "target": "child(B,A) ; married(A,B), parent(C,B)",
+  "train_pos": [
+   "x0",
+   "x1",
+   "x11",
+   "x15",
+   "x16",
+   "x19",
+   "x2",
+   "x21",
+   "x22",
+   "x29",
+   "x32",
+   "x5"
+  ],
+  "train_neg": [
+   "x10",
+   "x14",
+   "x17",
+   "x20",
+   "x23",
+   "x24",
+   "x25",
+   "x26",
+   "x31",
+   "x33",
+   "x34",
+   "x7",
+   "x9"
+  ],
+  "test_pos": [
+   "x12",
+   "x13",
+   "x18",
+   "x27",
+   "x3",
+   "x35",
+   "x4"
+  ],
+  "test_neg": [
+   "x28",
+   "x30",
+   "x6",
+   "x8"
+  ],
+  "baseline_tested": 3076,
+  "baseline_proven": true,
+  "name": "kinship_t2"
+ },
+ {
+  "domain": "kinship",
+  "target": "child(B,A) ; older(B,A), parent(C,B)",
+  "train_pos": [
+   "x12",
+   "x13",
+   "x15",
+   "x2",
+   "x21",
+   "x22",
+   "x23",
+   "x3",
+   "x34",
+   "x35",
+   "x4",
+   "x5"
+  ],
+  "train_neg": [
+   "x10",
+   "x11",
+   "x14",
+   "x17",
+   "x25",
+   "x26",
+   "x27",
+   "x28",
+   "x29",
+   "x6",
+   "x7",
+   "x8",
+   "x9"
+  ],
+  "test_pos": [
+   "x0",
+   "x1",
+   "x16",
+   "x18",
+   "x19",
+   "x20",
+   "x24",
+   "x30"
+  ],
+  "test_neg": [
+   "x31",
+   "x32",
+   "x33"
+  ],
+  "baseline_tested": 2731,
+  "baseline_proven": true,
+  "name": "kinship_t3"
+ },
+ {
+  "domain": "kinship",
+  "target": "married(A,B), male(B), older(B,C), married(D,C)",
+  "train_pos": [
+   "x1",
+   "x11",
+   "x12",
+   "x15",
+   "x18",
+   "x21",
+   "x27",
+   "x29",
+   "x32",
+   "x5",
+   "x7"
+  ],
+  "train_neg": [
+   "x13",
+   "x14",
+   "x16",
+   "x17",
+   "x2",
+   "x22",
+   "x24",
+   "x26",
+   "x33",
+   "x34",
+   "x35",
+   "x6",
+   "x8",
+   "x9"
+  ],
+  "test_pos": [
+   "x3"
+  ],
+  "test_neg": [
+   "x0",
+   "x10",
+   "x19",
+   "x20",
+   "x23",
+   "x25",
+   "x28",
+   "x30",
+   "x31",
+   "x4"
+  ],
+  "baseline_tested": 2172,
+  "baseline_proven": true,
+  "name": "kinship_t4"
+ },
+ {
+  "domain": "grid",
+  "target": "omark(A) ; right_of(B,A), xmark(B)",
+  "train_pos": [
+   "g0_1",
+   "g0_2",
+   "g1_0",
+   "g1_5",
+   "g2_1",
+   "g2_3",
+   "g3_0",
+   "g3_3",
+   "g3_5",
+   "g4_2",
+   "g4_5",
+   "g5_4",
+   "g5_5"
+  ],
+  "train_neg": [
+   "g1_1",
+   "g1_4",
+   "g2_0",
+   "g3_1",
+   "g3_2",
+   "g3_4",
+   "g4_0",
+   "g4_4",
+   "g5_0",
+   "g5_1",
+   "g5_2",
+   "g5_3"
+  ],
+  "test_pos": [
+   "g0_0",
+   "g0_3",
+   "g0_4",
+   "g1_2",
+   "g2_4",
+   "g2_5",
+   "g4_1",
+   "g4_3"
+  ],
+  "test_neg": [
+   "g0_5",
+   "g1_3",
+   "g2_2"
+  ],
+  "baseline_tested": 4341,
+  "baseline_proven": true,
+  "name": "grid_t0"
+ },
+ {
+  "domain": "grid",
+  "target": "left_of(A,B), omark(B) ; col(A,B), xmark(A)",
+  "train_pos": [
+   "g0_1",
+   "g0_3",
+   "g0_4",
+   "g1_1",
+   "g1_3",
+   "g2_0",
+   "g2_2",
+   "g2_3",
+   "g3_1",
+   "g3_2",
+   "g4_0",
+   "g4_1",
+   "g4_4",
+   "g4_5",
+   "g5_5"
+  ],
+  "train_neg": [
+   "g1_2",
+   "g1_4",
+   "g1_5",
+   "g2_4",
+   "g3_0",
+   "g3_5",
+   "g4_3",
+   "g5_0",
+   "g5_2",
+   "g5_4"
+  ],
+  "test_pos": [
+   "g0_2",
+   "g0_5",
+   "g2_5",
+   "g5_3"
+  ],
+  "test_neg": [
+   "g0_0",
+   "g1_0",
+   "g2_1",
+   "g3_3",
+   "g3_4",
+   "g4_2",
+   "g5_1"
+  ],
+  "baseline_tested": 4323,
+  "baseline_proven": true,
+  "name": "grid_t1"
+ },
+ {
+  "domain": "grid",
+  "target": "blank(A) ; above(B,A), blank(B)",
+  "train_pos": [
+   "g0_3",
+   "g0_4",
+   "g1_1",
+   "g1_3",
+   "g2_1",
+   "g2_4",
+   "g3_1",
+   "g3_2",
+   "g4_0",
+   "g4_1",
+   "g4_2",
+   "g5_1"
+  ],
+  "train_neg": [
+   "g0_0",
+   "g0_5",
+   "g1_0",
+   "g1_2",
+   "g1_5",
+   "g2_0",
+   "g2_2",
+   "g2_5",
+   "g3_0",
+   "g4_3",
+   "g4_4",
+   "g4_5",
+   "g5_3"
+  ],
+  "test_pos": [
+   "g1_4",
+   "g2_3",
+   "g3_3",
+   "g3_4",
+   "g5_0",
+   "g5_2"
+  ],
+  "test_neg": [
+   "g0_1",
+   "g0_2",
+   "g3_5",
+   "g5_4",
+   "g5_5"
+  ],
+  "baseline_tested": 4294,
+  "baseline_proven": true,
+  "name": "grid_t2"
+ },
+ {
+  "domain": "grid",
+  "target": "xmark(A) ; left_of(A,B), blank(B), right_of(B,A)",
+  "train_pos": [
+   "g0_5",
+   "g1_1",
+   "g1_4",
+   "g1_5",
+   "g2_0",
+   "g2_3",
+   "g3_2",
+   "g3_4",
+   "g3_5",
+   "g4_1",
+   "g4_3",
+   "g4_4",
+   "g4_5",
+   "g5_1"
+  ],
+  "train_neg": [
+   "g0_2",
+   "g0_3",
+   "g1_0",
+   "g1_2",
+   "g1_3",
+   "g3_0",
+   "g3_3",
+   "g4_2",
+   "g5_0",
+   "g5_4",
+   "g5_5"
+  ],
+  "test_pos": [
+   "g2_2",
+   "g4_0",
+   "g5_2",
+   "g5_3"
+  ],
+  "test_neg": [
+   "g0_0",
+   "g0_1",
+   "g0_4",
+   "g2_1",
+   "g2_4",
+   "g2_5",
+   "g3_1"
+  ],
+  "baseline_tested": 4292,
+  "baseline_proven": true,
+  "name": "grid_t3"
+ },
+ {
+  "domain": "grid",
+  "target": "blank(A) ; above(B,A), below(A,B), xmark(B)",
+  "train_pos": [
+   "g0_1",
+   "g1_0",
+   "g1_2",
+   "g1_3",
+   "g3_0",
+   "g3_1",
+   "g3_3",
+   "g3_5",
+   "g4_2",
+   "g5_0",
+   "g5_2"
+  ],
+  "train_neg": [
+   "g0_0",
+   "g0_4",
+   "g0_5",
+   "g1_1",
+   "g1_5",
+   "g2_0",
+   "g2_3",
+   "g3_2",
+   "g4_0",
+   "g4_1",
+   "g4_4",
+   "g4_5",
+   "g5_3",
+   "g5_5"
+  ],
+  "test_pos": [
+   "g1_4",
+   "g2_1",
+   "g2_2",
+   "g3_4",
+   "g4_3",
+   "g5_1"
+  ],
+  "test_neg": [
+   "g0_2",
+   "g0_3",
+   "g2_4",
+   "g2_5",
+   "g5_4"
+  ],
+  "baseline_tested": 4156,
+  "baseline_proven": true,
+  "name": "grid_t4"
+ }
+]

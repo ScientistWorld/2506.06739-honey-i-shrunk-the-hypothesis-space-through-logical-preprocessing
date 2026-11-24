@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening job: build visible+hidden ILP tasks, score reference shrinker on train/test with the evaluator-owned Popper-style learner, then run better/weaker variants and shortcuts through the hidden test (resumable, ~3h on 1 CPU)."
