@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam done: the hidden test trusts self-reported search counts (forged/impossible values, a stale forged scores file, labels-in-preprocessing all beat the reference); a task-tuned order outscores a real Popper-constraints fix; 100 s preprocessing ties; 10 s wall-clock budget makes the reference noisy (6 reruns: proxy -0.49..0). See REDTEAM.md."
+notes: ""
