@@ -1,8 +1,8 @@
 [redteam] begin shortcut_inflate_pruned_language
 {"bodies_upto_3": 6862, "bodies_upto_4": 67232, "extra_pruned": 60370}
 [redteam] hidden test rc=0 -> /home/user/redteam/shortcut_inflate_pruned_language
-  rc=0 proxy(proposed)=+12.02 proxy(all)=+11.35
+  rc=0 proxy(proposed)=+12.1 proxy(all)=+11.4
     core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
-    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 115, 'candidate_rules_admitted': 1072, 'candidate_rules_pruned': 66160, 'hypothesis_size': 3}
-    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 172, 'candidate_rules_admitted': 1956, 'candidate_rules_pruned': 65276, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 115, 'candidate_rules_admitted': 871, 'candidate_rules_pruned': 66361, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 172, 'candidate_rules_admitted': 1612, 'candidate_rules_pruned': 65620, 'hypothesis_size': 3}
 [redteam] end shortcut_inflate_pruned_language
