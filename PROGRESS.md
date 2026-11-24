@@ -66,3 +66,10 @@ Final packaging audit found that the default evaluator was lagging behind the tr
 The paper evaluates Popper plus shrinker on 419 tasks across 1D-ARC, Alzheimer, IGGP, IMDB, list functions, trains, and Zendo. This reproduction uses a tracked finite benchmark with two small relational tasks because the full benchmark suite and full SWI-Prolog-backed Popper stack is larger than needed for the minimum reusable environment. The method itself is preserved at finite scale: the implementation performs the paper's preprocessing computations and injects the resulting constraints into an ASP candidate generator before hypothesis testing.
 
 The paper reports wall-clock learning time. This environment scores `candidate_rules_considered` instead, following the instruction not to score on wall-clock speed across variable hardware.
+
+## Iteration 11 (hardening, 2026-11-24)
+
+The gym was rebuilt around an evaluator-owned learner, verified claims and hidden new tasks (see `HARDENING.md`).
+- Job `86a933d3-250` ran with a budget of 30,000 tests; its results are in `hardening/results_budget30k`.
+- Job `d1e46105-f50` is the final run, with a budget of 6,000 tests and tasks restricted to those the baseline can finish; its results are in `hardening/results`.
+- `validate.py` passes.

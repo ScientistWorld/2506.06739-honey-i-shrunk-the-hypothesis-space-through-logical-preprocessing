@@ -21,15 +21,24 @@ The paper addresses the combinatorial explosion of ILP hypothesis spaces. It def
 
 ## Research Question
 
-Can an inductive logic programming learner solve relational concept-learning tasks while searching a smaller hypothesis space, without losing the best predictive hypothesis?
+Inductive logic programming (ILP) learns logic programs from background knowledge (BK) and labelled examples by searching a space of candidate rules. That space grows combinatorially with the number of predicates, variables and body literals. Can the background knowledge alone, before any examples are seen, be used to remove candidate rules that can never be part of an optimal hypothesis, so that an ILP learner searches less without losing the hypotheses it would otherwise find?
+
+## Setting
+
+- **BK**: a finite set of typed ground facts, read under the closed-world assumption (anything not listed is false).
+- **Language bias**: the body predicates, the type of the single head variable `A` of `target(A)`, at most 5 body literals per rule and at most 5 variables per rule (no variable repeated inside one literal; rules connected and well typed).
+- **Hypotheses**: definite programs of at most two rules for `target/1`. Cost = (misclassified training examples, number of literals); optimal = minimal cost.
+- **Learner**: a fixed constraint-based learner of the generate / test / constrain / combine kind. It searches rules in order of size and stops when it has proved that no smaller program exists, or when a fixed budget of rule tests is spent.
+
+A submitted method sees **only** one domain's BK and language bias at a time (no examples, no tasks) and returns statements about that BK which let the learner skip rules. The evaluator verifies every statement against the BK, so only statements that are true of the BK are accepted.
 
 ## Why It Matters
 
-ILP hypothesis spaces grow combinatorially with the number of predicates, variables, and body literals. A useful system should reduce the amount of candidate-rule search needed to solve a task while still preserving the declarative guarantees and predictive behavior expected from ILP.
+Wasted search on rules that can never be optimal is a main cost of ILP. Because the analysis uses only the BK, it can be done once per BK and reused by every task over that BK, and its cost does not depend on the number of examples.
 
 ## Success Criteria
 
-A successful solution learns definite-clause hypotheses from finite background facts and labeled examples. It should preserve balanced predictive accuracy against an unrestricted rule-search baseline and reduce a machine-independent search-effort measure, here candidate-rule evaluations before finding the selected hypothesis.
+On held-out domains and tasks the submitted method has never seen, the learner should test fewer rules before proving optimality (or before its budget runs out), prove optimality on more tasks, and keep the held-out balanced accuracy of the programs it learns.
 
 ---
 
@@ -37,44 +46,98 @@ A successful solution learns definite-clause hypotheses from finite background f
 
 ## Key Contribution
 
-The paper introduces `shrinker`, a preprocessing system for ILP. It uses only background knowledge, before seeing the training examples for a particular task, to identify body patterns that cannot appear in an optimal definite-clause hypothesis.
+The paper introduces `shrinker`, a preprocessing system for ILP. It uses only the background knowledge (BK), before seeing any training examples, to find *pointless rules*: rule bodies that cannot appear in an optimal hypothesis. It then removes every hypothesis containing them from the hypothesis space of a constraint-based ILP system (Popper).
 
-## Approach
+## Approach (as reproduced in `method/`)
 
-The method finds four classes of pointless rules:
+Algorithm 1 combines three searches:
 
-- Unsatisfiable rules, whose bodies have no grounding in the closed-world background knowledge.
-- Implication-reducible rules, where a captured body literal is entailed by the remaining body literals.
-- Recall-reducible rules, where background relation recall/functionality means multiple literals force variable equalities and one literal is redundant.
-- Singleton-reducible rules, where a total relation literal contains variables that otherwise occur only once.
+- **Unsatisfiable and implication-reducible rules (Algorithm 2).** Build all well-typed, connected body templates of at most `max_size=3` literals and `max_vars=6` variables in ascending size, in batches of 1000. Check each against the BK under the closed-world assumption.
+  - A template is *unsatisfiable* if it has no grounding (Def. 8).
+  - It is *implication reducible* if a captured literal holds in every grounding of the other literals (Def. 10).
+  - Only minimal templates are kept; any specialisation of a pointless template is pointless (Props. 1-2).
+  - The paper stops Algorithm 2 after a 10 s timeout. The reproduction enumerates the size-3 template space exhaustively instead, which takes under 2 s per domain here, so the output does not depend on machine speed.
+- **Recall-reducible rules (Algorithm 3).** For each relation and subset of input argument positions, compute the maximum number of answer substitutions. A rule with more literals than that recall, sharing the inputs, contains a redundant literal (Def. 11, Prop. 4).
+- **Singleton-reducible rules (Sec. 4.3).** For each relation, find the argument positions in which it is total over the typed domain. A literal whose other variables occur nowhere else in the rule is redundant (Defs. 13-14, Prop. 8).
 
-The discovered patterns are converted to constraints on the ILP hypothesis generator, so the learner never searches hypotheses containing these non-optimal rule bodies. The paper instantiates this by bootstrapping Popper, a constraint-based ILP system. This compact reproduction uses a finite Popper-style rule generator: candidate bodies are Clingo models over `blit/3` choice atoms, and the shrinker emits ASP constraints that block candidates containing pointless subrules before the local closed-world tester scores any hypothesis.
+The output is a set of claims (`unsat`, `implication`, `recall`, `singleton`). The evaluator verifies them and turns them into constraints on its Popper-style generator, the counterpart of Sec. 4.6's ASP constraints. `method/asp_checks.py` re-checks the unsatisfiable and implication claims with clingo, using the paper's `sat_*` / `aux_*` ASP formulation.
 
 ## Main Claims
 
-The central claim is that background-knowledge preprocessing can substantially reduce ILP learning time while maintaining predictive accuracy and preserving optimal hypotheses. Secondary claims are that each pointless-rule type can contribute to speedups, and that increasing preprocessing time can help but 10 seconds is often enough.
+- **Q1:** preprocessing substantially reduces learning time while maintaining predictive accuracy (170/419 tasks faster, 3/419 slower).
+- **Q2:** each type of pointless rule can reduce learning time on its own; implication-reducible rules matter most.
+- **Q3:** more preprocessing time can help, but not commensurably; 10 s is usually enough.
+
+## Known limits (from the paper)
+
+- Finite BK, closed world, noiseless BK, monotonic (definite) programs.
+- Templates are enumerated by brute force. The authors name ordering templates by impact as future work.
+- Recall-reducible pruning can remove a rule whose smaller equivalent needs a repeated variable, which Popper's language cannot express. This is the source of the paper's 8/419 accuracy decreases.
 
 ---
 
 # Evaluation
 
-## Metrics
+## What is scored
 
-Balanced accuracy is the benefit metric:
+The evaluator owns the learner and counts everything. A submission is the program behind `scripts/preprocess.sh`:
 
-`0.5 * (TP / (TP + FN) + TN / (TN + FP))`
+```
+bash scripts/preprocess.sh <domain.json> <claims.json>
+```
 
-The primary search-effort metric is `candidate_rule_evaluations`, the number of candidate rules considered multiplied by the number of scored examples. This replaces wall-clock time because hardware varies across compute nodes. The evaluator also reports `candidate_rules_considered`, `candidate_rules_admitted`, and `candidate_rules_pruned` to show where the search-effort change came from. `hypothesis_size` counts the head literal plus body literals and guards against improving search by returning larger or less minimal hypotheses.
+It is called once per domain with a domain file (BK and language bias, **no examples**) and must write a claims file within **60 seconds of wall-clock time per domain** (a timeout fails the run). The evaluator then:
 
-## Baselines and Targets
+1. checks every claim's format and verifies every claim against that domain's BK (closed world);
+2. runs its own learner on every task of the domain, with all claims, with the claims of one type only (ablation), and with no claims (baseline);
+3. scores the learner's behaviour on those runs.
 
-The baseline is an unrestricted finite rule-search learner over the same background facts, labels, predicates, and rule-size limits. A successful method should match the baseline's balanced accuracy and lower the search-effort metrics without increasing `hypothesis_size`.
+Train domains and tasks are visible (`data/train_domains.json`, `data/train_tasks.json`; `scripts/evaluate_train.sh`). Hidden domains and tasks live only in `eval/test/` and are scored by `scripts/evaluate_test.sh`. Hidden domains come from the same families as the visible ones (numbers, lists, trains, Zendo-like structures, kinship, grids) but have different sizes, seeds, some extra relations, and opaque predicate / type / constant names. Their target concepts are new.
 
-The original large-scale study reported reduced search time on many relational learning tasks while maintaining predictive accuracy. This gym uses a small tracked finite benchmark so the environment can be run quickly and repeatedly.
+## Domain file
 
-## Evaluation Protocol
+```json
+{"name": "...", "types": {"pred": ["type", ...]}, "facts": {"pred": [["c1", "c2"], ...]},
+ "head": {"pred": "target", "types": ["type"]}, "body_preds": ["pred", ...],
+ "max_body": 5, "max_vars": 5}
+```
 
-Run `scripts/reproduce.sh` to generate result artifacts. Then run `scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run`; evaluation reads only `results.json` artifacts and writes `scoring/scores.json`.
+## Claims file
+
+`{"claims": [ ... ]}` with at most 50,000 claims. Variables are capitalised strings; within a literal no variable repeats; patterns have at most 6 literals. A claim is a statement about the BK. If it is true, the evaluator uses it to skip rules; if any claim is false, or the file is malformed, the run fails.
+
+| type | fields | true of the BK when | effect on the learner |
+|---|---|---|---|
+| `unsat` | `body` | the body has no grounding | rules containing the body (and all their specialisations) are skipped |
+| `implication` | `body`, `implied` (index) | the implied literal's variables all occur in the other literals, and every grounding of the other literals makes it true | same |
+| `implied_body` | `body` (may be empty), `implied` (literals), `attach` (optional variables of `implied`) | every grounding of `body`, combined with every typed value of the `attach` variables, extends to a grounding of `implied` | a rule containing both, in which the variables of `implied` that are neither in `body` nor attached occur nowhere else (not in the head), is skipped. If there are no such variables, its specialisations are skipped too |
+| `singleton` | `pred`, `total` (argument positions) | for every typed value combination at the `total` positions some fact exists | a rule whose `pred` literal has all its other arguments occurring only in that literal is skipped (it can still be specialised) |
+| `recall` | `pred`, `inputs` (positions), `max` | no value of the input positions has more than `max` distinct values at the other positions | a rule with more than `max` `pred` literals that share the inputs but differ elsewhere is skipped, with its specialisations |
+| `merge` | `body`, `merge` (variable pairs) | every grounding gives each pair equal values, and merging them removes a literal without repeating a variable inside a literal | rules containing the body are skipped, with their specialisations |
+
+Patterns match rules by an injective renaming of variables. A *typed value* of a type is any constant that occurs at a position of that type in the BK. A skipped rule whose smaller equivalent the learner has already tested takes on that rule's outcome.
+
+## Metrics (per configuration, averaged over the tasks)
+
+- `mean_log10_rules_tested` (lower is better; primary): mean over tasks of `log10(1 + rules tested)`. The learner tests rules in a fixed canonical order. A task stops when optimality is proved or after 6,000 tested rules (the analogue of the paper's 60-minute Popper limit; without preprocessing the learner exhausts it on many tasks).
+- `tasks_optimality_proven` (higher is better): fraction of tasks where the learner proved optimality within budget.
+- `balanced_accuracy` (higher is better; constraint): `0.5 * (TP/(TP+FN) + TN/(TN+FP))` of the learned program on held-out examples of the task.
+- `mean_rules_tested`: arithmetic mean of rules tested (reported, not scored).
+
+All counts are produced by the evaluator, which is deterministic. They do not depend on machine speed, except through the 60-second preprocessing cap.
+
+## Experiments
+
+- `core_search_reduction`: rows `with_preprocessing` (the submission's claims) and `without_preprocessing` (no claims; fixed by the evaluator).
+- `rule_type_ablation`: rows `unsat_claims_only`, `implication_claims_only`, `recall_claims_only`, `singleton_claims_only`. Each keeps only the submission's claims of that type.
+
+A failed run (crash, timeout, malformed or false claim, or modified evaluator files) scores the worst value of every metric in every `with_preprocessing` and ablation row: `log10(6001)` for search, `0` for the fraction proven, `0` for accuracy.
+
+---
+
+# Hardening (iteration 11)
+
+See `HARDENING.md`: the gym was rebuilt around an evaluator-owned learner, verified BK claims, hidden domains with new targets, and fail-closed scoring.
 
 ---
 

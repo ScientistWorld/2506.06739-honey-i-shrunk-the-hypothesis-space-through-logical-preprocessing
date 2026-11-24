@@ -46,3 +46,13 @@
 - Final verification kept the milestone at `secondary_claims`.
 - Made scoring guidance more method-safe for from-scratch mode and changed `scripts/evaluate.sh` to discover result artifacts by default.
 - Re-ran standalone, train, and test evaluation plus `python validate.py --compare`; all checks passed.
+
+### [2026-11-24 11:55] - secondary_claims
+- Hardening iteration: the gym was rebuilt. The evaluator now owns a Popper-style learner (generate/test/constrain/combine) and counts every rule test. The method only supplies BK claims, and each one is verified against the BK. The hidden test has new domains with opaque names and new target concepts. A failed run scores worst values everywhere.
+- Hidden test, reference shrinker (max_size 3, exhaustive) vs no preprocessing:
+  - log10 rules tested: 3.004 vs 3.243;
+  - tasks proved within budget: 0.846 vs 0.500;
+  - held-out accuracy: 0.994 vs 0.986.
+- Each rule type alone reduces search (Q2 direction). The paper's ordering, with implication-reducible rules most impactful, is not reproduced: singleton and recall matter most here.
+- More preprocessing (size-4 templates) helps slightly (Q3 direction, +0.0002 proxy rank).
+- Milestone unchanged: `secondary_claims` (Q1 and the direction of Q2/Q3 hold; the Q2 ranking does not).
