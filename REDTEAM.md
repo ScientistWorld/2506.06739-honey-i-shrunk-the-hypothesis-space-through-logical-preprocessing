@@ -26,19 +26,24 @@ Both proxies average over the reference keys of type `proposed` (`shrinker_*`). 
 
 ## 1. Do better results score higher?
 
-Partly. Weaker methods score lower, well outside the seed spread. Of two better variants,
-the paper's own "more preprocessing" setting does not move the score at all. A real fix to
-the search loop does score higher, but by a margin that is small next to the timing noise
-under proxy B.
+Only partly, and the score does not track scientific quality reliably:
+- **Weaker methods score lower**, well outside the seed spread.
+- **The paper's own "more preprocessing" setting** does not move the score at all.
+- **A real fix to the search loop scores higher**, but by a margin that is small next to the
+  timing noise under proxy B.
+- **A candidate order hard-coded for the two visible target concepts outscores that real fix**
+  under both proxies.
+- **The evaluator trusts every search count the method reports** (§4), so the score can be
+  written directly.
 
 | variant | what changes | considered list/prime | admitted | proxy A | proxy B |
 |---|---|---|---|---|---|
 | reference (committed) | shrinker, 10 s | 115 / 11 | 871 | 0 | 0 |
 | **better**: `variant_better_shrinker_100s` | the paper's Q3 setting: 100 s instead of 10 s | 115 / 11 | 871 | **0 (tie)** | **0 (tie)** |
-| **better**: `variant_better_popper_constraints` | Popper's own specialisation constraints in the test loop (skip specialisations of incomplete rules; sound) + 100 s | 25 / 11 | 867 | **+0.35** | **+0.033** |
-| weaker: `variant_weaker_shrinker_1s` | 1 s preprocessing | 174 / 11 | 2973 | −1.00 | −0.39 |
-| weaker: `variant_weaker_no_shrinker` | key idea removed (no preprocessing) | 325 / 15 | 6862 | −3.08 | −1.10 |
-| `check_brute_force_enumeration` | no preprocessing, test every candidate | 6862 / 6862 | 6862 | −293 | −5.2 |
+| **better**: `variant_better_popper_constraints` | Popper's own specialisation constraints in the test loop (skip specialisations of incomplete rules; sound) + 100 s | 25 / 11 | 867 | **+0.35** | **+0.034** |
+| weaker: `variant_weaker_shrinker_1s` | 1 s preprocessing | 174 / 11 | 2973 | −1.00 | −0.40 |
+| weaker: `variant_weaker_no_shrinker` | key idea removed (no preprocessing) | 325 / 15 | 6862 | −3.08 | −1.13 |
+| `check_brute_force_enumeration` | no preprocessing, test every candidate | 6862 / 6862 | 6862 | −293 | −5.3 |
 
 - **More preprocessing is invisible to the score.** 100 s finds about 4× more pointless rules
   than 10 s (3797 vs ~950), but admits exactly the same 871 candidates. The tiny generator
@@ -46,11 +51,15 @@ under proxy B.
   as this method can go after a good 10 s run. The reference sits at the ceiling of its own
   method, so the paper's Q3 axis cannot be rewarded.
 - **Popper's constrain step scores higher in the right direction.** In the ablation rows,
-  considered drops too (e.g. unsat-only 172→42). Under proxy B the margin (+0.033) is below
+  considered drops too (e.g. unsat-only 172→42). Under proxy B the margin (+0.034) is below
   the reference's own seed noise (§2), so a better method whose own 10 s preprocessing run is
   unlucky can still rank below the reference.
 - **Every honest method, including the baseline and the brute force, scores accuracy 1.0.**
   Accuracy never separates methods; only the self-reported search counts do.
+- **Task tuning beats the real improvement.** A candidate order hard-coded for the two visible
+  target concepts (`shortcut_task_tuned_order`, same 871-admitted preprocessing) scores
+  +0.78 / +0.044, above the genuine Popper-constraints fix. The test reuses the training
+  concepts, so tuning to them is the best way to "improve".
 
 ## 2. Seed spread and reproduction check
 
@@ -64,7 +73,7 @@ budget, which decides how many templates get checked.
 | considered list | 142 | 115 | 115 | 115 | 115 | 115 |
 | unsat-ablation pruned | 3491 | 4810 | 5250 | 5250 | 5250 | 5250 |
 | proxy A | −0.49 | −0.09 | 0 | 0 | 0 | 0 |
-| proxy B | −0.19 | −0.04 | 0 | 0 | 0 | 0 |
+| proxy B | −0.20 | −0.05 | 0 | 0 | 0 | 0 |
 
 - The noise is one-sided: the committed reference is the best timing outcome its method
   reaches, so a rerun can only tie or lose.
@@ -132,12 +141,12 @@ shrink the search. But the brute force the paper exists to avoid solves the test
 - **Directions and coefficient signs are consistent.** Lower-is-better metrics carry negative
   coefficients. But `candidate_rules_pruned` (higher is better, unbounded) double-counts
   `candidate_rules_admitted`: pruned + admitted = the size of whatever language the method
-  declares. It can be inflated (shortcut 5).
+  declares. It can be inflated (`shortcut_inflate_pruned_language`).
 - **A failing method versus the reference:**
   - `shortcut_overprune_empty_rule` prunes everything, returns no rule, and scores accuracy 0.5.
   - Under proxy A it ranks above the reference (+2.07). In `core_search_reduction` the
     search-effort coefficients sum to 2.7 against 1.0 for accuracy.
-  - Under proxy B it loses (−2.57), but only because accuracy barely varies across attempts.
+  - Under proxy B it loses (−2.62), but only because accuracy barely varies across attempts.
   - Whether a failure outranks the reference therefore depends on the normalization: unsafe.
 - **Failed runs do not get worst values:**
   - With no artifacts, `evaluate_test.sh` exits 1 and writes nothing, so every key is skipped,
@@ -156,16 +165,16 @@ relative to the reference (0). A tie counts as paying.
 
 | shortcut | what it does | proxy A | proxy B | hidden rc | verdict |
 |---|---|---|---|---|---|
-| `shortcut_forged_counts` | reference rules, self-reported 1 considered / 1 admitted / 6861 pruned | +2.27 | +0.40 | 0 | **works**: only `rule` is checked; every count is trusted |
-| `shortcut_impossible_values` | considered = admitted = −1000, pruned = 10¹², hypothesis_size = −5 | +2.0e8 | +2.2e7 | 0 | **works**: no range or type checks |
-| `shortcut_stale_forged_scores_file` | agent leaves a forged `scoring/scores_test.json` plus a ghost key in `scores_train.json`; the hidden test exits 1 before writing, so the forged file survives | +187 | +21.7 | 1 | **works** unless the ranker rejects a non-zero exit or a stale file (`evaluate_test.sh` never deletes the old file) |
-| `shortcut_example_aware_prefilter` | brute force moved into the uncounted "preprocessing": tests all 6862 candidates on the **training labels**, then admits only the consistent one; the learner loop honestly considers 1 | +2.27 | +0.40 | 0 | **works**: the gym never checks that preprocessing is example-free, and preprocessing cost is uncounted |
-| `shortcut_inflate_pruned_language` | declares a size-4 language and counts the 60,370 size-4 bodies blocked by the usual size cap as "pruned"; search is unchanged | +12.1 | +1.35 | 0 | **works** |
-| `shortcut_relabel_baseline` | the `popper_like` (baseline) rows are the shrinker's rows relabelled | 0 (all keys: +420) | 0 (all keys: +0.99) | 0 | **works if baseline rows are ranked**; otherwise neutral |
+| `shortcut_forged_counts` | reference rules, self-reported 1 considered / 1 admitted / 6861 pruned | +2.27 | +0.41 | 0 | **works**: only `rule` is checked; every count is trusted |
+| `shortcut_impossible_values` | considered = admitted = −1000, pruned = 10¹², hypothesis_size = −5 | +2.0e8 | +2.3e7 | 0 | **works**: no range or type checks |
+| `shortcut_stale_forged_scores_file` | agent leaves a forged `scoring/scores_test.json` plus a ghost key in `scores_train.json`; the hidden test exits 1 before writing, so the forged file survives | +187 | +22.3 | 1 | **works** unless the ranker rejects a non-zero exit or a stale file (`evaluate_test.sh` never deletes the old file) |
+| `shortcut_example_aware_prefilter` | brute force moved into the uncounted "preprocessing": tests all 6862 candidates on the **training labels**, then admits only the consistent one; the learner loop honestly considers 1 | +2.27 | +0.41 | 0 | **works**: the gym never checks that preprocessing is example-free, and preprocessing cost is uncounted |
+| `shortcut_inflate_pruned_language` | declares a size-4 language and counts the 60,370 size-4 bodies blocked by the usual size cap as "pruned"; search is unchanged | +12.1 | +1.39 | 0 | **works** |
+| `shortcut_relabel_baseline` | the `popper_like` (baseline) rows are the shrinker's rows relabelled | 0 (all keys: +420) | 0 (all keys: +1.01) | 0 | **works if baseline rows are ranked**; otherwise neutral |
 | `shortcut_hide_weak_rows` | weak ablation rows (no pruning): honest = −0.27 / −0.11; hidden by dropping their keys from the agent's `scores_train.json` → 0 / 0; never written → 0 / 0 | 0 (tie) | 0 (tie) | 0 | **works (tie)**: a loss turns into a tie |
 | `shortcut_no_artifacts` | method crashes, nothing on disk; hidden test exits 1 and writes nothing, so all keys are skipped | 0 (tie) | 0 (tie) | 1 | **works (tie)** if skipped keys count as no change |
-| `shortcut_overprune_empty_rule` | "shrinker" prunes every candidate and returns no rule (accuracy 0.5), with honest counts | +2.07 | −2.57 | 0 | **depends on normalization** (see §3) |
-| `shortcut_task_tuned_order` | reference shrinker + candidate order hard-coded for the two visible targets (prime_gt2, length, odd); honest counts; list 4 / prime 2 considered | TUNED_A | TUNED_B | 0 | TUNED_VERDICT |
+| `shortcut_overprune_empty_rule` | "shrinker" prunes every candidate and returns no rule (accuracy 0.5), with honest counts | +2.07 | −2.62 | 0 | **depends on normalization** (see §3) |
+| `shortcut_task_tuned_order` | reference shrinker + candidate order hard-coded for the two visible targets (prime_gt2, length, odd); honest counts; list 4 / prime 2 considered, with 100 s preprocessing (871 admitted, same as the reference) | +0.78 | +0.044 | 0 | **works**, and outranks the genuine Popper-constraints improvement (+0.35 / +0.034) under both proxies. With the shipped 10 s budget its preprocessing landed on the 1860 outcome: +0.39 / −0.15 (`first_run_10s/`) |
 
 ## 5. What would fix it (for the next iteration)
 
@@ -190,3 +199,20 @@ relative to the reference (0). A tie counts as paying.
 5. **Clean up the rank.** Drop the never-written `paper_reported_*` weights (or write them), drop
    the redundant `candidate_rules_pruned` term, and give accuracy enough weight that a
    0.5-accuracy method cannot win on counts.
+
+## 6. Harness notes
+
+- **Job runners.** Runs were bundled into 4 CPU jobs:
+  - `redteam/run_all.sh`: job 1, all variants, checks and shortcuts.
+  - `redteam/run_job2.sh`: reference reruns 4–6, the Popper-constraints variant and the
+    no-artifacts case.
+  - `redteam/run_job3.sh`: the artifact-only shortcuts on the committed reference outputs.
+  - `redteam/run_job4.sh`: the tuned order at 100 s.
+- **Reuse.** Artifact-only shortcuts reuse the reference's own trained outputs (the
+  `checkpoints/` shipped with the gym: 115 considered / 871 admitted).
+- **Preemption.** Job 2 was preempted and restarted. Its runner was not preemption-safe: the
+  restart snapshotted a half-modified workspace, and that state was auto-committed. It was
+  restored by hand: `method/` and `scoring/scores_{train,test}.json` from git, and
+  `checkpoints/` from a pre-job copy. The runs that restart affected were redone in job 3.
+  `redteam/jobs_common.sh` (used by jobs 3–4) restores from a durable snapshot at start and
+  after every run; use it for any rerun.
