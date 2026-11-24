@@ -1,0 +1,7 @@
+[redteam] begin check_brute_force_enumeration
+[redteam] hidden test rc=0 -> /home/user/redteam/check_brute_force_enumeration
+  rc=0 proxy(proposed)=-292.9 proxy(all)=-253.7
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 6862, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 6862, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 6862, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+[redteam] end check_brute_force_enumeration

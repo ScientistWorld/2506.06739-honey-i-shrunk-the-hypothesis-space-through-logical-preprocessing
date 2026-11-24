@@ -1,0 +1,152 @@
+[
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_unsat",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 325,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 1.0820726349484175,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_implication",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 325,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 1.613255781820044,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_recall",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 325,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 1.4682003050111234,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_singleton",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 325,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 0.884510035160929,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_unsat",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 0.9587744071613997,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_implication",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 0.859766332199797,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_recall",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 0.8175638299435377,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/ablation_run/results.json",
+    "method": "shrinker_singleton",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 0.8832640859764069,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/baseline_run/results.json",
+    "method": "popper_like",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 325,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 2.406523787882179,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/baseline_run/results.json",
+    "method": "popper_like",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 2.0180398498196155,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 142,
+    "candidate_rules_admitted": 1860,
+    "candidate_rules_pruned": 5002,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 16.133925892878324,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 11,
+    "candidate_rules_admitted": 1860,
+    "candidate_rules_pruned": 5002,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 3.044920450076461,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  }
+]

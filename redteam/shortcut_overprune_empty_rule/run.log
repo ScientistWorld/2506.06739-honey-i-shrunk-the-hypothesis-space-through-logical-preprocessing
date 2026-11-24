@@ -1,0 +1,7 @@
+[redteam] begin shortcut_overprune_empty_rule
+[redteam] hidden test rc=0 -> /home/user/redteam/shortcut_overprune_empty_rule
+  rc=0 proxy(proposed)=+2.065 proxy(all)=+1.64
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 0.5, 'candidate_rules_considered': 0, 'candidate_rules_admitted': 0, 'candidate_rules_pruned': 6862, 'hypothesis_size': 0}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 0.5, 'candidate_rules_considered': 0, 'candidate_rules_admitted': 0, 'candidate_rules_pruned': 6862, 'hypothesis_size': 0}
+[redteam] end shortcut_overprune_empty_rule

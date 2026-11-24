@@ -1,0 +1,18 @@
+{
+  "pointless_rule_counts": {
+    "implication": 108,
+    "unsat": 846
+  },
+  "elapsed_seconds": {
+    "shrinker_list_odd_length": 13.11,
+    "shrinker_unsat_list_odd_length": 1.72,
+    "shrinker_implication_list_odd_length": 2.19,
+    "shrinker_recall_list_odd_length": 2.44,
+    "shrinker_singleton_list_odd_length": 1.35,
+    "shrinker_number_prime_gt2": 0.63,
+    "shrinker_unsat_number_prime_gt2": 0.62,
+    "shrinker_implication_number_prime_gt2": 1.06,
+    "shrinker_recall_number_prime_gt2": 0.94,
+    "shrinker_singleton_number_prime_gt2": 1.32
+  }
+}

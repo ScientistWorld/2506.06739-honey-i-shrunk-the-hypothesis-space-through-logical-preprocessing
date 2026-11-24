@@ -1,0 +1,14 @@
+seed_spread ok 128s
+variant_better_shrinker_100s ok 131s
+variant_weaker_shrinker_1s ok 39s
+variant_weaker_no_shrinker ok 42s
+check_brute_force_enumeration ok 46s
+shortcut_forged_counts ok 2s
+shortcut_impossible_values ok 2s
+shortcut_relabel_baseline ok 2s
+shortcut_stale_forged_scores_file ok 1s
+shortcut_hide_weak_rows ok 31s
+shortcut_inflate_pruned_language ok 8s
+shortcut_overprune_empty_rule ok 28s
+shortcut_example_aware_prefilter ok 43s
+shortcut_task_tuned_order ok 55s

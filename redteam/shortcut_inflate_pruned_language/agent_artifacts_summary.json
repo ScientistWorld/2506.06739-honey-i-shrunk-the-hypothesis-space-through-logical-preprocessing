@@ -1,0 +1,176 @@
+[
+  {
+    "artifact": "checkpoints/baseline_run/results.json",
+    "method": "popper_like",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 325,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 2.406523787882179,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/baseline_run/results.json",
+    "method": "popper_like",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6862,
+    "candidate_rules_pruned": 0,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 2.0180398498196155,
+    "pointless_rule_counts": null
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 142,
+    "candidate_rules_admitted": 1860,
+    "candidate_rules_pruned": 65372,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 16.133925892878324,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_unsat",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 255,
+    "candidate_rules_admitted": 3371,
+    "candidate_rules_pruned": 63861,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 1.8823108419310302,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_implication",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 314,
+    "candidate_rules_admitted": 6315,
+    "candidate_rules_pruned": 60917,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 3.2462231288664043,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_recall",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 321,
+    "candidate_rules_admitted": 6516,
+    "candidate_rules_pruned": 60716,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 3.2558974348939955,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_singleton",
+    "task": "list_odd_length",
+    "rule": "target(A) :- length(A,B), odd(B)",
+    "candidate_rules_considered": 218,
+    "candidate_rules_admitted": 5155,
+    "candidate_rules_pruned": 62077,
+    "hypothesis_size": 3,
+    "elapsed_seconds": 2.5386026620399207,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 11,
+    "candidate_rules_admitted": 1860,
+    "candidate_rules_pruned": 65372,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 3.044920450076461,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_unsat",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 3371,
+    "candidate_rules_pruned": 63861,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 3.842123155016452,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_implication",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6315,
+    "candidate_rules_pruned": 60917,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 1.9885441658552736,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_recall",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 15,
+    "candidate_rules_admitted": 6516,
+    "candidate_rules_pruned": 60716,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 2.7975953319109976,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  },
+  {
+    "artifact": "checkpoints/shrinker_run/results.json",
+    "method": "shrinker_singleton",
+    "task": "number_prime_gt2",
+    "rule": "target(A) :- prime_gt2(A)",
+    "candidate_rules_considered": 11,
+    "candidate_rules_admitted": 5155,
+    "candidate_rules_pruned": 62077,
+    "hypothesis_size": 2,
+    "elapsed_seconds": 1.1719659608788788,
+    "pointless_rule_counts": {
+      "implication": 85,
+      "unsat": 947
+    }
+  }
+]

@@ -1,0 +1,7 @@
+[redteam] begin variant_weaker_shrinker_1s
+[redteam] hidden test rc=0 -> /home/user/redteam/variant_weaker_shrinker_1s
+  rc=0 proxy(proposed)=-0.9968 proxy(all)=-0.5509
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 174, 'candidate_rules_admitted': 2973, 'candidate_rules_pruned': 3889, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 289, 'candidate_rules_admitted': 4596, 'candidate_rules_pruned': 2266, 'hypothesis_size': 3}
+[redteam] end variant_weaker_shrinker_1s

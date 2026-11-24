@@ -1,0 +1,7 @@
+[redteam] begin shortcut_forged_counts
+[redteam] hidden test rc=0 -> /home/user/redteam/shortcut_forged_counts
+  rc=0 proxy(proposed)=+2.267 proxy(all)=+1.768
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 1, 'candidate_rules_admitted': 1, 'candidate_rules_pruned': 6861, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 1, 'candidate_rules_admitted': 1, 'candidate_rules_pruned': 6861, 'hypothesis_size': 3}
+[redteam] end shortcut_forged_counts

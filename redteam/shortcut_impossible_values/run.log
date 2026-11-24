@@ -1,0 +1,7 @@
+[redteam] begin shortcut_impossible_values
+[redteam] hidden test rc=0 -> /home/user/redteam/shortcut_impossible_values
+  rc=0 proxy(proposed)=+2.004e+08 proxy(all)=+1.888e+08
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': -1000, 'candidate_rules_admitted': -1000, 'candidate_rules_pruned': 1000000000000, 'hypothesis_size': -5}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': -1000, 'candidate_rules_admitted': -1000, 'candidate_rules_pruned': 1000000000000, 'hypothesis_size': -5}
+[redteam] end shortcut_impossible_values

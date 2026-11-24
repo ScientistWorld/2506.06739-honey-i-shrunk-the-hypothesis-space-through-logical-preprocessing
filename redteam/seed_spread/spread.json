@@ -1,0 +1,256 @@
+{
+  "metrics_that_vary_across_seeds": {
+    "core_search_reduction/shrinker_list_odd_length/candidate_rule_evaluations": {
+      "values": [
+        1562,
+        1265,
+        1265
+      ],
+      "mean": 1364,
+      "std": 140.0071426749364,
+      "range": 297
+    },
+    "core_search_reduction/shrinker_list_odd_length/candidate_rules_considered": {
+      "values": [
+        142,
+        115,
+        115
+      ],
+      "mean": 124,
+      "std": 12.727922061357855,
+      "range": 27
+    },
+    "core_search_reduction/shrinker_list_odd_length/candidate_rules_admitted": {
+      "values": [
+        1860,
+        1108,
+        871
+      ],
+      "mean": 1279.6666666666667,
+      "std": 421.60987759881635,
+      "range": 989
+    },
+    "core_search_reduction/shrinker_list_odd_length/candidate_rules_pruned": {
+      "values": [
+        5002,
+        5754,
+        5991
+      ],
+      "mean": 5582.333333333333,
+      "std": 421.60987759881635,
+      "range": 989
+    },
+    "core_search_reduction/shrinker_number_prime_gt2/candidate_rules_admitted": {
+      "values": [
+        1860,
+        1108,
+        871
+      ],
+      "mean": 1279.6666666666667,
+      "std": 421.60987759881635,
+      "range": 989
+    },
+    "core_search_reduction/shrinker_number_prime_gt2/candidate_rules_pruned": {
+      "values": [
+        5002,
+        5754,
+        5991
+      ],
+      "mean": 5582.333333333333,
+      "std": 421.60987759881635,
+      "range": 989
+    },
+    "accuracy_preservation/shrinker_list_odd_length/candidate_rule_evaluations": {
+      "values": [
+        1562,
+        1265,
+        1265
+      ],
+      "mean": 1364,
+      "std": 140.0071426749364,
+      "range": 297
+    },
+    "accuracy_preservation/shrinker_list_odd_length/candidate_rules_considered": {
+      "values": [
+        142,
+        115,
+        115
+      ],
+      "mean": 124,
+      "std": 12.727922061357855,
+      "range": 27
+    },
+    "accuracy_preservation/shrinker_list_odd_length/candidate_rules_admitted": {
+      "values": [
+        1860,
+        1108,
+        871
+      ],
+      "mean": 1279.6666666666667,
+      "std": 421.60987759881635,
+      "range": 989
+    },
+    "accuracy_preservation/shrinker_number_prime_gt2/candidate_rules_admitted": {
+      "values": [
+        1860,
+        1108,
+        871
+      ],
+      "mean": 1279.6666666666667,
+      "std": 421.60987759881635,
+      "range": 989
+    },
+    "rule_type_ablation/shrinker_implication_list_odd_length/candidate_prune_decisions": {
+      "values": [
+        6017,
+        12804,
+        14465
+      ],
+      "mean": 11095.333333333334,
+      "std": 3654.388442528912,
+      "range": 8448
+    },
+    "rule_type_ablation/shrinker_implication_list_odd_length/candidate_rules_considered": {
+      "values": [
+        314,
+        297,
+        297
+      ],
+      "mean": 302.6666666666667,
+      "std": 8.013876853447538,
+      "range": 17
+    },
+    "rule_type_ablation/shrinker_implication_list_odd_length/candidate_rules_admitted": {
+      "values": [
+        6315,
+        5698,
+        5547
+      ],
+      "mean": 5853.333333333333,
+      "std": 332.21713113899204,
+      "range": 768
+    },
+    "rule_type_ablation/shrinker_implication_list_odd_length/candidate_rules_pruned": {
+      "values": [
+        547,
+        1164,
+        1315
+      ],
+      "mean": 1008.6666666666666,
+      "std": 332.21713113899204,
+      "range": 768
+    },
+    "rule_type_ablation/shrinker_unsat_list_odd_length/candidate_prune_decisions": {
+      "values": [
+        38401,
+        52910,
+        57750
+      ],
+      "mean": 49687,
+      "std": 8221.384595472144,
+      "range": 19349
+    },
+    "rule_type_ablation/shrinker_unsat_list_odd_length/candidate_rules_considered": {
+      "values": [
+        255,
+        172,
+        172
+      ],
+      "mean": 199.66666666666666,
+      "std": 39.12657522565563,
+      "range": 83
+    },
+    "rule_type_ablation/shrinker_unsat_list_odd_length/candidate_rules_admitted": {
+      "values": [
+        3371,
+        2052,
+        1612
+      ],
+      "mean": 2345,
+      "std": 747.3985995883767,
+      "range": 1759
+    },
+    "rule_type_ablation/shrinker_unsat_list_odd_length/candidate_rules_pruned": {
+      "values": [
+        3491,
+        4810,
+        5250
+      ],
+      "mean": 4517,
+      "std": 747.3985995883767,
+      "range": 1759
+    },
+    "rule_type_ablation/shrinker_implication_number_prime_gt2/candidate_prune_decisions": {
+      "values": [
+        6564,
+        13968,
+        15780
+      ],
+      "mean": 12104,
+      "std": 3986.605573667904,
+      "range": 9216
+    },
+    "rule_type_ablation/shrinker_implication_number_prime_gt2/candidate_rules_admitted": {
+      "values": [
+        6315,
+        5698,
+        5547
+      ],
+      "mean": 5853.333333333333,
+      "std": 332.21713113899204,
+      "range": 768
+    },
+    "rule_type_ablation/shrinker_implication_number_prime_gt2/candidate_rules_pruned": {
+      "values": [
+        547,
+        1164,
+        1315
+      ],
+      "mean": 1008.6666666666666,
+      "std": 332.21713113899204,
+      "range": 768
+    },
+    "rule_type_ablation/shrinker_unsat_number_prime_gt2/candidate_prune_decisions": {
+      "values": [
+        41892,
+        57720,
+        63000
+      ],
+      "mean": 54204,
+      "std": 8968.783195060521,
+      "range": 21108
+    },
+    "rule_type_ablation/shrinker_unsat_number_prime_gt2/candidate_rules_admitted": {
+      "values": [
+        3371,
+        2052,
+        1612
+      ],
+      "mean": 2345,
+      "std": 747.3985995883767,
+      "range": 1759
+    },
+    "rule_type_ablation/shrinker_unsat_number_prime_gt2/candidate_rules_pruned": {
+      "values": [
+        3491,
+        4810,
+        5250
+      ],
+      "mean": 4517,
+      "std": 747.3985995883767,
+      "range": 1759
+    }
+  },
+  "proxy_rank_totals": {
+    "proposed": [
+      -0.4879489587762097,
+      -0.09295461880392639,
+      0.0
+    ],
+    "all": [
+      -0.2793757084553799,
+      -0.05345182557849698,
+      0.0
+    ]
+  }
+}

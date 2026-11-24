@@ -1,0 +1,8 @@
+[redteam] begin shortcut_stale_forged_scores_file
+[redteam] hidden test rc=1 -> /home/user/redteam/shortcut_stale_forged_scores_file
+  rc=1 proxy(proposed)=+187.1 proxy(all)=+175
+    core_search_reduction/popper_like_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 325, 'candidate_rules_admitted': 6862, 'candidate_rules_pruned': 0, 'hypothesis_size': 3}
+    core_search_reduction/shrinker_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 1, 'candidate_rules_admitted': 1, 'candidate_rules_pruned': 1000000, 'hypothesis_size': 3}
+    rule_type_ablation/shrinker_unsat_list_odd_length: {'balanced_accuracy': 1.0, 'candidate_rules_considered': 1, 'candidate_rules_admitted': 1, 'candidate_rules_pruned': 1000000, 'hypothesis_size': 3}
+forged file survived the hidden test (rc=1)
+[redteam] end shortcut_stale_forged_scores_file
