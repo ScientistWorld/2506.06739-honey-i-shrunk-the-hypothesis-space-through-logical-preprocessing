@@ -1,15 +1,10 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (shrinker preprocessing) on one domain file.
 #
-# This script trains/runs the paper's method using code in method/.
+#   bash scripts/method.sh <domain.json> <claims.json>
 #
-# Usage:
-#   bash scripts/method.sh
-
+# This is what the evaluator calls through scripts/preprocess.sh; to score the
+# method on the visible tasks run scripts/evaluate_train.sh.
 set -e
-
 cd /home/user
-
-mkdir -p checkpoints
-python -m method.learner --output checkpoints/shrinker_run --method
-bash scripts/evaluate.sh checkpoints/shrinker_run
+bash scripts/preprocess.sh "$@"

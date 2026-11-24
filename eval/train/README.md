@@ -1,14 +1,5 @@
-# Train Evaluation Slice
+# eval/train — visible train slice
 
-This visible slice scores the same checkpoint artifact contract as `scripts/evaluate.sh`:
-each method writes one or more `results.json` files containing a `runs` list.
-
-The train slice aggregates the same search-efficiency metrics as the original evaluator,
-but recomputes `balanced_accuracy` from each artifact's learned `rule` on visible
-closed-world examples instead of trusting method-reported accuracy fields. It also
-scores `candidate_rules_admitted`, the size of the generated search space after
-preprocessing, so a method is not rewarded only for finding a good rule early in an
-unchanged rule ordering. The primary workload metric is `candidate_rule_evaluations`,
-which multiplies candidate rules considered by the visible slice example count; the
-ablation workload metric `candidate_prune_decisions` applies the same slice scaling to
-pruned candidates. It does not import from `method/` and does not rerun learning.
+Same protocol as the hidden test (`eval/test/README.md`), on the visible domains and tasks in `data/train_domains.json` and `data/train_tasks.json`. Those were built once by `build_train.py` from the generators in `data/ilp_domains.py`.
+- `popper_lite.py` is this slice's own copy of the learner.
+- Entry points: `bash scripts/evaluate_train.sh`, which writes `scoring/scores_train.json`, and `bash scripts/evaluate.sh`, which writes `scoring/scores.json`.

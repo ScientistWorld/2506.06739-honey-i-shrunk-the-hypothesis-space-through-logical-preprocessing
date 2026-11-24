@@ -1,22 +1,16 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Baseline: the evaluator's Popper-style learner with no preprocessing.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# The evaluator computes this baseline itself on every run (the
+# ``without_preprocessing`` row of core_search_reduction), so this script just
+# runs the train-slice evaluation and prints that row.
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
-
+# Usage: bash scripts/baseline.sh
 set -e
-
 cd /home/user
-
-mkdir -p checkpoints
-python -m baseline.run_baseline
-bash scripts/evaluate.sh checkpoints/baseline_run
+bash scripts/evaluate_train.sh >/dev/null
+python - <<'PY'
+import json
+s = json.load(open("scoring/scores_train.json"))
+print(json.dumps(s["experiments"]["core_search_reduction"]["results"]["without_preprocessing"], indent=2))
+PY

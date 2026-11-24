@@ -1,25 +1,19 @@
 # Evaluation Targets
 
+Every target is scored by `scripts/evaluate_test.sh` (hidden slice) and, identically, by `scripts/evaluate_train.sh` (visible slice). Both run the submission through `scripts/preprocess.sh`.
+
 ## Primary: core_search_reduction
 
-Tests whether a submitted finite-relational learner reduces the amount of candidate-rule search needed to solve the tasks.
+Does BK-only preprocessing reduce the learner's search on unseen tasks without hurting accuracy?
 
-- **Metric**: `candidate_rule_evaluations` (lower is better; this is candidate rules considered multiplied by the number of scored examples)
-- **Constraint metrics**: `balanced_accuracy` must remain high, `hypothesis_size` should not grow, `candidate_rules_admitted` should decrease, and `candidate_rules_pruned` should be positive for the submitted learner.
-- **Run**: `bash scripts/reproduce.sh && bash scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run`
-
-## Constraint: accuracy_preservation
-
-Tests whether the reduced search space still contains a predictive hypothesis as good as the unpreprocessed learner's hypothesis.
-
-- **Metric**: `candidate_rule_evaluations` (lower is better)
-- **Constraint metrics**: `balanced_accuracy` should match the unpreprocessed learner, while `candidate_rules_admitted` and `hypothesis_size` should not increase.
-- **Run**: `bash scripts/reproduce.sh && bash scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run`
+- **Metric**: `mean_log10_rules_tested` of the `with_preprocessing` row (lower is better).
+- **Benefit metrics**: `mean_log10_rules_tested`, `tasks_optimality_proven`.
+- **Constraint metric**: `balanced_accuracy` (held-out) must not fall below the `without_preprocessing` row. Every claim must be true of the BK; one false claim fails the run.
+- **Baseline**: `without_preprocessing`, the same learner with no claims, computed by the evaluator.
 
 ## Secondary: rule_type_ablation
 
-Tests whether narrower search-reduction variants independently reduce candidate-rule search on the finite benchmark while preserving predictive accuracy.
+Does each type of pointless-rule statement (unsatisfiable, implication reducible, recall reducible, singleton reducible) reduce search on its own?
 
-- **Metric**: `candidate_prune_decisions` (higher is better; this is candidate rules pruned multiplied by the number of scored examples)
-- **Constraint metrics**: `balanced_accuracy` must remain high, `candidate_rules_admitted` should decrease, and `hypothesis_size` should not grow.
-- **Run**: `bash scripts/reproduce.sh && bash scripts/evaluate.sh checkpoints/baseline_run checkpoints/shrinker_run`
+- **Metric**: `mean_log10_rules_tested` of each `*_claims_only` row (lower is better).
+- **Also scored**: `tasks_optimality_proven`, `balanced_accuracy`.

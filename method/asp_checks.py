@@ -1,73 +1,70 @@
-"""ASP-backed closed-world checks used by shrinker.
+"""Re-check shrinker claims with clingo, using the paper's ASP formulation.
 
-The paper materialises Datalog background knowledge and uses clingo to test
-candidate rule bodies. This module keeps the same computation at finite scale:
-facts are emitted as ASP atoms, and each template is checked for a satisfying
-grounding or for a counterexample to an implication.
+For an unsatisfiable template the ASP program looks for a ``sat`` witness
+(Sec. 4.1.1); for an implication-reducible template it looks for an ``aux``
+counter-example where the other literals hold and the captured literal does
+not (Sec. 4.1.2). Used as an independent cross-check of the join-based checks
+in ``method/shrinker.py``:
+
+    python -m method.asp_checks <domain.json> <claims.json> [--limit N]
 """
 
 from __future__ import annotations
 
-from method.logic import Atom, FactBase
+import argparse
+import json
 
 
-def clingo_available() -> bool:
-    try:
-        import clingo  # noqa: F401
-    except Exception:
-        return False
-    return True
+def _const(v: str) -> str:
+    return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def body_satisfiable(bk: FactBase, body: tuple[Atom, ...]) -> bool:
+def _atom(pred: str, args) -> str:
+    return f"{pred}({','.join(args)})"
+
+
+def check(spec: dict, claims: list[dict], limit: int = 300) -> dict:
     import clingo
 
-    ctl = clingo.Control(["--warn=none"])
-    ctl.add("base", [], _program(bk, f"witness :- {_body_to_asp(body)}.\n#show witness/0.\n"))
-    ctl.ground([("base", [])])
-    with ctl.solve(yield_=True) as handle:
-        for model in handle:
-            if any(symbol.name == "witness" for symbol in model.symbols(shown=True)):
-                return True
-        return False
+    facts = "\n".join(
+        f"{p}({','.join(_const(c) for c in row)})." for p, rows in spec["facts"].items() for row in rows
+    )
+    out = {"checked": 0, "agree": 0, "disagree": []}
+    pool = [c for c in claims if c["type"] in ("unsat", "implication")][:limit]
+    for c in pool:
+        lits = [_atom(p, a) for p, a in c["body"]]
+        if c["type"] == "unsat":
+            prog = f"{facts}\nwitness :- {', '.join(lits)}.\n#show witness/0."
+            want_model_atom = False
+        else:
+            k = c["implied"]
+            rest = [l for j, l in enumerate(lits) if j != k]
+            prog = f"{facts}\nwitness :- {', '.join(rest)}, not {lits[k]}.\n#show witness/0."
+            want_model_atom = False
+        ctl = clingo.Control(["--warn=none"])
+        ctl.add("base", [], prog)
+        ctl.ground([("base", [])])
+        found = False
+        with ctl.solve(yield_=True) as h:
+            for m in h:
+                found = any(s.name == "witness" for s in m.symbols(shown=True))
+        out["checked"] += 1
+        if found == want_model_atom:
+            out["agree"] += 1
+        else:
+            out["disagree"].append(c)
+    return out
 
 
-def body_implies_literal(bk: FactBase, rest: tuple[Atom, ...], lit: Atom) -> bool:
-    import clingo
-
-    ctl = clingo.Control(["--warn=none"])
-    body = _body_to_asp(rest)
-    negated = f"not {_atom_to_asp(lit)}"
-    ctl.add("base", [], _program(bk, f"counterexample :- {body}, {negated}.\n#show counterexample/0.\n"))
-    ctl.ground([("base", [])])
-    with ctl.solve(yield_=True) as handle:
-        for model in handle:
-            if any(symbol.name == "counterexample" for symbol in model.symbols(shown=True)):
-                return False
-        return True
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("domain")
+    ap.add_argument("claims")
+    ap.add_argument("--limit", type=int, default=300)
+    a = ap.parse_args()
+    res = check(json.load(open(a.domain)), json.load(open(a.claims))["claims"], a.limit)
+    print(json.dumps({k: (v if k != "disagree" else v[:5]) for k, v in res.items()}))
 
 
-def _program(bk: FactBase, extra: str) -> str:
-    lines: list[str] = []
-    for pred in bk.preds():
-        for row in sorted(bk.tuples(pred)):
-            args = ",".join(_const(v) for v in row)
-            lines.append(f"{pred}({args}).")
-    lines.append(extra)
-    return "\n".join(lines)
-
-
-def _body_to_asp(body: tuple[Atom, ...]) -> str:
-    if not body:
-        return "true"
-    return ", ".join(_atom_to_asp(atom) for atom in body)
-
-
-def _atom_to_asp(atom: Atom) -> str:
-    args = ",".join(arg if arg[:1].isupper() else _const(arg) for arg in atom.args)
-    return f"{atom.pred}({args})"
-
-
-def _const(value: str) -> str:
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
-    return f'"{escaped}"'
+if __name__ == "__main__":
+    main()

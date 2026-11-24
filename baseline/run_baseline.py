@@ -1,7 +1,15 @@
-from pathlib import Path
+"""Baseline "preprocessor": no background-knowledge analysis, no claims.
 
-from method.learner import run_suite
+The evaluator always scores this baseline itself (the ``without_preprocessing``
+row: its Popper-style learner with an empty claim set). This script exists so
+the baseline can also be run through the method interface:
 
+    python -m baseline.run_baseline <domain.json> <claims.json>
+"""
+
+import json
+import sys
 
 if __name__ == "__main__":
-    run_suite(Path("checkpoints/baseline_run"), include_baseline=True, include_method=False)
+    with open(sys.argv[2], "w") as f:
+        json.dump({"claims": []}, f)
